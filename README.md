@@ -127,6 +127,10 @@ Where a language has one word for two relationships, the title says which: Dutch
 
 In `index.html`, two objects hold everything: `L` (interface texts) and `KIN` (kinship vocabulary). Copy the `en` entry of each under a new code, translate it, and add the language to `LANGS`. Names of former states are in `tools/hist-names.txt`, one line per name with a column per language: add a column, then run `node tools/build-hist.mjs --names`.
 
+## Help
+
+Something does not work? Start with [Use it](#use-it) and [FORMAT.md](FORMAT.md), then try *Load the fictional example*: a problem that shows there too is much quicker to find. Still stuck: [ask for help](https://github.com/regis57/GenealoMap/issues/new/choose). The issues are public: never attach a real family file, and name no living person.
+
 ## Security
 
 Design rules, the automatic check run on every change, and how to report a problem: [SECURITY.md](SECURITY.md).
