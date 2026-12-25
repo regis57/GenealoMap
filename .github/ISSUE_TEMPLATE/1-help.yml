@@ -1,0 +1,88 @@
+name: Something does not work
+description: The README and the page about file formats did not solve it.
+title: "[Help] "
+labels: ["contact", "support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## First, the two-minute answers
+
+        - **[How to use it](https://github.com/regis57/GenealoMap#use-it)**: export your tree, open the file, pick a reference person, press play.
+        - **[File formats](https://github.com/regis57/GenealoMap/blob/main/FORMAT.md)**: what is read from GEDCOM, Gramps, GeneWeb and spreadsheets, and the spreadsheet template.
+        - **[Privacy](https://github.com/regis57/GenealoMap/blob/main/PRIVACY.md)**: what stays in your browser.
+        - **Try "Load the fictional example"** in the page: when the problem shows there too, it is much quicker to find.
+
+        Still stuck? Fill in the form below. GenealoMap is a spare-time project in its test phase: there is no promised delay, but every report is read. You can write in English or in French.
+
+        **This page is public. Never attach your real family file, and name no living person.** If a file is needed to show the problem, make a small fictional one: invented names, the same structure.
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options:
+        - Opening a file
+        - A place not found, or in the wrong spot
+        - A kinship title that looks wrong
+        - The map and the borders of the time
+        - The tree view
+        - The timeline and playback
+        - Saving an image or a video
+        - Offline use, or installing it as an app
+        - Languages and translation
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: copy
+    attributes:
+      label: Which copy do you use?
+      options:
+        - The live copy (regis57.github.io/GenealoMap)
+        - A copy on my own website
+        - Another copy
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      description: For example "Chrome on Windows" or "Safari on an iPhone".
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: The kind of file, and the program that made it
+      description: For example "GEDCOM exported from Heredis", "a Gramps file", "the spreadsheet template". No file name needed.
+    validations:
+      required: false
+  - type: dropdown
+    id: sample
+    attributes:
+      label: Does it also happen with the fictional example?
+      options:
+        - "Yes"
+        - "No"
+        - I did not try
+        - It cannot be tried there
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: |
+        What you did and what you saw.
+
+        For a kinship title: say how the two people are related in plain words ("my grandmother's brother's wife"), with invented names, and the language of the page.
+        For a place: the place name as written in the file, and its country.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you send
+      options:
+        - label: What I wrote or attached names no living person, and is not my real family file.
+          required: true

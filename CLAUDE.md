@@ -43,6 +43,13 @@ Page icon: drawn in `tools/icon.svg` and embedded in `index.html` as data addres
 - Keep `README.md` and this file up to date in the same pull request as the change.
 - Data folders are rebuilt with `tools/build-hist.mjs` and `tools/build-gaz.mjs`; never edit `hist/*.json` or `gaz/*.json` by hand.
 
+## Issues opened by people (26 December 2026)
+
+*New issue* offers the help first (README, `FORMAT.md`, `PRIVACY.md`), then two forms in `.github/ISSUE_TEMPLATE/`: *Something does not work* (labels `contact`, `support`) and *Suggest an idea* (`contact`, `idea`). Only the forms add `contact`.
+
+- When a `contact` issue is closed, give it **one cause label** and close it with the pull request that removes the cause (`Fixes #N`) whenever there is one: `cause-docs` (the answer was missing, wrong or hard to find: fix `README.md`, `FORMAT.md` or a text of the page), `cause-bug` (the page was wrong: fix it, with a case in the tests), `cause-outside` (a browser, or the export of a genealogy program: adapt, or say so in `FORMAT.md`), `cause-setup` (the person's own file or device: a clearer message if one can prevent the next).
+- Rule 6 covers issues too: an issue is public. When one holds a real family file or names a living person, remove that and tell the person; reproduce the problem with the fictional Vernhet family.
+
 ## Publishing
 
 `main` is served by GitHub Pages at https://regis57.github.io/GenealoMap/. The page keeps `noindex` during the test phase.

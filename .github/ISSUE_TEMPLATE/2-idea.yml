@@ -1,0 +1,33 @@
+name: Suggest an idea
+description: A view, a file format, a language, a country's places.
+title: "[Idea] "
+labels: ["contact", "idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time.
+
+        Before you write, have a look at the **[Roadmap](https://github.com/regis57/GenealoMap#roadmap)** at the end of the README: it lists what was done and what comes next.
+
+        You can write in English or in French. This page is public: name no living person.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like GenealoMap to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What for?
+      description: When would you use it, and what do you do today instead?
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Your setup, if it matters
+      description: For example the genealogy program you use, the countries in your tree, its size.
+    validations:
+      required: false
