@@ -10,6 +10,3 @@ contact_links:
   - name: Privacy
     url: https://github.com/regis57/GenealoMap/blob/main/PRIVACY.md
     about: What stays in your browser, and what is only relatively private.
-  - name: Report a security problem privately
-    url: https://github.com/regis57/GenealoMap/security/advisories/new
-    about: Please not in a public issue. Only the maintainer sees this report.
