@@ -14,12 +14,13 @@ What is used:
 | `FAM` with `HUSB`, `WIFE`, `CHIL` (and `FAMC`/`FAMS`) | relationships, kinship titles |
 | any event with `DATE` and/or `PLAC` (`BIRT`, `BAPM`, `DEAT`, `BURI`, `RESI`, `OCCU`, `CENS`, `EMIG`, `IMMI`, `MARR`, ...) | where each person is in a given year |
 | `PLAC` + `MAP` / `LATI` / `LONG` | exact position (best result) |
-| `NOTE`, `SOUR` | shown under each event; any `http(s)` address becomes a link |
-| `WWW` (or `_URL`) under `INDI` | "online profile" link for that person |
+| `NOTE`, `SOUR` | shown under each event; any `http(s)` address becomes a link. Shared records (`@N1@`, `@S1@`) are followed: a note is shown by its text, a source by its title and page |
+| `WWW` (or `_URL`, `_LINK`) under `INDI` | the first one is the "online profile" link of that person, the others are listed with their proofs; `www.example.org/...` without `https://` is accepted |
+| `OBJE` with a web address in `FILE` | link to the picture or scan (files on your disk are not read) |
 
 Dates: `14 MAR 1968`, `MAR 1968`, `1968`, `ABT 1802`, `BEF 1850`, `AFT 1850`, `BET 1800 AND 1810`. French, German, Spanish, Dutch and Portuguese month abbreviations are tolerated.
 
-Places without coordinates are looked up in the bundled gazetteer (towns above about 1,000 inhabitants, worldwide). Write them from the most local to the widest level, ending with the country: `Florac, Lozère, France`. If the copy you use has the finer gazetteer for the country (folder `gaz/`), hamlets, vanished villages and old names of places (including the names of 1793-1794 in France) are looked up there next; then a loose spelling is tried inside the country (doubled letters, y/i, silent final letters), always flagged "approximate". Villages still missing are placed near neighbouring places and flagged "approximate"; you can place them by hand (Settings > Places and coordinates) and copy the resulting `MAP` lines back into your file.
+Places without coordinates are looked up in the bundled gazetteer (towns above about 1,000 inhabitants, worldwide). Write them from the most local to the widest level, ending with the country: `Florac, Lozère, France`. If the copy you use has the finer gazetteer for the country (folder `gaz/`), hamlets, vanished villages and old names of places (including the names of 1793-1794 in France, and names in Cyrillic, Chinese or Japanese for Russia, Ukraine, China and Japan) are looked up there next; then a loose spelling is tried inside the country (doubled letters, y/i, silent final letters), always flagged "approximate". Villages still missing are placed near neighbouring places and flagged "approximate"; you can place them by hand (Settings > Places and coordinates) and copy the resulting `MAP` lines back into your file.
 
 Numbered proofs: a note containing `Proof 12 : https://...` (also `Preuve`, `Beleg`, `Prova`, `Prueba`, `Bewijs`, `Beweis`) defines proof 12; any event note mentioning `proof 12` then links to it.
 
