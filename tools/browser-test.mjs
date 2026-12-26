@@ -246,6 +246,7 @@ await step('historical borders, export, keyboard', async () => {
     const r = {
       martinique1700: at(1700, -61.02, 14.65), martinique2000: at(2000, -61.02, 14.65), guadeloupe1812: at(1812, -61.62, 16.2), barth: at(1850, -62.83, 17.9), stCroix1900: at(1900, -64.75, 17.73), stCroix1920: at(1920, -64.75, 17.73),
       haiti1780: at(1780, -72.33, 19), haiti1830: at(1830, -70.2, 18.9), jamaica: at(1600, -76.8, 18.05), quebec: at(1750, -71.2, 46.8), texas: at(1840, -98, 31), bogota: at(1825, -74, 4.6),
+      charleston: at(1850, -81.6, 38.35), austin: at(1851, -97.7, 30.3), bismarck: at(1885, -100.8, 46.8), nashville: at(1785, -86.8, 36.2),
       ouaga1950: at(1950, -1.5, 12.4), ouaga1940: at(1940, -1.5, 12.4), congo: at(1950, 24, -3), sokoto: at(1850, 5.3, 13), tana: at(1930, 47.5, -18.9), mauritius: at(1700, 57.55, -20.25),
       poona: at(1780, 74.5, 18.5), ceylon: at(1930, 80.6, 7.9), hanoi: at(1930, 105.8, 21), bangkok: at(1850, 100.5, 14.5), java: at(1900, 110, -7.5), persia: at(1800, 53, 32), damascus: at(1925, 36.3, 33.5),
       tahiti1830: at(1830, -149.4, -17.65), tahiti1850: at(1850, -149.4, -17.65), samoa: at(1905, -172.45, -13.62), tonga: at(1905, -175.2, -21.2), france: at(2000, 2, 47)};
@@ -254,6 +255,7 @@ await step('historical borders, export, keyboard', async () => {
   const wantFar = {
     martinique1700: 'Martinique (France) 1635–1794', martinique2000: 'Martinique (France) 1814–', guadeloupe1812: 'Guadeloupe (Grande-Bretagne) 1810–1814', barth: 'Saint-Barthélemy (Suède) 1784–1878', stCroix1900: 'Antilles danoises (Danemark) 1815–1917', stCroix1920: 'Îles Vierges (États-Unis) 1917–',
     haiti1780: 'Saint-Domingue (France) 1697–1804 ~', haiti1830: 'Haïti (île entière) 1822–1844', jamaica: 'Jamaïque (Espagne) 1509–1655', quebec: 'Nouvelle-France (France) 1608–1763 ~', texas: 'République du Texas 1836–1845 ~', bogota: 'Grande Colombie 1819–1830 ~',
+    charleston: 'Virginie 1776–', austin: 'Texas (États-Unis) 1845–', bismarck: 'Territoire du Dakota 1861–1889', nashville: 'Caroline du Nord 1776–',
     ouaga1950: 'Haute-Volta (France) 1947–1960', ouaga1940: '', congo: 'Congo belge (Belgique) 1908–1960', sokoto: 'Califat de Sokoto 1804–1903 ~', tana: 'Madagascar (France) 1897–1960', mauritius: 'Maurice (Pays-Bas) 1638–1710',
     poona: 'Confédération marathe 1674–1818 ~', ceylon: 'Ceylan (Grande-Bretagne) 1796–1948', hanoi: 'Tonkin (France) 1883–1949', bangkok: 'Siam 1782–1939 ~', java: 'Indes orientales néerlandaises (Pays-Bas) 1800–1949 ~', persia: 'Perse 1501–1935 ~', damascus: 'Syrie et Liban (mandat) (France) 1920–1946 ~',
     tahiti1830: 'Royaume de Tahiti 1791–1842', tahiti1850: 'Tahiti et Moorea (France) 1842–', samoa: 'Samoa allemandes (Allemagne) 1900–1914', tonga: 'Tonga (Grande-Bretagne) 1900–1970', france: '', guam: 'Guam (Vereinigte Staaten) 1898–'};

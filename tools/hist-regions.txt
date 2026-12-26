@@ -454,6 +454,9 @@
 # The whole of today's contiguous States since the Gadsden Purchase, in force on 30 June 1854.
 1854(1776)|1877()|1|US-AL US-AZ US-AR US-CA US-CO US-CT US-DE US-FL US-GA US-ID US-IL US-IN US-IA US-KS US-KY US-LA US-ME US-MD US-MA US-MI US-MN US-MS US-MO US-MT US-NE US-NV US-NH US-NJ US-NM US-NY US-NC US-ND US-OH US-OK US-OR US-PA US-RI US-SC US-SD US-TN US-TX US-UT US-VT US-VA US-WA US-WV US-WI US-WY US-DC|United States|États-Unis|Vereinigte Staaten|Stati Uniti|Estados Unidos|Estados Unidos|Verenigde Staten|Vereenegt Staaten
 1836|1845|1|clio:Republic of Texas|Republic of Texas|République du Texas|Republik Texas|Repubblica del Texas|República de Texas|República do Texas|Republiek Texas|Republik Texas
+# Texas (a State since 29 December 1845) and California have had their limits of today since the Compromise of 1850.
+1850(1845)|1853()|1@US|US-TX|Texas
+1850|1853()|1@US|US-CA|California|Californie|Kalifornien|California|California|Califórnia|Californië|Kalifornien
 # The eleven States; West Virginia left Virginia on 20 June 1863.
 1861|1862(1865)|1|US-VA US-WV US-NC US-SC US-GA US-FL US-AL US-MS US-LA US-TX US-AR US-TN|Confederate States|États confédérés|Konföderierte Staaten|Stati Confederati|Estados Confederados|Estados Confederados|Geconfedereerde Staten|Konföderéiert Staaten
 1863(1861)|1865|1|US-VA US-NC US-SC US-GA US-FL US-AL US-MS US-LA US-TX US-AR US-TN|=
@@ -474,6 +477,28 @@
 1841|1877()|1|SV-*|El Salvador|Salvador|El Salvador|El Salvador|El Salvador|El Salvador|El Salvador|El Salvador
 1839|1877()|1|clio:Republic of Nicaragua|Nicaragua
 1839|1877()|1|clio:Republic of Costa Rica|Costa Rica
+
+[United States: states and territories before they were divided or became states]
+# Only while their limits were exactly those of today's States. Virginia gave up its land north of the Ohio in 1784, Kentucky in 1792 and West
+# Virginia in 1863 (the southern part of the District of Columbia, 1791-1846, is left in Virginia). North Carolina ceded Tennessee in 1790.
+1784(1776)|1791()|1|US-VA US-WV US-KY|Virginia|Virginie|Virginia|Virginia|Virginia|Virgínia|Virginia|Virginia
+1792(1776)|1860()|1|US-VA US-WV|=
+1776|1789()|1|US-NC US-TN|North Carolina|Caroline du Nord|North Carolina|Carolina del Nord|Carolina del Norte|Carolina do Norte|North Carolina|North Carolina
+1790|1795(1796)|1|US-TN|Southwest Territory|Territoire du Sud-Ouest|Südwest-Territorium|Territorio del Sud-ovest|Territorio del Suroeste|Território do Sudoeste|Southwest Territory|Southwest Territory
+# Mobile and the coast were joined in 1812; Alabama was separated in 1817.
+1812(1798)|1816(1817)|1|US-MS US-AL|Mississippi Territory|Territoire du Mississippi|Mississippi-Territorium|Territorio del Mississippi|Territorio de Misisipi|Território do Mississippi|Territorium Mississippi|Territoire Mississippi
+1861|1875(1876)|1|US-CO|Colorado Territory|Territoire du Colorado|Colorado-Territorium|Territorio del Colorado|Territorio de Colorado|Território do Colorado|Territorium Colorado|Territoire Colorado
+# Wyoming was taken from it in 1868, the land north of the Keya Paha went to Nebraska in 1882.
+1882(1861)|1888(1889)|1|US-ND US-SD|Dakota Territory|Territoire du Dakota|Dakota-Territorium|Territorio del Dakota|Territorio de Dakota|Território de Dakota|Territorium Dakota|Territoire Dakota
+# Arizona was separated on 24 February 1863 and lost its north-western corner to Nevada in 1866-1867.
+1863(1850)|1911(1912)|1|US-NM|New Mexico Territory|Territoire du Nouveau-Mexique|New-Mexico-Territorium|Territorio del Nuovo Messico|Territorio de Nuevo México|Território do Novo México|Territorium New Mexico|Territoire New Mexico
+1867(1863)|1911(1912)|1|US-AZ|Arizona Territory|Territoire de l’Arizona|Arizona-Territorium|Territorio dell’Arizona|Territorio de Arizona|Território do Arizona|Territorium Arizona|Territoire Arizona
+# The creation of Wyoming, 25 July 1868, gave Utah and Idaho their limits of today; that of Idaho, 3 March 1863, those of Washington.
+1868(1850)|1895(1896)|1|US-UT|Utah Territory|Territoire de l’Utah|Utah-Territorium|Territorio dello Utah|Territorio de Utah|Território de Utah|Territorium Utah|Territoire Utah
+1868|1889(1890)|1|US-WY|Wyoming Territory|Territoire du Wyoming|Wyoming-Territorium|Territorio del Wyoming|Territorio de Wyoming|Território do Wyoming|Territorium Wyoming|Territoire Wyoming
+1868(1863)|1889(1890)|1|US-ID|Idaho Territory|Territoire de l’Idaho|Idaho-Territorium|Territorio dell’Idaho|Territorio de Idaho|Território de Idaho|Territorium Idaho|Territoire Idaho
+1864|1888(1889)|1|US-MT|Montana Territory|Territoire du Montana|Montana-Territorium|Territorio del Montana|Territorio de Montana|Território de Montana|Territorium Montana|Territoire Montana
+1863(1853)|1888(1889)|1|US-WA|Washington Territory|Territoire de Washington|Washington-Territorium|Territorio di Washington|Territorio de Washington|Território de Washington|Territorium Washington|Territoire Washington
 
 [Mexico: States before they were divided]
 1849|1930(1931)|1|MX-BCN MX-BCS|Baja California|Basse-Californie|Niederkalifornien|Bassa California|Baja California|Baixa Califórnia|Neder-Californië|Niddrecht Kalifornien
