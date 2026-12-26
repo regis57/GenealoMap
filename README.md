@@ -20,12 +20,12 @@ Everything runs in the browser. The family file is never uploaded.
 - **Reference person**: choose anyone, or none: the "Reference" label at the top removes the reference person with one click (kinship titles and kinship colours go away, playback is not interrupted) and puts it back with another; the link "remove the reference" on its own sheet does the same, and Esc leaves the person or place you opened. Without a reference, the tree shows everyone alive in the year; every other person gets a title relative to them (grandmother, great-uncle, first cousin once removed, uncle by marriage, ...), their Sosa/Ahnentafel number, and the nearest common ancestor. Titles can be renamed by hand.
 - **Living relatives for any person and year**, with their ages: spouse, parents, children, siblings, grandparents, uncles and aunts, nephews and nieces, cousins.
 - **Proofs and links**: every web address the file holds (online profile on Filae, Geneanet or another site, scans, sources, media) is one click away from its person and event, whether it is written under the person or in a shared note, source or media record.
-- **Eight languages**, interface and kinship vocabulary: French, English, German, Italian, Spanish, Portuguese, Dutch, Luxembourgish. More can be added.
+- **Nine languages**, interface, kinship vocabulary, countries and former states: French, English, German, Italian, Spanish, Portuguese, Dutch, Luxembourgish, Haitian Creole. More can be added.
 - **Share an image or a video**: the *Share* button on the timeline opens a small studio with a live preview. *Image*: the year shown, one person's life with their route, or the tree on screen (boxes or fan). *Video* of 15, 30 or 60 seconds: the whole timeline, from the year shown, or one person's life from birth to death. Four shapes: vertical 9:16 (stories, Reels, TikTok, Shorts, WhatsApp status), square, landscape 16:9, or like the screen. The framing follows the family or keeps your view; a title and the births, marriages and deaths of the time can be added, each with its year. Then *Share* opens the device's own menu, where you pick the network or the person; *Download* and *Copy* work everywhere. Everything is made in the browser. People presumed living are left out by default (a tick box), and the picture says so.
 - **Keyboard and screen readers**: the map can be moved, zoomed and browsed place by place from the keyboard, and a text version lists what the animation shows.
 - **Light or dark**: follows the device, or choose in the settings.
 - **Works offline, installs like an app**: after a first visit the page and its maps are kept in the browser and open without a connection; Chrome, Edge and Android offer to install it (Settings > Offline > Install the app), iPhone and iPad through Share > Add to Home Screen. Your tree is never part of that copy.
-- **Hamlets, vanished villages and old names**: a finer gazetteer for 45 countries, with old and revolutionary-era names, names in Cyrillic, Chinese and Japanese, and a loose match for old spellings, fetched country by country only when a tree needs it.
+- **Hamlets, vanished villages and old names**: a finer gazetteer for 46 countries, with old and revolutionary-era names, names in Cyrillic, Chinese, Japanese and Haitian Creole, and a loose match for old spellings, fetched country by country only when a tree needs it.
 - **Large trees**: playback stays smooth with tens of thousands of people (measured on fictional trees of 20,000 to 60,000 people). On such trees the year view lists a few people per place, with the rest one click away, and kinship titles appear when playback pauses.
 - **Works from the file alone**: tested on a tree of 12 generations and about 400 people.
 
@@ -66,7 +66,7 @@ The page address can set how an embedded copy starts - after `?` or, to keep it 
 
 | Option | Effect |
 |---|---|
-| `lang=fr` | interface language (`fr`, `en`, `de`, `it`, `es`, `pt`, `nl`, `lb`) |
+| `lang=fr` | interface language (`fr`, `en`, `de`, `it`, `es`, `pt`, `nl`, `lb`, `ht`) |
 | `ref=I12` | reference person: the identifier in the file (without `@`) or the full name |
 | `year=1900` | starting year |
 | `theme=dark` | `light` or `dark` instead of the device setting |
@@ -94,10 +94,11 @@ If you change the script, run `node tools/check.mjs --fix` so the security polic
 
 ### Finer gazetteer
 
-`gaz.json` knows towns above about 1,000 inhabitants. Hamlets, small villages and places that no longer exist are in one file per country in `gaz/`. 45 countries are provided (62 MB in all, 0.03 to 11 MB each, smaller once compressed by the server):
+`gaz.json` knows towns above about 1,000 inhabitants. Hamlets, small villages and places that no longer exist are in one file per country in `gaz/`. 46 countries are provided (62 MB in all, 0.03 to 11 MB each, smaller once compressed by the server):
 
 - Europe: Austria, Belarus, Belgium, Croatia, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, the Netherlands, Norway, Poland, Portugal, Romania, Russia, Slovakia, Slovenia, Spain, Sweden, Switzerland, Ukraine, the United Kingdom;
 - countries of emigration: Argentina, Australia, Brazil, Canada, Chile, Mexico, New Zealand, South Africa, the United States, Uruguay;
+- the Caribbean: Haiti, with its names in Creole ("Jakmèl, Ayiti", "Okap", "Pòtoprens");
 - North Africa: Algeria, Morocco, Tunisia;
 - Asia: China, Japan.
 
@@ -125,11 +126,13 @@ For two people, the program finds their nearest common ancestor and counts the g
 
 Relatives by marriage are named through the blood relative who links them: the wife of a great-grandson is "wife of Jean (great-grandson)", her father is "father-in-law of Jean (great-grandson)", her grandmother "grandmother of Marie (wife of Jean (great-grandson))". The shortest such path is kept. "No known relationship" is shown only when the file holds no path of that kind.
 
-Where a language has one word for two relationships, the title says which: Dutch *neef* is shown as "neef (oomzegger)" for a nephew and "volle neef" for a first cousin; Italian *nipote* as "nipote (di nonno)" or "nipote (di zio)".
+Where a language has one word for two relationships, the title says which: Dutch *neef* is shown as "neef (oomzegger)" for a nephew and "volle neef" for a first cousin; Italian *nipote* as "nipote (di nonno)" or "nipote (di zio)". Haitian Creole names the shared parent of half-siblings, as its speakers do: "frè menm papa", "sè menm manman".
 
 ## Add a language
 
-In `index.html`, two objects hold everything: `L` (interface texts) and `KIN` (kinship vocabulary). Copy the `en` entry of each under a new code, translate it, and add the language to `LANGS`. Names of former states are in `tools/hist-names.txt`, one line per name with a column per language: add a column, then run `node tools/build-hist.mjs --names`.
+In `index.html`, two objects hold everything: `L` (interface texts) and `KIN` (kinship vocabulary). Copy the `en` entry of each under a new code, translate it, and add the language to `LANGS`. Names of former states are in `tools/hist-names.txt`, one line per name with a column per language: add a column, then run `node tools/build-hist.mjs --names`; the regions of the time are in `tools/hist-regions.txt`, in the same way (`tools/build-regions.mjs`). When browsers do not know the names of countries in that language, add them as `CC_HT` does for Haitian Creole.
+
+Haitian Creole (`ht`) follows the official spelling. Its words were checked against dictionaries and published translations, the names of countries against iso-codes and GeoNames. In the names of former states and regions, the common words (wayòm, anpi, pwovens...) and the well-known names are in Creole; a name with no Creole form found in a source keeps its French form rather than an invented one.
 
 ## Help
 
@@ -157,11 +160,11 @@ Ideas under consideration, in no promised order. Suggestions are welcome in the 
 
 Done in November 2026: borders of the time, Spanish / Portuguese / Dutch / Luxembourgish, finer gazetteer by country, shareable image and video, page address options, GEDCOM 7 packages and spreadsheets, keyboard access and text version, light/dark choice, routes of people and lines, colours by line or surname, publishing one's own tree, automatic tests of kinship titles, tree view, smooth playback of large trees, browser tests on every change, hourglass and fan charts, printing, Gramps and GeneWeb files, offline use and installation, finer gazetteer for 42 countries with old names and spellings, 30 border dates from the year 800, regions and Alsace-Lorraine, whole-family tree with *contemporaries of the year* as a tick box and a second click to let a person go.
 
-Done in December 2026: every link of the GEDCOM file, including shared notes, sources and media; finer gazetteer for Russia, China and Japan, and names in their own writing for Ukraine too; historical regions of Germany, Luxembourg, Belgium, Poland, Italy, Switzerland, Austria, the United Kingdom, Spain and Portugal, then of the Americas, the Caribbean, Africa, the Middle East, South and Southeast Asia and the Pacific; a studio to share an image or a video of the timeline, a life or the tree through the device's share menu.
+Done in December 2026: every link of the GEDCOM file, including shared notes, sources and media; finer gazetteer for Russia, China and Japan, and names in their own writing for Ukraine too; historical regions of Germany, Luxembourg, Belgium, Poland, Italy, Switzerland, Austria, the United Kingdom, Spain and Portugal, then of the Americas, the Caribbean, Africa, the Middle East, South and Southeast Asia and the Pacific; a studio to share an image or a video of the timeline, a life or the tree through the device's share menu; Haitian Creole, with the towns of Haiti.
 
 Next:
 
-- **Review of the newer languages** by native speakers, Luxembourgish first.
+- **Review of the newer languages** by native speakers, Haitian Creole and Luxembourgish first.
 - **Historical regions**: still missing for want of an open and dated source - the counties of England, Wales, Scotland and Ireland before 1974, the Swiss cantons before 1798 and Bern with the Jura (1815-1978), Germany and Poland between the wars; the United States before 1854 and the territories that were not made of today's States (the outlines of the Newberry Library's *Atlas of Historical County Boundaries* would do, but its site refuses automated downloads), the provinces of Canada before 1912, most provinces of Brazil (outlines of 1872-1991 exist at IBGE, whose licence for them is unclear), the départements of Algeria, the provinces of British India, Palestine and Transjordan. An outline is added by one line in `tools/hist-regions.txt`; it needs a source with a licence that allows reuse, or it must be an exact union of today's subdivisions.
 - **Names of smaller former states** in the other languages (`tools/hist-names.txt`).
 - **Smaller places**: more countries when trees need them.

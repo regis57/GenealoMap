@@ -118,13 +118,26 @@ const only = process.argv[2] || '', part = /^(\d+)\/(\d+)$/.exec(only); let nth 
 const step = async (label, fn) => { nth++; if (part ? nth % +part[2] !== part[1] % part[2] : only && !label.includes(only)) return; const t = Date.now(); try { await fn(); } catch (e) { failures.push(label + ': ' + e.message.split('\n')[0]); } console.log((Date.now() - t + ' ms').padStart(8), label); };
 
 await step('every language loads without errors or untranslated labels', async () => {
-  for (const l of ['fr', 'en', 'de', 'it', 'es', 'pt', 'nl', 'lb']) {
+  for (const l of ['fr', 'en', 'de', 'it', 'es', 'pt', 'nl', 'lb', 'ht']) {
     const p = await page('?lang=' + l);
     const r = await p.evaluate(() => ({lang: LANG, n: S.persons.size, raw: [...document.querySelectorAll('[data-i]')].filter(e => e.textContent === e.dataset.i).map(e => e.dataset.i), title: document.title}));
     check(r.lang === l && r.n === 14 && r.title === 'GenealoMap', l + ': page did not start on the fictional example');
     check(!r.raw.length, l + ': untranslated labels ' + r.raw.join(','));
     await done(p, l);
   }
+});
+
+await step('Haitian Creole: countries, former states and regions by their Creole names', async () => {
+  const p = await page('?lang=ht&year=1850');
+  await p.waitForFunction(() => { histName('Prussia'); return hist.dict && hist.dict.langs.length; });
+  const r = await p.evaluate(() => { hist.names = null; const it = regionNames('ht'); return [it.of('HT'), it.of('DE'), it.of('KE'), histName('Prussia'), histName('Kingdom of France'), histName('Germany'), document.documentElement.lang].join('|'); });
+  check(r === 'Ayiti|Almay|Kenya|Pris|Wayòm Frans|Almay|ht', 'Creole names: ' + r);
+  await p.evaluate(() => { setYear(1780, 2); S.target = null; Object.assign(S.cam, {x: mx(-72), y: my(19), z: 7}); dirty(); });
+  await p.waitForFunction(() => reg.hist.some(h => h.n[0].startsWith('Saint-Domingue')), null, {timeout: 8000});
+  const names = await p.evaluate(() => histRegs(1780).map(histRegName)); check(names.some(n => n.startsWith('Sendomeng')), 'Saint-Domingue in Creole: ' + names.slice(0, 5).join(', '));
+  await p.evaluate(() => regCountry('HT')); await p.waitForFunction(() => regCountry('HT'));
+  check(await p.evaluate(() => regCountry('HT').f.some(f => regName(f) === 'Latibonit')), 'departments of Haiti not in Creole');
+  await done(p, 'Creole');
 });
 
 await step('playback, map click, search and person sheet', async () => {

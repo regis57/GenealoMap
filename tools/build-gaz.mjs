@@ -11,7 +11,7 @@
 // downloaded): names in the languages of old records (local, French, German, Latin, Occitan, Breton, Alsatian, ...), names
 // flagged historic, and the names French communes bore in 1793-1794 (GeoNames code fr_1793). For towns that gaz.json
 // already holds, a row is written only to carry such old names ("Diedenhofen" for Thionville).
-// Russia, Ukraine, China and Japan: names in Cyrillic, Chinese and Japanese are kept too, as trees from there use them.
+// Russia, Ukraine, China and Japan: names in Cyrillic, Chinese and Japanese are kept too, as trees from there use them; Haiti: names in Creole.
 // China: GeoNames lists 900,000 populated places, too many for a browser. Only seats down to the township, abandoned and historical
 // places, and places with a known population or an article of their own are kept (SEATS below).
 import {readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync} from 'node:fs';
@@ -51,6 +51,7 @@ const NATIVE = {
   UA: {langs: ['uk', 'ru'], script: CYR, skip: []},
   CN: {langs: ['zh', 'zh-CN', 'zh-Hans', 'zh-Hant', 'zh-TW', ''], script: HAN, skip: []},
   JP: {langs: ['ja', ''], script: HAN, skip: []},
+  HT: {langs: ['ht'], script: /^[\p{Script=Latin}\s'’.-]+$/u, skip: []},  // Creole names (Okap, Jakmèl, Pòtoprens), next to the French ones
 };
 const PAGE = new Set(['fr', 'en', 'de', 'it', 'es', 'pt', 'nl', 'lb']);  // in those countries, the names used in the languages of the page come next
 const SEATS = new Set(['CN']);  // too many places for a browser: seats and noted places only

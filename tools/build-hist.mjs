@@ -37,7 +37,7 @@ function labelPoint(r) {
 }
 
 // Names in the other languages: tools/hist-names.txt -> hist/names.json  ({"langs":[...],"n":{"English name":["fr",...] or "@CC"}})
-const langs = ['fr', 'de', 'it', 'es', 'pt', 'nl', 'lb'], names = {};
+const langs = ['fr', 'de', 'it', 'es', 'pt', 'nl', 'lb', 'ht'], names = {};
 for (const line of readFileSync(new URL('hist-names.txt', import.meta.url), 'utf8').split('\n')) {
   if (!line.trim() || line.startsWith('#')) continue;
   const c = line.split('|').map(x => x.trim());
