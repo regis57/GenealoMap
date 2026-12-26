@@ -31,7 +31,7 @@ function sandbox(search) {
   ctx.globalThis = ctx;
   el('#anon').checked = false; el('#tint').value = ''; el('#route').value = 'person'; el('#tpl').value = ''; el('#speed').value = '6'; el('#speed').options = [];
   el('#follow').checked = false; el('#lines').checked = false; el('#shLiving').checked = true;
-  vm.runInNewContext(script + '\n;globalThis.T={S,loose,gazAdd,resolvePlaces,gwToGed,degOf,treeEra,wholeTree,treeHtml,fanSvg,tree,L,LANGS,KIN,term,kin,titleOf,blood,loadGed,SAMPLE,parseDate,csvDate,csvToGed,rowsToGed,yearData,routeOf,tint,histYear,pub,P,setLang:l=>{LANG=l;S.kinCache.clear()}};', ctx);
+  vm.runInNewContext(script + '\n;globalThis.T={S,proofsOf,linkify,countryCode,loose,gazAdd,resolvePlaces,gwToGed,degOf,treeEra,wholeTree,treeHtml,fanSvg,tree,L,LANGS,KIN,term,kin,titleOf,blood,loadGed,SAMPLE,parseDate,csvDate,csvToGed,rowsToGed,yearData,routeOf,tint,histYear,pub,P,forgetCountries:()=>{ccNames=null},setLang:l=>{LANG=l;S.kinCache.clear()}};', ctx);
   return ctx.T;
 }
 
@@ -328,7 +328,60 @@ T.resolvePlaces();
 const Qm = T.S.places.get('Mallroy, Moselle, France'), Qd = T.S.places.get('Diedenhofen, Moselle, France');
 ok(Qm && Qm.q === 'approx' && Math.abs(Qm.lat - 49.17) < .01, 'an old spelling is placed, flagged approximate, in its own country');
 ok(Qd && Qd.q === 'exact' && Math.abs(Qd.lat - 49.36) < .01, 'an old name listed in the gazetteer is placed exactly');
-T.S.gaz = null;
+// the four countries whose names are also kept in their own writing
+T.S.gaz = [['Mtsensk', 'RU', 53.279, 36.58, 47, 'Мценск'], ['Qingdao', 'CN', 36.065, 120.38, 66, '青岛'], ['Akanuma', 'JP', 39.727, 140.141, 0, '赤沼'], ['Lviv', 'UA', 49.838, 24.023, 59, 'Lemberg|Львів'], ['Bake', 'CN', 29.9, 107.02, 1, '八颗'], ['Bake', 'CN', 25, 110, 1, '八颗']];
+T.S.gazIndex = new Map(); T.S.gazGrid = new Map(); T.S.gazLoose = new Map(); T.gazAdd(0);
+const own = {'Мценск, Россия': [53.279, 'exact'], 'Мценскъ, Россія': [53.279, 'approx'], '赤沼, 日本': [39.727, 'exact'], 'Львів, Україна': [49.838, 'exact'], '大山村, 青岛, 中国': [36.065, 'approx'], '八颗, 中国': [29.9, 'approx']};
+T.S.world = [{c: 'RU'}, {c: 'CN'}, {c: 'JP'}, {c: 'UA'}]; T.forgetCountries();
+T.loadGed('0 HEAD\n' + Object.keys(own).map((n, i) => `0 @O${i}@ INDI\n1 NAME A${i} /Test/\n1 BIRT\n2 DATE 1850\n2 PLAC ${n}\n`).join('') + '0 TRLR', 'own', false);
+T.resolvePlaces();
+for (const [n, [lat, q]] of Object.entries(own)) { const Q = T.S.places.get(n); ok(Q && Q.q === q && Math.abs(Q.lat - lat) < .01, `${n}: got ${Q && Q.q} ${Q && Q.lat}, expected ${q} ${lat}`); }
+T.S.gaz = null; T.S.world = null; T.forgetCountries();
+
+// links: every address the GEDCOM holds, written under the person or in a shared note, source or media record
+T.loadGed(`0 HEAD
+0 @A@ INDI
+1 NAME Ann /Test/
+1 WWW www.example.org/ann
+1 WWW https://example.org/second
+1 NOTE @N1@
+1 SOUR @S1@
+2 PAGE https://example.org/page?a=1&amp;b=2
+1 OBJE @O1@
+1 EXID 9CQK
+2 TYPE https://gedcom.io/terms/v7/exid-type/FamilySearch-PersonId
+1 BIRT
+2 DATE 1850
+2 NOTE @N1@
+2 SOUR @S1@
+3 PAGE p. 12
+1 DEAT
+2 DATE 1900
+2 SOUR @S9@
+2 SNOTE @N2@
+0 @N1@ NOTE Baptism seen (https://example.org/scan_(1850).jpg).
+1 CONT proof 7
+0 @N2@ SNOTE See https://example.org/long
+1 CONC name/x
+0 @S1@ SOUR
+1 TITL Parish register
+1 REPO @R1@
+1 WWW https://example.org/register
+1 NOTE @N1@
+0 @O1@ OBJE
+1 FILE https://example.org/photo.jpg
+2 FORM jpg
+0 @R1@ REPO
+1 WWW https://archives.example.org
+0 @N3@ NOTE Proof 7 : https://example.org/proof7.
+0 TRLR`, 'links', false);
+const An = T.P('@A@'), pl = T.proofsOf(An.text);
+eq(An.www, 'https://www.example.org/ann', 'links: an address without https:// is completed');
+eq(pl.other.slice().sort().join(' '), ['https://www.example.org/ann', 'https://example.org/second', 'https://example.org/scan_(1850).jpg', 'https://example.org/page?a=1&b=2', 'https://example.org/register', 'https://example.org/photo.jpg', 'https://example.org/longname/x'].sort().join(' '), 'links: found in shared notes, sources and media, without the archive\'s own site nor identifier types');
+eq(JSON.stringify(pl.list), '[["7","https://example.org/proof7"]]', 'links: numbered proof named in a shared note');
+eq(An.notes[0], 'Baptism seen (https://example.org/scan_(1850).jpg).\nproof 7', 'a shared note is shown by its text');
+eq(An.ev.find(e => e.tag === 'BIRT').src, 'Parish register, p. 12', 'a shared source is shown by its title and page'); eq(An.ev.find(e => e.tag === 'DEAT').src, '', 'a source missing from the file shows nothing');
+T.setLang('en'); eq(T.linkify('a <b> (https://example.org/x). "javascript:alert(1)"'), 'a &lt;b&gt; (<a href="https://example.org/x" target="_blank" rel="noopener noreferrer">' + T.L.en.link + '</a>). &quot;javascript:alert(1)&quot;', 'links in a text: escaped, only http(s)');
 
 // no reference person: no title, neutral colours, and a tree of everybody alive that year
 T.loadGed(T.SAMPLE, 'sample', true); T.S.ref = null;

@@ -18,13 +18,13 @@ Everything runs in the browser. The family file is never uploaded.
 - **Lines in colour**: colour people by kinship, by paternal and maternal line of the reference person, or by who bears their surname - on the map, in the lists and as curves on the timeline.
 - **Reference person**: choose anyone, or none: the "Reference" label at the top removes the reference person with one click (kinship titles and kinship colours go away, playback is not interrupted) and puts it back with another; the link "remove the reference" on its own sheet does the same, and Esc leaves the person or place you opened. Without a reference, the tree shows everyone alive in the year; every other person gets a title relative to them (grandmother, great-uncle, first cousin once removed, uncle by marriage, ...), their Sosa/Ahnentafel number, and the nearest common ancestor. Titles can be renamed by hand.
 - **Living relatives for any person and year**, with their ages: spouse, parents, children, siblings, grandparents, uncles and aunts, nephews and nieces, cousins.
-- **Proofs and links**: links found in the file (scans on Google Drive, online profile, sources) are one click away from each person and event.
+- **Proofs and links**: every web address the file holds (online profile on Filae, Geneanet or another site, scans, sources, media) is one click away from its person and event, whether it is written under the person or in a shared note, source or media record.
 - **Eight languages**, interface and kinship vocabulary: French, English, German, Italian, Spanish, Portuguese, Dutch, Luxembourgish. More can be added.
 - **Shareable view**: save the map as an image or record the playback as a short video. People presumed living are left out by default (a tick box), and the picture says so.
 - **Keyboard and screen readers**: the map can be moved, zoomed and browsed place by place from the keyboard, and a text version lists what the animation shows.
 - **Light or dark**: follows the device, or choose in the settings.
 - **Works offline, installs like an app**: after a first visit the page and its maps are kept in the browser and open without a connection; Chrome, Edge and Android offer to install it (Settings > Offline > Install the app), iPhone and iPad through Share > Add to Home Screen. Your tree is never part of that copy.
-- **Hamlets, vanished villages and old names**: a finer gazetteer for 42 countries, with old and revolutionary-era names and a loose match for old spellings, fetched country by country only when a tree needs it.
+- **Hamlets, vanished villages and old names**: a finer gazetteer for 45 countries, with old and revolutionary-era names, names in Cyrillic, Chinese and Japanese, and a loose match for old spellings, fetched country by country only when a tree needs it.
 - **Large trees**: playback stays smooth with tens of thousands of people (measured on fictional trees of 20,000 to 60,000 people). On such trees the year view lists a few people per place, with the rest one click away, and kinship titles appear when playback pauses.
 - **Works from the file alone**: tested on a tree of 12 generations and about 400 people.
 
@@ -93,23 +93,26 @@ If you change the script, run `node tools/check.mjs --fix` so the security polic
 
 ### Finer gazetteer
 
-`gaz.json` knows towns above about 1,000 inhabitants. Hamlets, small villages and places that no longer exist are in one file per country in `gaz/`. 42 countries are provided (47 MB in all, 0.03 to 11 MB each, smaller once compressed by the server):
+`gaz.json` knows towns above about 1,000 inhabitants. Hamlets, small villages and places that no longer exist are in one file per country in `gaz/`. 45 countries are provided (62 MB in all, 0.03 to 11 MB each, smaller once compressed by the server):
 
-- Europe: Austria, Belarus, Belgium, Croatia, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, the Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden, Switzerland, Ukraine, the United Kingdom;
+- Europe: Austria, Belarus, Belgium, Croatia, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, the Netherlands, Norway, Poland, Portugal, Romania, Russia, Slovakia, Slovenia, Spain, Sweden, Switzerland, Ukraine, the United Kingdom;
 - countries of emigration: Argentina, Australia, Brazil, Canada, Chile, Mexico, New Zealand, South Africa, the United States, Uruguay;
-- North Africa: Algeria, Morocco, Tunisia.
+- North Africa: Algeria, Morocco, Tunisia;
+- Asia: China, Japan.
 
 Each place carries its **old names** when GeoNames knows them: names in the languages of old records (German, Latin, Occitan, Breton, Alsatian, ...), names flagged historic, and the names French communes bore in 1793-1794 ("Yèvre-la-Patriote" for Yèvre-le-Châtel); big towns get their old names too ("Diedenhofen" for Thionville). A place still not found is tried with a loose spelling - doubled letters, y/i, ph/f, silent final letters ("Mallroy" for Malroy, "Mets" for Metz) - inside its country only and near the other places of the same region; such a match is always flagged "approximate".
+
+For Russia, Ukraine, China and Japan the names are also kept in their own writing: "Мценск, Россия", "Львів, Україна", "青岛, 中国" and "平泉, 日本" are found like "Mtsensk, Russia". Russian spelling from before 1918 (ѣ, і, final ъ) is read as a loose spelling. China is the exception to "every hamlet": GeoNames lists 900,000 places there, too many for a browser, so the file holds the 17,000 that are the seat of a township or more, are abandoned or historical, or are otherwise noted. A Chinese village that is missing is placed at its town and flagged "approximate".
 
 To add or refresh a country from GeoNames:
 
 ```
-node tools/build-gaz.mjs RU JP
+node tools/build-gaz.mjs KZ GE
 ```
 
-This writes `gaz/RU.json`, ... and updates `gaz/index.json`. A visitor's browser fetches a country file only when the tree has places in that country that the main gazetteer could not find. When several hamlets share a name and nothing in the tree tells them apart, the position stays flagged "approximate".
+This writes `gaz/KZ.json`, ... and updates `gaz/index.json`. A visitor's browser fetches a country file only when the tree has places in that country that the main gazetteer could not find. When several hamlets share a name and nothing in the tree tells them apart, the position stays flagged "approximate".
 
-`index.html` currently contains `<meta name="robots" content="noindex,nofollow">` because the project is in test; remove that line when you want search engines to list your copy.
+`index.html` contains `<meta name="robots" content="noindex,nofollow">` on purpose: the author's copies are not meant to be listed by search engines. Remove that line in your own copy if you want it listed.
 
 ## Privacy
 
@@ -153,13 +156,10 @@ Ideas under consideration, in no promised order. Suggestions are welcome in the 
 
 Done in November 2026: borders of the time, Spanish / Portuguese / Dutch / Luxembourgish, finer gazetteer by country, shareable image and video, page address options, GEDCOM 7 packages and spreadsheets, keyboard access and text version, light/dark choice, routes of people and lines, colours by line or surname, publishing one's own tree, automatic tests of kinship titles, tree view, smooth playback of large trees, browser tests on every change, hourglass and fan charts, printing, Gramps and GeneWeb files, offline use and installation, finer gazetteer for 42 countries with old names and spellings, 30 border dates from the year 800, regions and Alsace-Lorraine, whole-family tree with *contemporaries of the year* as a tick box and a second click to let a person go.
 
-Next, for people who use it:
+Done in December 2026: every link of the GEDCOM file, including shared notes, sources and media; finer gazetteer for Russia, China and Japan, and names in their own writing for Ukraine too.
 
-- **Per-person links** to online trees (Filae, Geneanet, ...) without editing the file by hand.
-
-Next, for quality:
+Next:
 
 - **Review of the newer languages** by native speakers, Luxembourgish first.
 - **Historical borders**: more historical regions (each must be an exact union of today's subdivisions: add a line to `tools/hist-regions.txt`), and the names of smaller former states (`tools/hist-names.txt`).
-- **Smaller places**: more countries (Russia, Japan, ...) when trees need them.
-- **End of the test phase**: remove `noindex` once the above has settled.
+- **Smaller places**: more countries when trees need them.
