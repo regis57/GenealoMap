@@ -225,6 +225,16 @@ await step('historical borders, export, keyboard', async () => {
   await p.waitForFunction(() => reg.shown && reg.hist && /1880/.test($('#histnote').textContent) && /régions actuelles/.test($('#histnote').textContent), null, {timeout: 10000});
   check(await p.evaluate(() => reg.hist.some(h => h.y0 === 1871 && h.y1 === 1918) && [...reg.ld.values()].some(r => r.ok)), 'regions or Alsace-Lorraine not loaded');
   check(await p.evaluate(() => { LANG = 'de'; hist.names = null; const n = histName('Kingdom of France'); LANG = 'fr'; hist.names = null; return n === 'Königreich Frankreich'; }), 'former state names not translated');
+  // historical regions: the right ones for the year, named in the language, over the colours of the map; today's Länder give way, French départements stay
+  const regs = await p.evaluate(() => {
+    const at = (y, lo, la) => { S.year = y; return histRegs(y).filter(h => covers.isPointInPath(h.f, mx(lo) * 1000, my(la) * 1000, 'evenodd')).map(h => h.n[1] + (h.v > 1 ? '*' : '')); };
+    const r = {breslau: at(1880, 17.03, 51.1), koenigsberg: at(1905, 20.5, 54.7), munich: at(1850, 11.57, 48.13), prague: at(1900, 14.42, 50.08), naples: at(1840, 14.6, 40.95), trent: at(1600, 11.35, 46.5), arlon: at(1830, 5.8, 49.7), burgos: at(1900, -3.7, 42.35), evora: at(1950, -7.9, 38.55), warsaw: at(1850, 21, 52.2), vienna: at(2000, 16.4, 48.2)};
+    S.year = 1880; histRegs(1880); const left = cc => { const c = reg.ld.get(cc); if (!c || !c.ok) return null; regLeft(c); return [c.g.length, c.f.length]; };
+    return {...r, de: left('DE'), fr: left('FR')};
+  });
+  const want = {breslau: 'Silésie (Prusse)', koenigsberg: 'Prusse-Orientale', munich: 'Bavière,Haute-Bavière*', prague: 'Bohême', naples: 'Royaume des Deux-Siciles', trent: 'Cercle d’Autriche', arlon: 'Grand-duché de Luxembourg', burgos: 'Vieille-Castille', evora: 'Haut-Alentejo', warsaw: 'Royaume de Pologne', vienna: ''};
+  for (const k in want) check(regs[k].join() === want[k], `historical region at ${k}: ${regs[k].join() || 'none'}`);
+  check(regs.de && regs.de[0] === 0 && regs.fr && regs.fr[0] === regs.fr[1], "today's subdivisions under historical regions: " + JSON.stringify([regs.de, regs.fr]));
   const [dl] = await Promise.all([p.waitForEvent('download'), p.evaluate(() => $('#shImg').click())]);
   check(/\.png$/.test(dl.suggestedFilename()), 'image export did not produce a PNG');
   await p.focus('#map'); await p.keyboard.press('PageDown'); await p.keyboard.press('Enter');
