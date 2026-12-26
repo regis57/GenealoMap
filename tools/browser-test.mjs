@@ -87,7 +87,10 @@ const BIG = execFileSync(process.execPath, [join(root, 'tools/make-big-tree.mjs'
 // --- a small static server for this folder; /test-tree.ged is a published fictional tree
 const types = {'.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.csv': 'text/csv'};
 const server = createServer((req, res) => {
-  const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  // the same folder as Cloudflare Pages serves it: index.html answers with a redirect to the folder
+  if (path === '/pages/index.html') { res.writeHead(308, {location: './' + new URL(req.url, 'http://x').search}); res.end(); return; }
+  if (path.startsWith('/pages/')) path = path.slice(6);
   if (path === '/test-tree.ged') { res.writeHead(200, {'content-type': 'text/plain; charset=utf-8'}); res.end(SAMPLE); return; }
   const file = normalize(join(root, path === '/' ? 'index.html' : path));
   if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) { res.writeHead(404); res.end(); return; }
@@ -334,12 +337,13 @@ await step('share studio: video', async () => {
   await done(p, 'studio video');
 });
 
-await step('installable, and works offline once visited', async () => {
+for (const [host, dir] of [['', ''], [' (host that redirects index.html)', 'pages/']]) await step('installable, and works offline once visited' + host, async () => {
   const ctx = await browser.newContext({viewport: {width: 1300, height: 800}});
   const p = await ctx.newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(e.message));
-  await p.goto(base + 'index.html?lang=fr');
+  await p.goto(base + dir + 'index.html?lang=fr');
   await p.evaluate(() => navigator.serviceWorker.ready);
-  await p.waitForFunction(async () => { const c = await caches.open('genealomap-3'); return !!(await c.match('world.json')) && !!(await c.match('hist/1900.json')); }, null, {timeout: 30000});
+  // "ready" comes once everything is saved; the last file of the list proves it (waitForFunction would not wait for an async answer)
+  check(await p.evaluate(async name => { const c = await caches.open(name); return !!(await c.match('world.json')) && !!(await c.match('hist/2010.json')); }, /const CACHE = '([^']+)'/.exec(readFileSync(join(root, 'sw.js'), 'utf8'))[1]), 'offline copy incomplete');
   check(await p.evaluate(() => fetch('app/manifest.webmanifest').then(r => r.json()).then(m => m.icons.length >= 2 && m.start_url === '../')), 'manifest not served');
   await ctx.setOffline(true);
   await p.reload(); await p.waitForFunction(() => typeof S !== 'undefined' && S.persons.size === 14 && S.world, null, {timeout: 15000});
