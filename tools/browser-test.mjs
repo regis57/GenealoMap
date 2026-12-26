@@ -113,7 +113,9 @@ async function page(query, opt) {
   return p;
 }
 const done = async (p, label) => { check(!p.errors.length, label + ': console or page errors: ' + p.errors.slice(0, 3).join(' | ')); await p.close(); };
-const step = async (label, fn) => { const t = Date.now(); try { await fn(); } catch (e) { failures.push(label + ': ' + e.message.split('\n')[0]); } console.log((Date.now() - t + ' ms').padStart(8), label); };
+// `node tools/browser-test.mjs 2/3` runs one step in three (three such commands side by side make a full run); `... studio` runs the steps whose title holds the word
+const only = process.argv[2] || '', part = /^(\d+)\/(\d+)$/.exec(only); let nth = 0;
+const step = async (label, fn) => { nth++; if (part ? nth % +part[2] !== part[1] % part[2] : only && !label.includes(only)) return; const t = Date.now(); try { await fn(); } catch (e) { failures.push(label + ': ' + e.message.split('\n')[0]); } console.log((Date.now() - t + ' ms').padStart(8), label); };
 
 await step('every language loads without errors or untranslated labels', async () => {
   for (const l of ['fr', 'en', 'de', 'it', 'es', 'pt', 'nl', 'lb']) {
@@ -235,11 +237,65 @@ await step('historical borders, export, keyboard', async () => {
   const want = {breslau: 'Silésie (Prusse)', koenigsberg: 'Prusse-Orientale', munich: 'Bavière,Haute-Bavière*', prague: 'Bohême', naples: 'Royaume des Deux-Siciles', trent: 'Cercle d’Autriche', arlon: 'Grand-duché de Luxembourg', burgos: 'Vieille-Castille', evora: 'Haut-Alentejo', warsaw: 'Royaume de Pologne', vienna: ''};
   for (const k in want) check(regs[k].join() === want[k], `historical region at ${k}: ${regs[k].join() || 'none'}`);
   check(regs.de && regs.de[0] === 0 && regs.fr && regs.fr[0] === regs.fr[1], "today's subdivisions under historical regions: " + JSON.stringify([regs.de, regs.fr]));
-  const [dl] = await Promise.all([p.waitForEvent('download'), p.evaluate(() => $('#shImg').click())]);
-  check(/\.png$/.test(dl.suggestedFilename()), 'image export did not produce a PNG');
+  // the eastern tip of Russia lies across the 180th meridian: it must not draw a band around the world
+  check(await p.evaluate(() => { const at = (lo, la) => covers.isPointInPath(S.worldPath, mx(lo) * 1000, my(la) * 1000, 'evenodd'); return !at(0, 67) && !at(-30, 71.2 - 5) && at(-175, 67) && at(170, 67); }), 'land drawn in the sea north of Europe');
   await p.focus('#map'); await p.keyboard.press('PageDown'); await p.keyboard.press('Enter');
   check(await p.evaluate(() => S.sel.type !== 'year'), 'keyboard cannot open a place on the map');
   await done(p, 'borders');
+});
+
+await step('share studio: image', async () => {
+  const p = await page('?lang=fr&year=1990');
+  // the share menu of the device is replaced by a witness
+  await p.evaluate(() => { window.sent = []; Object.defineProperty(navigator, 'canShare', {configurable: true, value: d => d.files.length === 1}); Object.defineProperty(navigator, 'share', {configurable: true, value: async d => { sent.push([d.files[0].name, d.files[0].type, d.files[0].size, Object.keys(d).join()]); }});
+    window.said = []; const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, ...a) { if (this.canvas.id === 'stCv') said.push(String(t)); return f.call(this, t, ...a); }; });
+  await p.click('#sharebtn');
+  check(await p.evaluate(() => $('#studio').open && !S.playing), 'the studio did not open');
+  const sizes = {};
+  for (const f of ['v', 's', 'l', 'e']) { await p.click(`#stFmt [data-v=${f}]`); sizes[f] = await p.evaluate(() => [$('#stCv').width, $('#stCv').height].join('x')); }
+  check(sizes.v === '1080x1920' && sizes.s === '1080x1080' && sizes.l === '1920x1080' && /^2400x\d+$|^\d+x2400$/.test(sizes.e), 'image sizes: ' + JSON.stringify(sizes));
+  await p.waitForFunction(() => studio.png); await p.click('#stShare'); await p.waitForFunction(() => sent.length === 1);
+  const s = await p.evaluate(() => sent[0]);
+  check(s[0] === 'genealomap-1990.png' && s[1] === 'image/png' && s[2] > 20000 && s[3] === 'files', 'shared image: ' + s.join());
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#stSave')]);
+  check(/\.png$/.test(dl.suggestedFilename()), 'image export did not produce a PNG');
+  // people presumed living: absent from the picture, which says so; back when the box is unticked
+  const look = () => p.evaluate(() => { said = []; stDraw(); const c = stCounts(); return {n: onStage(stScene(), () => viewData(1990).living.map(x => x.alive)), y1: c.y1, said: said.join('|')}; });
+  const hid = await look(); await p.uncheck('#shLiving'); const all = await look(); await p.check('#shLiving');
+  check(hid.n.length && !hid.n.includes(true) && all.n.includes(true) && all.y1 > hid.y1, 'living people in a shared image: ' + JSON.stringify([hid.n, all.n]));
+  check(/présumées vivantes non montrées/.test(hid.said) && !/présumées vivantes/.test(all.said), 'the picture does not say that living people are left out');
+  check(await p.evaluate(() => { const own = S.year; let bad = 0; for (let y = S.minY; y <= S.maxY; y++) for (const l of onStage({...stScene(), year: y}, () => stEvents(y))) for (const q of S.persons.values()) if (q.alive && l.includes(q.name)) bad++; return bad === 0 && S.year === own && !share.on; }), 'a living person is announced in a shared image');
+  // a life, only of someone who can be shown
+  check(await p.evaluate(() => !!studio.life && !P(studio.life).alive || !studio.life), 'the life of a living person is offered');
+  await p.click('#stX'); await p.waitForFunction(() => !studio.open && !$('#studio').open, null, {timeout: 5000});
+  // the tree: boxes and fan, names of the living replaced
+  for (const c of ['w', 'f']) {
+    await p.evaluate(c => { tree.pref = c; setView(true); $('#sharebtn').click(); }, c); await p.waitForFunction(() => studio.png, null, {timeout: 10000});
+    const r = await p.evaluate(() => ({what: studio.what.i, w: $('#stCv').width, said: said.join('|'), page: $('#treebody').textContent}));
+    check(r.what === 'tree' && r.w > 600, 'tree picture: ' + r.what + ' ' + r.w);
+    if (c === 'w') check(/Baptiste VERNHET/.test(r.said) && /Personne vivante/.test(r.said) && !/\|Camille/.test(r.said), 'tree picture: names');
+    check(/Camille/.test(r.page), 'the tree on the page lost its names');
+    await p.evaluate(() => { said = []; $('#stX').click(); setView(false); }); await p.waitForFunction(() => !studio.open);
+  }
+  await done(p, 'studio image');
+});
+
+await step('share studio: video', async () => {
+  const p = await page('?lang=en&year=1900');
+  await p.evaluate(() => { studio.test = 1.5; const g = [...S.persons.values()].find(q => !q.alive && q.name.startsWith('Julien')); selectPerson(g.id, true); });
+  await p.click('#sharebtn'); await p.click('#stKind [data-v=v]'); await p.selectOption('#stWhat', 'life');
+  check(await p.evaluate(() => [$('#stCv').width, $('#stCv').height].join('x')) === '720x1280', 'video size');
+  await p.click('#stRec'); await p.waitForFunction(() => studio.rec && studio.rec.mr, null, {timeout: 15000});
+  await p.waitForFunction(() => studio.blob, null, {timeout: 30000});
+  const v = await p.evaluate(() => ({n: studio.name, s: studio.blob.size, t: studio.blob.type, m: $('#shMsg').textContent, y: S.year, o: [$('#stSave').hidden, $('#stAgain').hidden, $('#stRec').hidden].join()}));
+  check(/^genealomap-1936-2011\.(mp4|webm)$/.test(v.n) && /^video\//.test(v.t) && v.s > 5000 && /ready/.test(v.m), 'video: ' + JSON.stringify(v));
+  check(v.o === 'false,false,true' && v.y !== 2011, 'state after the recording: ' + v.o + ' ' + v.y);
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#stSave')]); check(dl.suggestedFilename() === v.n, 'video not saved');
+  await p.click('#stAgain'); check(await p.evaluate(() => !studio.blob && !$('#stRec').hidden), 'cannot start again');
+  // closing while recording drops the video
+  await p.click('#stRec'); await p.waitForFunction(() => studio.rec && studio.rec.mr, null, {timeout: 15000}); await p.click('#stX'); await p.waitForFunction(() => !studio.rec, null, {timeout: 10000});
+  check(await p.evaluate(() => !studio.blob && !studio.open), 'a dropped recording was kept');
+  await done(p, 'studio video');
 });
 
 await step('installable, and works offline once visited', async () => {

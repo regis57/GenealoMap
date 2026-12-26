@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GenealoMap</title>
 <meta name="description" content="Play a family tree on a map, year by year. Open a GEDCOM, spreadsheet or CSV file: it is read in your browser and never uploaded.">
-<!-- Test phase: keeps search engines away. Remove this line when you want the page to be indexed. -->
+<!-- Search engines are kept away on purpose. -->
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <!-- Icône de la page (source : tools/icon.svg), incluse ici pour que la page reste autonome. -->
@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <!-- The browser itself blocks any transfer of data to another site: connections are limited to this folder (plus OpenStreetMap images if the visitor opts in).
      Only the script below may run: its fingerprint is in the policy. After any change to the script, run: node tools/check.mjs --fix -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tTmMq2bB7WsTjcyhk1yZuygWpHiLjIjIA/ijBAkiHUI='; style-src 'sha256-vx7mrqclx87V78duXEAtcGaF2ZKwMVlyGTN1F751Xs0='; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ubs+f2XkSelSQmVLEZLrv3FI9J3hhAw4eIWshlRUuJk='; style-src 'sha256-DRHkF56O0i1Dm+gdHC+OOp96R3eGa6yyAo1KvBRe4Vg='; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <style>
 /* Layout : application plein écran — carte au centre, frise temporelle flottante en haut à gauche, fiche à droite (en bas sur téléphone). */
 :root{
@@ -70,6 +70,7 @@ main{flex:1 1 0;min-height:0;display:flex}
 #map:focus-visible{outline-offset:-3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #histnote{color:var(--muted);font-size:11px}
+.tmode #histnote{display:none}
 .sech{display:block;margin-top:14px}
 .cl{font-size:13px;padding:2px 6px;overflow-wrap:anywhere}
 /* Vue en arbre : listes imbriquées, traits de liaison en CSS. .tv = de haut en bas, .tv.up = ascendants au-dessus, .th = de gauche à droite. */
@@ -175,6 +176,22 @@ main{flex:1 1 0;min-height:0;display:flex}
 .proofs a:hover{border-color:var(--direct);background:var(--chip)}
 a{color:var(--direct)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#sharebtn{margin-left:auto;font-weight:600;border-color:var(--direct);color:var(--direct)}#sharebtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:5px}
+#studio{width:min(980px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow);overflow:auto}
+#studio::backdrop{background:rgba(10,20,30,.55)}
+.sthead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+.sthead strong{font-family:var(--f-display);font-size:16px}
+.stbody{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:auto 1fr;gap:14px 20px;padding:16px}
+.stview{grid-row:1/3;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:10px;padding:12px;min-height:200px}
+.stview canvas{display:block;max-width:100%;max-height:min(66dvh,600px);border-radius:6px;box-shadow:var(--shadow)}
+.stopts{display:flex;flex-direction:column;gap:12px}.stopts>label:not(:has(input[type=checkbox])),.stopts>div{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.stopts>label:has(input[type=checkbox]){display:flex;gap:7px;align-items:baseline;font-size:13px}.stopts select.mini,.stopts input[type=text]{padding:7px 9px;font-size:13px;width:100%;min-width:0}
+.stopts input[type=text]{border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink)}
+.stopts .seg{display:flex}.stopts .seg button{flex:1;padding:7px 6px;font-size:12.5px}
+.stopts.busy{opacity:.5;pointer-events:none}
+.stend .acts{margin-top:8px}.stend p{margin:10px 0 0;font-size:12px}.stbar progress{width:100%;accent-color:var(--direct)}
+#studio [hidden]{display:none!important}
+@media (max-height:600px) and (min-width:761px){.sthead{padding:7px 14px}.stview{align-self:start;position:sticky;top:62px;padding:8px}.stview canvas{max-height:calc(100dvh - 118px)}}
 #settings{position:absolute;z-index:40;top:52px;right:max(12px,env(safe-area-inset-right,0px));width:min(340px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px;max-height:calc(100% - 64px);overflow:auto}
 #settings summary{cursor:pointer;font-size:13px;margin-top:10px}
 #settings a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
@@ -190,7 +207,7 @@ html,body{margin:0}[hidden]{display:none!important}
 @media (max-width:1180px){#legend{display:none}}
 /* Vue en arbre quand la barre d'outils ne tient pas à côté de la frise : une colonne (la frise, les outils, puis l'arbre qui prend toute la hauteur restante) */
 @media (max-width:1230px){
-  .tmode{display:flex;flex-direction:column}.tmode #time{position:static;flex:0 0 auto;margin:10px 10px 0}
+  .tmode{display:flex;flex-direction:column}.tmode #time{position:static;flex:0 0 auto;width:auto;margin:10px 10px 0}.tmode #time .trow{gap:6px}.tmode #time .trow .mini{padding:4px 5px}
   #treebar{position:static;flex:0 0 auto;margin:8px 10px 0;max-width:none;justify-content:flex-start}
   #tree{position:relative;inset:auto;flex:1 1 0;min-height:0;margin-top:8px}
 }
@@ -201,7 +218,9 @@ html,body{margin:0}[hidden]{display:none!important}
   #tree{padding:8px 8px 50px}#treebody>.note{font-size:12px;margin-top:0}.nd{width:138px;font-size:12px}main.tview #panel{flex-basis:34%}
   main{flex-direction:column}
   .bar{gap:6px 8px;padding-block:6px}.bar h1{font-size:15px}#filechip,.bar .spacer{display:none}.search{flex:1 1 120px}
-  .bar h1{margin-right:auto}#lang,#setbtn{order:1}#refchip{order:2}.search,#filelabel,#viewbtn{order:3} /* le nom, la langue et les réglages sur la même ligne : une ligne de plus pour la carte ou l'arbre */
+  .bar h1{margin-right:auto}#lang,#setbtn{order:1}#refchip{order:2}.search,#filelabel,#viewbtn{order:3}
+  .stbody{display:flex;flex-direction:column;padding:12px;gap:12px}.stview{padding:8px;min-height:0}.stview canvas{max-height:36dvh}.stend{position:sticky;bottom:0;background:var(--panel);margin:0 -12px -12px;padding:8px 12px 12px;border-top:1px solid var(--line)}.stend p{margin-top:8px}
+  /* le nom, la langue et les réglages sur la même ligne : une ligne de plus pour la carte ou l'arbre */
   #time .trow{gap:6px}#time .trow .mini{padding:4px 5px}
   #time{padding:8px 10px;gap:4px}#histo,.ticks{display:none}#play{width:36px;height:36px}
   #panel{flex:0 0 44%;max-width:none;border-left:0;border-top:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px))}
@@ -240,6 +259,7 @@ html,body{margin:0}[hidden]{display:none!important}
           <span class="spacer"></span>
           <button type="button" class="mini" id="dir">past → present</button>
           <select class="mini" id="speed"><option value="2"></option><option value="6" selected></option><option value="15"></option><option value="40"></option></select>
+          <button type="button" class="mini" id="sharebtn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V1.8M4.8 4.6 8 1.5l3.2 3.1M3.5 7.5h-1v7h11v-7h-1"/></svg><span data-i="sShare"></span></button>
         </div>
         <canvas id="histo" aria-hidden="true"></canvas>
         <input id="slider" type="range" min="1500" max="2026" step="1" value="1900">
@@ -276,10 +296,6 @@ html,body{margin:0}[hidden]{display:none!important}
       <input type="text" id="tpl" placeholder="https://example.org/person?id={id}">
       <span class="sub" data-i="sTplHint"></span></label>
     <div class="acts"><button type="button" class="btn" id="places" data-i="sPlaces"></button><button type="button" class="btn" id="sample" data-i="sSample"></button><button type="button" class="btn" id="forget" data-i="sForget"></button><button type="button" class="btn" id="csvtpl" data-i="tplCsv"></button><button type="button" class="btn" id="chrono" data-i="chrono"></button></div>
-    <strong class="sech" data-i="sShare"></strong>
-    <label><input type="checkbox" id="shLiving" checked> <span data-i="shLiving"></span></label>
-    <div class="acts"><button type="button" class="btn" id="shImg" data-i="shImg"></button><button type="button" class="btn" id="shVid" data-i="shVid"></button></div>
-    <div class="sub" id="shMsg" role="status"></div>
     <strong class="sech" data-i="sOffline"></strong>
     <div class="sub" id="offMsg" role="status"></div>
     <div class="acts"><button type="button" class="btn" id="install" data-i="sInstall" hidden></button></div>
@@ -289,6 +305,29 @@ html,body{margin:0}[hidden]{display:none!important}
     <div class="acts"><a class="btn" id="support">Buy me a beer</a><a class="btn" href="https://github.com/regis57/GenealoMap" target="_blank" rel="noopener"><span data-i="code"></span> ↗</a></div>
   </div>
 </div>
+<!-- Atelier de partage : une image ou une vidéo de la frise, faite ici même, puis confiée au menu de partage de l'appareil si on le demande. -->
+<dialog id="studio" aria-labelledby="stT">
+  <div class="sthead"><strong id="stT" data-i="stT"></strong><button type="button" class="btn" id="stX" data-i="stX"></button></div>
+  <div class="stbody">
+    <div class="stview"><canvas id="stCv" role="img"></canvas></div>
+    <div class="stopts" id="stOpts">
+      <span class="seg" id="stKind" role="group"><button type="button" data-v="i" data-i="stImg"></button><button type="button" data-v="v" data-i="stVid"></button></span>
+      <label><span data-i="stWhat"></span> <select class="mini" id="stWhat"></select></label>
+      <div><span data-i="stFmt"></span><span class="seg" id="stFmt" role="group"><button type="button" data-v="v" data-i="stV"></button><button type="button" data-v="s" data-i="stS"></button><button type="button" data-v="l" data-i="stL"></button><button type="button" data-v="e" data-i="stE"></button></span><span class="sub" id="stFmtH"></span></div>
+      <label id="stDurL"><span data-i="stDur"></span> <select class="mini" id="stDur"><option value="15"></option><option value="30" selected></option><option value="60"></option></select></label>
+      <label id="stCamL"><span data-i="stCam"></span> <select class="mini" id="stCam"><option value="a" data-i="stAuto"></option><option value="k" data-i="stKeep"></option></select></label>
+      <label><span data-i="stTitle"></span> <input type="text" id="stTitle" maxlength="60" autocomplete="off"></label>
+      <label id="stCapL"><input type="checkbox" id="stCap" checked> <span data-i="stCap"></span></label>
+      <label><input type="checkbox" id="shLiving" checked> <span data-i="shLiving"></span></label>
+    </div>
+    <div class="stend">
+      <div class="stbar" id="stBar" hidden><progress id="stProg" max="1" value="0"></progress></div>
+      <div class="sub" id="shMsg" role="status"></div>
+      <div class="acts"><button type="button" class="btn primary" id="stRec"></button><button type="button" class="btn primary" id="stShare" data-i="stShare"></button><button type="button" class="btn" id="stSave" data-i="stSave"></button><button type="button" class="btn" id="stCopy" data-i="stCopy"></button><button type="button" class="btn" id="stAgain" data-i="stAgain"></button></div>
+      <p class="sub" data-i="stInfo"></p>
+    </div>
+  </div>
+</dialog>
 
 <script>
 "use strict";
@@ -407,7 +446,7 @@ es:{open:"Abrir un archivo",settings:"Ajustes",search:"Buscar una persona…",sa
  tooBig:"Archivo demasiado grande (60 MB como máximo).",tplCsv:"Descargar el modelo CSV",noRes:"Sin resultados",yearL:"Año",speedL:"Velocidad",noName:"(sin nombre)",mapL:"Mapa",detL:"Detalles",code:"Código fuente",
  sHist:"Fronteras de época (del año 800 a hoy)",sHistHint:"Trazados aproximados en 30 fechas de referencia, según el proyecto historical-basemaps: el mapa muestra la última fecha de referencia pasada, indicada con «≈». Línea discontinua: frontera incierta.",sHistKo:"No disponible: falta la carpeta «hist» en este alojamiento.",histOf:"fronteras ≈ {0}",
  sTheme:"Apariencia:",thAuto:"según el dispositivo",thLight:"clara",thDark:"oscura",
- sShare:"Compartir",shLiving:"No mostrar a las personas presuntamente vivas",shImg:"Imagen (PNG)",shVid:"Animación (vídeo)",shStop:"Detener la grabación",shRec:"Grabación en curso: termina al final de la reproducción o al pausar.",shKo:"Este navegador no puede grabar vídeo.",shHidden:"personas presuntamente vivas no mostradas",
+ sShare:"Compartir",shLiving:"No mostrar a las personas presuntamente vivas",shStop:"Detener la grabación",shKo:"Este navegador no puede grabar vídeo.",shHidden:"personas presuntamente vivas no mostradas",
  kbT:"Atajos de teclado",kbHelp:"Espacio: reproducir o pausar. Flechas izquierda y derecha: año anterior o siguiente. En el mapa (tecla Tab para llegar a él): flechas para moverlo, + y − para acercar o alejar, 0 para ver toda la familia, Av Pág y Re Pág para pasar de un lugar a otro, Intro para abrirlo, Esc para volver al año.",
  chrono:"Versión en texto de la animación",chronoIntro:"Nacimientos, matrimonios y defunciones fechados, en el sentido de reproducción. Elija un año para verlo en el mapa.",
  badZip:"Este navegador no ha podido leer el archivo comprimido (.gdz, .xlsx, .ods)."},
@@ -432,7 +471,7 @@ pt:{open:"Abrir um ficheiro",settings:"Definições",search:"Procurar uma pessoa
  tooBig:"Ficheiro demasiado grande (60 MB no máximo).",tplCsv:"Descarregar o modelo CSV",noRes:"Sem resultados",yearL:"Ano",speedL:"Velocidade",noName:"(sem nome)",mapL:"Mapa",detL:"Pormenores",code:"Código-fonte",
  sHist:"Fronteiras de época (do ano 800 até hoje)",sHistHint:"Traçados aproximados em 30 datas de referência, segundo o projeto historical-basemaps: o mapa mostra a última data de referência passada, indicada com «≈». Tracejado: fronteira incerta.",sHistKo:"Indisponível: falta a pasta «hist» neste alojamento.",histOf:"fronteiras ≈ {0}",
  sTheme:"Aparência:",thAuto:"conforme o dispositivo",thLight:"clara",thDark:"escura",
- sShare:"Partilhar",shLiving:"Não mostrar as pessoas presumivelmente vivas",shImg:"Imagem (PNG)",shVid:"Animação (vídeo)",shStop:"Parar a gravação",shRec:"Gravação em curso: termina no fim da reprodução ou ao pausar.",shKo:"Este navegador não consegue gravar vídeo.",shHidden:"pessoas presumivelmente vivas não mostradas",
+ sShare:"Partilhar",shLiving:"Não mostrar as pessoas presumivelmente vivas",shStop:"Parar a gravação",shKo:"Este navegador não consegue gravar vídeo.",shHidden:"pessoas presumivelmente vivas não mostradas",
  kbT:"Atalhos de teclado",kbHelp:"Espaço: reproduzir ou pausar. Setas esquerda e direita: ano anterior ou seguinte. No mapa (tecla Tab para lá chegar): setas para o deslocar, + e − para aproximar ou afastar, 0 para ver toda a família, Page Down e Page Up para passar de um lugar a outro, Enter para o abrir, Esc para voltar ao ano.",
  chrono:"Versão em texto da animação",chronoIntro:"Nascimentos, casamentos e óbitos datados, no sentido da reprodução. Escolha um ano para o ver no mapa.",
  badZip:"Este navegador não conseguiu ler o ficheiro comprimido (.gdz, .xlsx, .ods)."},
@@ -457,7 +496,7 @@ nl:{open:"Bestand openen",settings:"Instellingen",search:"Persoon zoeken…",sam
  tooBig:"Bestand te groot (hoogstens 60 MB).",tplCsv:"Het CSV-sjabloon downloaden",noRes:"Geen resultaat",yearL:"Jaar",speedL:"Snelheid",noName:"(zonder naam)",mapL:"Kaart",detL:"Details",code:"Broncode",
  sHist:"Historische grenzen (800 tot nu)",sHistHint:"Benaderde grenzen op 30 peildata, volgens het project historical-basemaps: de kaart toont de laatste voorbije peildatum, aangeduid met “≈”. Stippellijn: onzekere grens.",sHistKo:"Niet beschikbaar: de map “hist” ontbreekt op deze host.",histOf:"grenzen ≈ {0}",
  sTheme:"Weergave:",thAuto:"volgens het apparaat",thLight:"licht",thDark:"donker",
- sShare:"Delen",shLiving:"Vermoedelijk levende personen niet tonen",shImg:"Afbeelding (PNG)",shVid:"Animatie (video)",shStop:"Opname stoppen",shRec:"Opname bezig: ze eindigt aan het einde van het afspelen of bij pauze.",shKo:"Deze browser kan geen video opnemen.",shHidden:"vermoedelijk levende personen niet getoond",
+ sShare:"Delen",shLiving:"Vermoedelijk levende personen niet tonen",shStop:"Opname stoppen",shKo:"Deze browser kan geen video opnemen.",shHidden:"vermoedelijk levende personen niet getoond",
  kbT:"Sneltoetsen",kbHelp:"Spatie: afspelen of pauzeren. Pijl links en rechts: vorig of volgend jaar. Op de kaart (bereikbaar met Tab): pijlen om te verschuiven, + en − om te zoomen, 0 om de hele familie te zien, Page Down en Page Up om van plaats naar plaats te gaan, Enter om ze te openen, Esc om naar het jaar terug te keren.",
  chrono:"Tekstversie van de animatie",chronoIntro:"Gedateerde geboorten, huwelijken en overlijdens, in de afspeelrichting. Kies een jaar om het op de kaart te tonen.",
  badZip:"Deze browser kon het gecomprimeerde bestand (.gdz, .xlsx, .ods) niet lezen."},
@@ -482,7 +521,7 @@ lb:{open:"Fichier opmaachen",settings:"Astellungen",search:"Eng Persoun sichen�
  tooBig:"Fichier ze grouss (héchstens 60 MB).",tplCsv:"CSV-Virlag eroflueden",noRes:"Kee Resultat",yearL:"Joer",speedL:"Vitess",noName:"(ouni Numm)",mapL:"Kaart",detL:"Detailer",code:"Quellcode",
  sHist:"Historesch Grenzen (800 bis haut)",sHistHint:"Ongeféier Grenzen op 30 Stéchdatumen, nom Projet historical-basemaps: d’Kaart weist de leschte Stéchdatum, dee scho vergaangen ass, mat „≈“ markéiert. Gestréchelt Linn: onsécher Grenz.",sHistKo:"Net disponibel: den Dossier „hist“ feelt op dësem Server.",histOf:"Grenzen ≈ {0}",
  sTheme:"Ausgesinn:",thAuto:"wéi um Apparat",thLight:"hell",thDark:"däischter",
- sShare:"Deelen",shLiving:"Persounen, déi wuel nach liewen, net weisen",shImg:"Bild (PNG)",shVid:"Animatioun (Video)",shStop:"Opnam stoppen",shRec:"Opnam leeft: si hält um Enn vum Ofspillen oder bei der Paus op.",shKo:"Dëse Browser ka kee Video ophuelen.",shHidden:"Persounen, déi wuel nach liewen, net gewisen",
+ sShare:"Deelen",shLiving:"Persounen, déi wuel nach liewen, net weisen",shStop:"Opnam stoppen",shKo:"Dëse Browser ka kee Video ophuelen.",shHidden:"Persounen, déi wuel nach liewen, net gewisen",
  kbT:"Tastekombinatiounen",kbHelp:"Espace: ofspillen oder Paus. Feiler lénks a riets: Joer virdrun oder duerno. Op der Kaart (mat Tab z’erreechen): Feiler fir se ze réckelen, + an − fir ze zoomen, 0 fir déi ganz Famill ze gesinn, Page Down a Page Up fir vun Uert zu Uert ze goen, Enter fir en opzemaachen, Esc fir bei d’Joer zréckzekommen.",
  chrono:"Textversioun vun der Animatioun",chronoIntro:"Datéiert Gebuerten, Hochzäiten an Doudesfäll, an der Ofspillrichtung. Wielt e Joer, fir et op der Kaart ze weisen.",
  badZip:"Dëse Browser konnt de kompriméierte Fichier (.gdz, .xlsx, .ods) net liesen."}
@@ -634,7 +673,7 @@ fr:{tooBig:"Fichier trop volumineux (60 Mo au plus).",tplCsv:"Télécharger le m
  drop:"Déposez le fichier ici (GEDCOM, tableur ou CSV)",
  sHist:"Frontières d’époque (de l’an 800 à aujourd’hui)",sHistHint:"Tracés approximatifs à 30 dates repères, d’après le projet historical-basemaps : la carte montre la dernière date repère passée, indiquée par « ≈ ». Pointillés : frontière incertaine.",sHistKo:"Indisponible : le dossier « hist » manque sur cet hébergement.",histOf:"frontières ≈ {0}",
  sTheme:"Apparence :",thAuto:"selon l’appareil",thLight:"claire",thDark:"sombre",
- sShare:"Partager",shLiving:"Ne pas montrer les personnes présumées vivantes",shImg:"Image (PNG)",shVid:"Animation (vidéo)",shStop:"Arrêter l’enregistrement",shRec:"Enregistrement en cours : il se termine à la fin de la lecture ou à la pause.",shKo:"Ce navigateur ne sait pas enregistrer de vidéo.",shHidden:"personnes présumées vivantes non montrées",
+ sShare:"Partager",shLiving:"Ne pas montrer les personnes présumées vivantes",shStop:"Arrêter l’enregistrement",shKo:"Ce navigateur ne sait pas enregistrer de vidéo.",shHidden:"personnes présumées vivantes non montrées",
  kbT:"Raccourcis clavier",kbHelp:"Espace : lecture ou pause. Flèches gauche et droite : année précédente ou suivante. Sur la carte (touche Tab pour l’atteindre) : flèches pour la déplacer, + et − pour zoomer, 0 pour voir toute la famille, Page suivante et Page précédente pour passer d’un lieu à l’autre, Entrée pour l’ouvrir, Échap pour revenir à l’année.",
  chrono:"Version texte de l’animation",chronoIntro:"Naissances, mariages et décès datés, dans le sens de lecture. Choisissez une année pour l’afficher sur la carte.",
  badZip:"Ce navigateur n’a pas pu lire le fichier compressé (.gdz, .xlsx, .ods).",histCredit:" Frontières d’époque : historical-basemaps, A. Ourednik (GPL 3.0)."},
@@ -642,7 +681,7 @@ en:{tooBig:"File too large (60 MB at most).",tplCsv:"Download the CSV template",
  drop:"Drop the file here (GEDCOM, spreadsheet or CSV)",
  sHist:"Historical borders (800 to today)",sHistHint:"Approximate outlines at 30 reference dates, from the historical-basemaps project: the map shows the latest reference date already passed, marked “≈”. Dashed line: uncertain border.",sHistKo:"Not available: the “hist” folder is missing on this host.",histOf:"borders ≈ {0}",
  sTheme:"Appearance:",thAuto:"as on the device",thLight:"light",thDark:"dark",
- sShare:"Share",shLiving:"Leave out people presumed living",shImg:"Image (PNG)",shVid:"Animation (video)",shStop:"Stop recording",shRec:"Recording: it ends when playback finishes or is paused.",shKo:"This browser cannot record video.",shHidden:"people presumed living not shown",
+ sShare:"Share",shLiving:"Leave out people presumed living",shStop:"Stop recording",shKo:"This browser cannot record video.",shHidden:"people presumed living not shown",
  kbT:"Keyboard shortcuts",kbHelp:"Space: play or pause. Left and right arrows: previous or next year. On the map (reach it with Tab): arrows to move it, + and − to zoom, 0 to show the whole family, Page Down and Page Up to go from place to place, Enter to open one, Esc to return to the year.",
  chrono:"Text version of the animation",chronoIntro:"Dated births, marriages and deaths, in playback order. Choose a year to show it on the map.",
  badZip:"This browser could not read the compressed file (.gdz, .xlsx, .ods).",histCredit:" Historical borders: historical-basemaps, A. Ourednik (GPL 3.0)."},
@@ -650,7 +689,7 @@ de:{tooBig:"Datei zu groß (höchstens 60 MB).",tplCsv:"CSV-Vorlage herunterlade
  drop:"Datei hier ablegen (GEDCOM, Tabelle oder CSV)",
  sHist:"Historische Grenzen (800 bis heute)",sHistHint:"Ungefähre Grenzverläufe zu 30 Stichjahren, nach dem Projekt historical-basemaps: Die Karte zeigt das letzte bereits erreichte Stichjahr, gekennzeichnet mit „≈“. Gestrichelt: unsichere Grenze.",sHistKo:"Nicht verfügbar: Der Ordner „hist“ fehlt auf diesem Server.",histOf:"Grenzen ≈ {0}",
  sTheme:"Darstellung:",thAuto:"wie am Gerät",thLight:"hell",thDark:"dunkel",
- sShare:"Teilen",shLiving:"Vermutlich lebende Personen nicht zeigen",shImg:"Bild (PNG)",shVid:"Animation (Video)",shStop:"Aufnahme beenden",shRec:"Aufnahme läuft: Sie endet am Ende der Wiedergabe oder bei Pause.",shKo:"Dieser Browser kann kein Video aufnehmen.",shHidden:"vermutlich lebende Personen nicht gezeigt",
+ sShare:"Teilen",shLiving:"Vermutlich lebende Personen nicht zeigen",shStop:"Aufnahme beenden",shKo:"Dieser Browser kann kein Video aufnehmen.",shHidden:"vermutlich lebende Personen nicht gezeigt",
  kbT:"Tastaturkürzel",kbHelp:"Leertaste: Abspielen oder Pause. Pfeil links und rechts: voriges oder nächstes Jahr. Auf der Karte (mit Tab erreichbar): Pfeile zum Verschieben, + und − zum Zoomen, 0 für die ganze Familie, Bild ab und Bild auf von Ort zu Ort, Eingabe zum Öffnen, Esc zurück zum Jahr.",
  chrono:"Textfassung der Animation",chronoIntro:"Datierte Geburten, Heiraten und Todesfälle in Abspielrichtung. Wählen Sie ein Jahr, um es auf der Karte zu zeigen.",
  badZip:"Dieser Browser konnte die komprimierte Datei (.gdz, .xlsx, .ods) nicht lesen.",histCredit:" Historische Grenzen: historical-basemaps, A. Ourednik (GPL 3.0)."},
@@ -658,7 +697,7 @@ it:{tooBig:"File troppo grande (60 MB al massimo).",tplCsv:"Scarica il modello C
  drop:"Rilascia qui il file (GEDCOM, foglio di calcolo o CSV)",
  sHist:"Confini d’epoca (dall’anno 800 a oggi)",sHistHint:"Tracciati approssimativi a 30 date di riferimento, dal progetto historical-basemaps: la mappa mostra l’ultima data di riferimento già trascorsa, indicata con «≈». Tratteggio: confine incerto.",sHistKo:"Non disponibile: su questo host manca la cartella «hist».",histOf:"confini ≈ {0}",
  sTheme:"Aspetto:",thAuto:"come sul dispositivo",thLight:"chiaro",thDark:"scuro",
- sShare:"Condividi",shLiving:"Non mostrare le persone presumibilmente viventi",shImg:"Immagine (PNG)",shVid:"Animazione (video)",shStop:"Ferma la registrazione",shRec:"Registrazione in corso: termina alla fine della riproduzione o alla pausa.",shKo:"Questo browser non può registrare video.",shHidden:"persone presumibilmente viventi non mostrate",
+ sShare:"Condividi",shLiving:"Non mostrare le persone presumibilmente viventi",shStop:"Ferma la registrazione",shKo:"Questo browser non può registrare video.",shHidden:"persone presumibilmente viventi non mostrate",
  kbT:"Scorciatoie da tastiera",kbHelp:"Spazio: riproduci o pausa. Frecce sinistra e destra: anno precedente o successivo. Sulla mappa (raggiungibile con Tab): frecce per spostarla, + e − per lo zoom, 0 per vedere tutta la famiglia, Pag giù e Pag su per passare da un luogo all’altro, Invio per aprirlo, Esc per tornare all’anno.",
  chrono:"Versione testuale dell’animazione",chronoIntro:"Nascite, matrimoni e morti datati, nel verso di riproduzione. Scegli un anno per mostrarlo sulla mappa.",
  badZip:"Questo browser non è riuscito a leggere il file compresso (.gdz, .xlsx, .ods).",histCredit:" Confini d’epoca: historical-basemaps, A. Ourednik (GPL 3.0)."}};
@@ -730,6 +769,16 @@ pt:{sReg:"Regiões e províncias",sRegHint:"Visíveis ao aproximar. A violeta: a
 nl:{sReg:"Regio’s en provincies",sRegHint:"Zichtbaar bij inzoomen. In violet: de regio’s van toen, met hun jaren (Duitse staten, provincies van Pruisen, Oostenrijkse kroonlanden, Italiaanse staten, Elzas-Lotharingen, regio’s van Spanje en Portugal…). Elders, fijn gestippeld: de grenzen van vandaag, aangeduid als “huidige regio’s”.",regCredit:" Historische regio’s: HistoGIS, Oostenrijkse Academie van Wetenschappen, en Carta Administrativa Oficial de Portugal, DGT (CC BY 4.0).",regNow:"huidige regio’s"},
 lb:{sReg:"Regiounen a Provënzen",sRegHint:"Siichtbar beim Vergréisseren. A Violett: d’Regioune vun der Zäit, mat hire Joren (däitsch Staaten, preisesch Provënzen, éisträichesch Krounlänner, italieenesch Staaten, Elsass-Lothringen, Regioune vu Spuenien a Portugal…). Soss, fäi gepünktelt: d’Grenze vun haut, als „aktuell Regiounen“ markéiert.",regCredit:" Historesch Regiounen: HistoGIS, Éisträichesch Akademie vun de Wëssenschaften, a Carta Administrativa Oficial de Portugal, DGT (CC BY 4.0).",regNow:"aktuell Regiounen"}};
 for(const k in LR){Object.assign(L[k],LR[k]);L[k].about+=LR[k].regCredit}
+const LS={
+fr:{stT:"Image ou vidéo à partager",stX:"Fermer",stImg:"Image",stVid:"Vidéo",stWhat:"Sujet",stNow:"L’année {0}",stAll:"Toute la frise, {0} → {1}",stFrom:"À partir de l’année affichée, {0} → {1}",stLife:"Une vie : {0}",stTree:"L’arbre affiché",stFmt:"Format",stV:"Vertical",stS:"Carré",stL:"Paysage",stE:"Écran",stVh:"9:16 · stories, Reels, TikTok, Shorts, statut WhatsApp",stSh:"1:1 · fil Instagram ou Facebook",stLh:"16:9 · YouTube, LinkedIn, X, ordinateur",stEh:"Mêmes proportions que l’écran",stEt:"Taille de l’arbre entier",stDur:"Durée",stSec:"{0} secondes",stCam:"Cadrage",stAuto:"Suivre la famille",stKeep:"Garder ma vue de la carte",stTitle:"Titre (facultatif)",stCap:"Annoncer naissances, mariages et décès",stRec:"Créer la vidéo",stShare:"Partager…",stSave:"Télécharger",stCopy:"Copier l’image",stAgain:"Refaire",stInfo:"Tout est fait dans votre navigateur : rien ne part tant que vous n’appuyez pas sur « Partager ».",stLoad:"Préparation des cartes…",stGo:"Enregistrement : encore {0} s. Gardez cette page à l’écran.",stOk:"Vidéo prête : {0} s, {1} Mo.",stNo:"Ce navigateur n’ouvre pas le menu de partage : téléchargez le fichier, puis ajoutez-le à votre publication.",stWebm:"Ce navigateur produit du WebM, que certains réseaux refusent ; Chrome, Edge et Safari récents produisent du MP4.",stCopied:"Image copiée : collez-la dans votre publication.",stFail:"Le partage n’a pas abouti : téléchargez le fichier."},
+en:{stT:"Image or video to share",stX:"Close",stImg:"Image",stVid:"Video",stWhat:"Subject",stNow:"The year {0}",stAll:"The whole timeline, {0} → {1}",stFrom:"From the year shown, {0} → {1}",stLife:"The life of {0}",stTree:"The tree shown",stFmt:"Format",stV:"Vertical",stS:"Square",stL:"Landscape",stE:"Screen",stVh:"9:16 · stories, Reels, TikTok, Shorts, WhatsApp status",stSh:"1:1 · Instagram or Facebook feed",stLh:"16:9 · YouTube, LinkedIn, X, computer",stEh:"Same proportions as the screen",stEt:"Size of the whole tree",stDur:"Length",stSec:"{0} seconds",stCam:"Framing",stAuto:"Follow the family",stKeep:"Keep my view of the map",stTitle:"Title (optional)",stCap:"Announce births, marriages and deaths",stRec:"Make the video",stShare:"Share…",stSave:"Download",stCopy:"Copy the image",stAgain:"Start again",stInfo:"Everything is made in your browser: nothing leaves it until you press “Share”.",stLoad:"Preparing the maps…",stGo:"Recording: {0} s left. Keep this page on screen.",stOk:"Video ready: {0} s, {1} MB.",stNo:"This browser does not open the share menu: download the file, then add it to your post.",stWebm:"This browser makes WebM, which some networks refuse; recent Chrome, Edge and Safari make MP4.",stCopied:"Image copied: paste it into your post.",stFail:"Sharing did not work: download the file instead."},
+de:{stT:"Bild oder Video zum Teilen",stX:"Schließen",stImg:"Bild",stVid:"Video",stWhat:"Motiv",stNow:"Das Jahr {0}",stAll:"Die ganze Zeitleiste, {0} → {1}",stFrom:"Ab dem angezeigten Jahr, {0} → {1}",stLife:"Das Leben von {0}",stTree:"Der angezeigte Baum",stFmt:"Format",stV:"Hochformat",stS:"Quadrat",stL:"Querformat",stE:"Bildschirm",stVh:"9:16 · Stories, Reels, TikTok, Shorts, WhatsApp-Status",stSh:"1:1 · Instagram- oder Facebook-Beitrag",stLh:"16:9 · YouTube, LinkedIn, X, Computer",stEh:"Gleiche Proportionen wie der Bildschirm",stEt:"Größe des ganzen Baums",stDur:"Dauer",stSec:"{0} Sekunden",stCam:"Ausschnitt",stAuto:"Der Familie folgen",stKeep:"Meinen Kartenausschnitt behalten",stTitle:"Titel (freiwillig)",stCap:"Geburten, Heiraten und Todesfälle ansagen",stRec:"Video erstellen",stShare:"Teilen…",stSave:"Herunterladen",stCopy:"Bild kopieren",stAgain:"Neu beginnen",stInfo:"Alles entsteht in Ihrem Browser: Nichts verlässt ihn, bevor Sie auf „Teilen“ drücken.",stLoad:"Karten werden vorbereitet…",stGo:"Aufnahme: noch {0} s. Lassen Sie diese Seite im Vordergrund.",stOk:"Video fertig: {0} s, {1} MB.",stNo:"Dieser Browser öffnet das Teilen-Menü nicht: Laden Sie die Datei herunter und fügen Sie sie Ihrem Beitrag hinzu.",stWebm:"Dieser Browser erzeugt WebM, das manche Netzwerke ablehnen; aktuelle Versionen von Chrome, Edge und Safari erzeugen MP4.",stCopied:"Bild kopiert: Fügen Sie es in Ihren Beitrag ein.",stFail:"Das Teilen hat nicht geklappt: Laden Sie die Datei herunter."},
+it:{stT:"Immagine o video da condividere",stX:"Chiudi",stImg:"Immagine",stVid:"Video",stWhat:"Soggetto",stNow:"L’anno {0}",stAll:"Tutta la linea del tempo, {0} → {1}",stFrom:"Dall’anno mostrato, {0} → {1}",stLife:"La vita di {0}",stTree:"L’albero mostrato",stFmt:"Formato",stV:"Verticale",stS:"Quadrato",stL:"Orizzontale",stE:"Schermo",stVh:"9:16 · storie, Reels, TikTok, Shorts, stato WhatsApp",stSh:"1:1 · post di Instagram o Facebook",stLh:"16:9 · YouTube, LinkedIn, X, computer",stEh:"Stesse proporzioni dello schermo",stEt:"Dimensioni dell’albero intero",stDur:"Durata",stSec:"{0} secondi",stCam:"Inquadratura",stAuto:"Segui la famiglia",stKeep:"Mantieni la mia vista della mappa",stTitle:"Titolo (facoltativo)",stCap:"Annuncia nascite, matrimoni e decessi",stRec:"Crea il video",stShare:"Condividi…",stSave:"Scarica",stCopy:"Copia l’immagine",stAgain:"Ricomincia",stInfo:"Tutto è fatto nel tuo browser: nulla ne esce finché non premi «Condividi».",stLoad:"Preparazione delle mappe…",stGo:"Registrazione: ancora {0} s. Tieni questa pagina sullo schermo.",stOk:"Video pronto: {0} s, {1} MB.",stNo:"Questo browser non apre il menu di condivisione: scarica il file, poi aggiungilo al tuo post.",stWebm:"Questo browser produce WebM, che alcune reti rifiutano; Chrome, Edge e Safari recenti producono MP4.",stCopied:"Immagine copiata: incollala nel tuo post.",stFail:"La condivisione non è riuscita: scarica il file."},
+es:{stT:"Imagen o vídeo para compartir",stX:"Cerrar",stImg:"Imagen",stVid:"Vídeo",stWhat:"Tema",stNow:"El año {0}",stAll:"Toda la línea de tiempo, {0} → {1}",stFrom:"Desde el año mostrado, {0} → {1}",stLife:"La vida de {0}",stTree:"El árbol mostrado",stFmt:"Formato",stV:"Vertical",stS:"Cuadrado",stL:"Horizontal",stE:"Pantalla",stVh:"9:16 · historias, Reels, TikTok, Shorts, estado de WhatsApp",stSh:"1:1 · publicación de Instagram o Facebook",stLh:"16:9 · YouTube, LinkedIn, X, ordenador",stEh:"Mismas proporciones que la pantalla",stEt:"Tamaño del árbol entero",stDur:"Duración",stSec:"{0} segundos",stCam:"Encuadre",stAuto:"Seguir a la familia",stKeep:"Mantener mi vista del mapa",stTitle:"Título (opcional)",stCap:"Anunciar nacimientos, matrimonios y defunciones",stRec:"Crear el vídeo",stShare:"Compartir…",stSave:"Descargar",stCopy:"Copiar la imagen",stAgain:"Empezar de nuevo",stInfo:"Todo se hace en su navegador: nada sale de él hasta que pulse «Compartir».",stLoad:"Preparando los mapas…",stGo:"Grabando: quedan {0} s. Mantenga esta página en pantalla.",stOk:"Vídeo listo: {0} s, {1} MB.",stNo:"Este navegador no abre el menú para compartir: descargue el archivo y añádalo a su publicación.",stWebm:"Este navegador produce WebM, que algunas redes rechazan; las versiones recientes de Chrome, Edge y Safari producen MP4.",stCopied:"Imagen copiada: péguela en su publicación.",stFail:"No se pudo compartir: descargue el archivo."},
+pt:{stT:"Imagem ou vídeo para partilhar",stX:"Fechar",stImg:"Imagem",stVid:"Vídeo",stWhat:"Assunto",stNow:"O ano {0}",stAll:"Toda a linha do tempo, {0} → {1}",stFrom:"Desde o ano mostrado, {0} → {1}",stLife:"A vida de {0}",stTree:"A árvore mostrada",stFmt:"Formato",stV:"Vertical",stS:"Quadrado",stL:"Horizontal",stE:"Ecrã",stVh:"9:16 · histórias, Reels, TikTok, Shorts, estado do WhatsApp",stSh:"1:1 · publicação do Instagram ou Facebook",stLh:"16:9 · YouTube, LinkedIn, X, computador",stEh:"Mesmas proporções do ecrã",stEt:"Tamanho da árvore inteira",stDur:"Duração",stSec:"{0} segundos",stCam:"Enquadramento",stAuto:"Seguir a família",stKeep:"Manter a minha vista do mapa",stTitle:"Título (facultativo)",stCap:"Anunciar nascimentos, casamentos e óbitos",stRec:"Criar o vídeo",stShare:"Partilhar…",stSave:"Transferir",stCopy:"Copiar a imagem",stAgain:"Recomeçar",stInfo:"Tudo é feito no seu navegador: nada sai dele enquanto não carregar em «Partilhar».",stLoad:"A preparar os mapas…",stGo:"Gravação: faltam {0} s. Mantenha esta página no ecrã.",stOk:"Vídeo pronto: {0} s, {1} MB.",stNo:"Este navegador não abre o menu de partilha: transfira o ficheiro e junte-o à sua publicação.",stWebm:"Este navegador produz WebM, que algumas redes recusam; as versões recentes do Chrome, do Edge e do Safari produzem MP4.",stCopied:"Imagem copiada: cole-a na sua publicação.",stFail:"A partilha não resultou: transfira o ficheiro."},
+nl:{stT:"Afbeelding of video om te delen",stX:"Sluiten",stImg:"Afbeelding",stVid:"Video",stWhat:"Onderwerp",stNow:"Het jaar {0}",stAll:"De hele tijdlijn, {0} → {1}",stFrom:"Vanaf het getoonde jaar, {0} → {1}",stLife:"Het leven van {0}",stTree:"De getoonde stamboom",stFmt:"Formaat",stV:"Staand",stS:"Vierkant",stL:"Liggend",stE:"Scherm",stVh:"9:16 · stories, Reels, TikTok, Shorts, WhatsApp-status",stSh:"1:1 · Instagram- of Facebookbericht",stLh:"16:9 · YouTube, LinkedIn, X, computer",stEh:"Zelfde verhoudingen als het scherm",stEt:"Grootte van de hele stamboom",stDur:"Duur",stSec:"{0} seconden",stCam:"Uitsnede",stAuto:"De familie volgen",stKeep:"Mijn kaartbeeld behouden",stTitle:"Titel (facultatief)",stCap:"Geboorten, huwelijken en overlijdens melden",stRec:"Video maken",stShare:"Delen…",stSave:"Downloaden",stCopy:"Afbeelding kopiëren",stAgain:"Opnieuw",stInfo:"Alles wordt in uw browser gemaakt: er vertrekt niets zolang u niet op “Delen” drukt.",stLoad:"Kaarten worden voorbereid…",stGo:"Opname: nog {0} s. Houd deze pagina in beeld.",stOk:"Video klaar: {0} s, {1} MB.",stNo:"Deze browser opent het deelmenu niet: download het bestand en voeg het toe aan uw bericht.",stWebm:"Deze browser maakt WebM, dat sommige netwerken weigeren; recente versies van Chrome, Edge en Safari maken MP4.",stCopied:"Afbeelding gekopieerd: plak ze in uw bericht.",stFail:"Delen is niet gelukt: download het bestand."},
+lb:{stT:"Bild oder Video fir ze deelen",stX:"Zoumaachen",stImg:"Bild",stVid:"Video",stWhat:"Sujet",stNow:"D’Joer {0}",stAll:"Déi ganz Zäitlinn, {0} → {1}",stFrom:"Vum gewisene Joer un, {0} → {1}",stLife:"E Liewen: {0}",stTree:"De gewisene Bam",stFmt:"Format",stV:"Héichformat",stS:"Quadrat",stL:"Queeschformat",stE:"Ecran",stVh:"9:16 · Stories, Reels, TikTok, Shorts, WhatsApp-Status",stSh:"1:1 · Instagram- oder Facebook-Bäitrag",stLh:"16:9 · YouTube, LinkedIn, X, Computer",stEh:"Selwecht Proportioune wéi den Ecran",stEt:"Gréisst vum ganze Bam",stDur:"Dauer",stSec:"{0} Sekonnen",stCam:"Ausschnëtt",stAuto:"Der Famill nogoen",stKeep:"Mäi Kaartenausschnëtt behalen",stTitle:"Titel (fräiwëlleg)",stCap:"Gebuerten, Hochzäiten an Doudesfäll umellen",stRec:"Video maachen",stShare:"Deelen…",stSave:"Eroflueden",stCopy:"Bild kopéieren",stAgain:"Nei ufänken",stInfo:"Alles gëtt an Ärem Browser gemaach: näischt geet eraus, ier Dir op „Deelen“ dréckt.",stLoad:"Kaarte gi virbereet…",stGo:"Opnam: nach {0} s. Loosst dës Säit um Ecran.",stOk:"Video fäerdeg: {0} s, {1} MB.",stNo:"Dëse Browser mécht de Menü fir ze deelen net op: luet de Fichier erof a setzt en an Äre Bäitrag.",stWebm:"Dëse Browser mécht WebM, wat verschidden Netzwierker refuséieren; rezent Versioune vu Chrome, Edge a Safari maachen MP4.",stCopied:"Bild kopéiert: setzt et an Äre Bäitrag an.",stFail:"D’Deelen huet net geklappt: luet de Fichier erof."}};
+for(const k in LS)Object.assign(L[k],LS[k]);
 
 /* ---------- Exemple fictif (toute ressemblance serait fortuite) ---------- */
 const SAMPLE=`0 HEAD
@@ -1285,7 +1334,9 @@ function titleOf(id){
   if(!c&&k.cat==='direct'&&k.dx===0){const s=refSosa().get(id);if(s)t2+=' · '+K.sosa(s)}
   return {text:t2,cat:k.cat==='none'?'ally':k.cat,custom:!!c,k};
 }
-const dispName=p=>(p.hid||($('#anon').checked&&p.alive&&p.id!==S.ref))?t('living1'):p.name;
+/* Personne à ne pas montrer : arbre publié, ou image à partager sans les personnes présumées vivantes. */
+const veiled=p=>p.hid||(share.on&&share.hide&&!!p.alive);
+const dispName=p=>(veiled(p)||($('#anon').checked&&p.alive&&p.id!==S.ref))?t('living1'):p.name;
 
 /* ---------- Lieux : géocodage ---------- */
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[-'’.]/g,' ').replace(/\bsainte\b/g,'ste').replace(/\bsaint\b/g,'st').replace(/\s+/g,' ').trim();
@@ -1408,10 +1459,15 @@ const calm=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)')}catch
 const mx=lon=>(lon+180)/360,my=lat=>{const s=Math.sin(Math.max(-85,Math.min(85,lat))*Math.PI/180);return .5-Math.log((1+s)/(1-s))/(4*Math.PI)};
 const scale=()=>256*Math.pow(2,S.cam.z);
 const sx=x=>(x-S.cam.x)*scale()+W/2,sy=y=>(y-S.cam.y)*scale()+H/2;
-function readColors(){const cs=getComputedStyle(document.documentElement);for(const k of ['sea','land','border','ink','muted','direct','blood','ally','focus','reg','panel','line','pat','mat','h0','h1','h2','h3','h4','h5'])colors[k]=cs.getPropertyValue('--'+k).trim()}
+function readColors(){const cs=getComputedStyle(document.documentElement);for(const k of ['bg','sea','land','border','ink','muted','direct','blood','ally','focus','reg','panel','line','pat','mat','h0','h1','h2','h3','h4','h5'])colors[k]=cs.getPropertyValue('--'+k).trim()}
 function resize(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);dirty()}
-function dirty(){if(!raf)raf=requestAnimationFrame(frame)}
-function ringsPath(p,rings){for(const ring of rings){let x=0,y=0;for(let i=0;i<ring.length;i+=2){x+=ring[i];y+=ring[i+1];const X=mx(x/100)*1000,Y=my(y/100)*1000;if(i)p.lineTo(X,Y);else p.moveTo(X,Y)}p.closePath()}}
+function dirty(){share.rev++;if(!raf)raf=requestAnimationFrame(frame)}
+/* Un contour qui franchit le 180e méridien (pointe est de la Russie) est coupé en deux à ce bord, au lieu de traverser toute la carte. */
+function splitPath(p,ring){
+  const q=[];let x=0,y=0,cut=0,px=0;for(let i=0;i<ring.length;i+=2){x+=ring[i];y+=ring[i+1];if(i&&!cut&&Math.abs(ring[i])>18000)cut=i/2;q.push([x,y])}
+  q.push(...q.splice(0,cut));q.forEach(([x,y],i)=>{const X=mx(x/100)*1000,Y=my(y/100)*1000;if(!i)p.moveTo(X,Y);else if(Math.abs(x-px)>18000){p.lineTo(px>0?1000:0,Y);p.closePath();p.moveTo(px>0?0:1000,Y);p.lineTo(X,Y)}else p.lineTo(X,Y);px=x});p.closePath();
+}
+function ringsPath(p,rings){for(const ring of rings){if(ring.some((v,i)=>i>1&&!(i&1)&&(v>18000||v<-18000))){splitPath(p,ring);continue}let x=0,y=0;for(let i=0;i<ring.length;i+=2){x+=ring[i];y+=ring[i+1];const X=mx(x/100)*1000,Y=my(y/100)*1000;if(i)p.lineTo(X,Y);else p.moveTo(X,Y)}p.closePath()}}
 function buildWorldPath(){const p=new Path2D();for(const c of S.world)ringsPath(p,c.p);S.worldPath=p}
 /* ---------- Frontières d'époque ----------
    Un fichier par date repère dans hist/ (tools/build-hist.mjs, d'après le projet historical-basemaps). Pour une année donnée, la carte montre
@@ -1535,14 +1591,20 @@ function drawTiles(){
     if(im.complete&&im.naturalWidth)ctx.drawImage(im,sx(x/n),sy(y/n),ts+.5,ts+.5)}
 }
 function frame(){
-  raf=0;let anim=false;
+  raf=0;if(studio.rec)return;let anim=false;
   if(S.target){const c=S.cam,t=S.target,k=.12;if(calm.matches)Object.assign(c,t);c.x+=(t.x-c.x)*k;c.y+=(t.y-c.y)*k;c.z+=(t.z-c.z)*k;if(Math.abs(t.x-c.x)*scale()<.5&&Math.abs(t.y-c.y)*scale()<.5&&Math.abs(t.z-c.z)<.01){Object.assign(c,t);S.target=null}else anim=true}
   paint();
-  if(share.rec)paintShare(share.rec.c,share.rec.f);
+  if(studio.open&&!studio.rec&&!studio.blob)stDraw();
   if(anim||pulse.until>performance.now())dirty();
 }
 /* Dessin complet de la carte dans le contexte courant (l'écran, ou une image à partager : alors jamais de tuiles OpenStreetMap). */
 function paint(){
+  if(share.on&&share.base)stBase();else paintBase();
+  drawMarkers();drawScale();
+  if(tiles.ok&&!share.on){ctx.font='10px Inter,sans-serif';ctx.fillStyle=colors.muted;ctx.textAlign='right';ctx.fillText('© OpenStreetMap',W-52,H-4)}
+}
+/* Le fond : mer, pays, frontières d'époque, régions et noms. */
+function paintBase(){
   ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle=colors.sea;ctx.fillRect(0,0,W,H);
   const sc=scale(),osm=tiles.ok&&!share.on,hs=histFor(S.year);let names=[];
   if(osm)drawTiles();
@@ -1562,41 +1624,220 @@ function paint(){
         for(const c of S.world){if(!c.k)continue;const X=sx(mx(c.k[0])),Y=sy(my(c.k[1]));if(X<0||X>W||Y<0||Y>H)continue;const big=c.p.reduce((a,r)=>Math.max(a,r.length),0);if(S.cam.z<3.2&&big<300)continue;if(S.cam.z<4.6&&big<90)continue;let n=c.n;if(dn&&c.c){try{n=dn.of(c.c)||n}catch(e){}}ctx.fillText(n.toUpperCase(),X,Y)}ctx.globalAlpha=1}}
     drawHistRegionLabels(sc,names);drawRegionLabels(sc,names)}
   if(!osm&&S.cam.z>=6.2){if(S.gazGrid)drawTowns(names);else ensureGaz().then(dirty)}
-  drawMarkers();drawScale();
-  if(osm){ctx.font='10px Inter,sans-serif';ctx.fillStyle=colors.muted;ctx.textAlign='right';ctx.fillText('© OpenStreetMap',W-52,H-4)}
 }
-/* ---------- Vue à partager : image fixe ou courte animation ----------
-   Dessinée à part, sans tuiles ; si la case est cochée, les personnes présumées vivantes n'y figurent pas (et l'image le dit). */
-const share={on:false,hide:false,cache:new Map(),rec:null};
+/* ---------- Atelier de partage : image ou vidéo de la frise ----------
+   Tout est dessiné à part, dans la toile de l'atelier, au format choisi et sans tuiles OpenStreetMap ; si la case est cochée (elle l'est d'office), les
+   personnes présumées vivantes n'y figurent pas et l'image le dit. Le fichier reste dans le navigateur : on le télécharge, on le copie, ou on le
+   confie au menu de partage de l'appareil (navigator.share), où l'on choisit soi-même le réseau. La page ne contacte aucun réseau social. */
+const share={on:false,hide:false,life:false,rev:0,base:null,cache:new Map()};
 function viewData(Y){
   const d=yearData(Y);if(!share.on||!share.hide)return d;let v=share.cache.get(Y);
   if(!v){const ok=p=>!p.alive;v={living:d.living.filter(ok),groups:d.groups.map(G=>({k:G.k,Q:G.Q,people:G.people.filter(ok)})).filter(G=>G.people.length),lost:d.lost.filter(ok)};if(share.cache.size>400)share.cache.clear();share.cache.set(Y,v)}
   return v;
 }
-function paintShare(c2,f){
-  const keep=[ctx,DPR,S.clusters];ctx=c2.getContext('2d');DPR=f;share.on=true;share.hide=$('#shLiving').checked;
-  try{paint();
-    const d=viewData(S.year),hs=histFor(S.year),lines=[t('living',d.living.length)+' · '+t('nplaces',d.groups.length)];if(hs)lines.push(t('histOf',hs.y));if(share.hide)lines.push(t('shHidden'));
-    const fy='700 38px "Space Grotesk","Segoe UI",system-ui,sans-serif',ft='12px Inter,"Segoe UI",system-ui,sans-serif';
-    ctx.font=fy;let w=ctx.measureText(S.year).width;ctx.font=ft;for(const l of lines)w=Math.max(w,ctx.measureText(l).width);
-    ctx.beginPath();if(ctx.roundRect)ctx.roundRect(12,12,w+28,58+lines.length*17,12);else ctx.rect(12,12,w+28,58+lines.length*17);
-    ctx.fillStyle=colors.panel;ctx.globalAlpha=.93;ctx.fill();ctx.globalAlpha=1;ctx.lineWidth=1;ctx.strokeStyle=colors.line;ctx.stroke();
-    ctx.textAlign='left';ctx.fillStyle=colors.ink;ctx.font=fy;ctx.fillText(S.year,26,52);ctx.font=ft;ctx.fillStyle=colors.muted;lines.forEach((l,i)=>ctx.fillText(l,26,72+i*17));
-    ctx.textAlign='right';ctx.fillText('GenealoMap',W-12,H-10);
-  }finally{share.on=false;[ctx,DPR,S.clusters]=keep}
+/* kind : i image, v vidéo ; what : now l'année, all toute la frise, from depuis l'année affichée, life la vie d'une personne, tree l'arbre affiché ;
+   fmt : v 9:16, s carré, l 16:9, e proportions de l'écran ; cam : cadrage (a suivre la famille, k garder la vue), un choix par genre ; vide tant qu'on n'a rien choisi : l'image aux proportions de l'écran garde la vue, le reste suit la famille. */
+const studio={open:false,kind:'i',what:{i:'now',v:'all'},fmt:'v',cam:{i:'',v:''},rec:null,blob:null,name:'',life:null,counts:null,run:0,png:null,pn:0};
+const stCamOf=()=>studio.cam[studio.kind]||(studio.kind==='i'&&studio.fmt==='e'?'k':'a');
+const FMT={v:[1080,1920,432,720],s:[1080,1080,540,1080],l:[1920,1080,960,1280]}; /* largeur et hauteur de l'image, largeur logique, largeur de la vidéo */
+function stSize(){
+  const v=studio.kind==='v',F=FMT[studio.fmt];if(F){const w=v?F[3]:F[0];return {lw:F[2],lh:F[2]*F[1]/F[0],f:w/F[2]}}
+  return {lw:W,lh:H,f:Math.min(3,(v?1280:2400)/Math.max(W,H))};
 }
-function stopRec(){const r=share.rec;if(!r||r.end)return;r.end=true;setTimeout(()=>{share.rec=null;try{r.mr.stop()}catch(e){}$('#shVid').textContent=t('shVid');$('#shMsg').textContent=''},700)}
-$('#shImg').onclick=()=>{const c=document.createElement('canvas');c.width=Math.round(W*2);c.height=Math.round(H*2);share.cache.clear();paintShare(c,2);c.toBlob(b=>{if(b)download(b,'genealomap-'+S.year+'.png')},'image/png')};
-$('#shVid').onclick=()=>{
-  if(share.rec){setPlaying(false);return}
-  const c=document.createElement('canvas');let mime=null,mr=null;
-  try{mime=['video/mp4;codecs=avc1.42E01E','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(m=>MediaRecorder.isTypeSupported(m));
-    const f=Math.min(1,1280/W);c.width=Math.round(W*f/2)*2;c.height=Math.round(H*f/2)*2;share.cache.clear();share.rec={c,f};paintShare(c,f);
-    mr=new MediaRecorder(c.captureStream(30),{mimeType:mime,videoBitsPerSecond:5e6})}catch(e){mr=null}
-  if(!mr){share.rec=null;$('#shMsg').textContent=t('shKo');return}
-  const parts=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};mr.onstop=()=>download(new Blob(parts,{type:mime.split(';')[0]}),'genealomap.'+(/mp4/.test(mime)?'mp4':'webm'));
-  share.rec.mr=mr;mr.start();$('#shVid').textContent=t('shStop');$('#shMsg').textContent=t('shRec');setPlaying(true);
-};
+/* Met la page « en scène » le temps d'un dessin : taille, année, cadrage et personne de l'atelier, puis tout est rendu. */
+function onStage(o,fn){
+  const keep=[ctx,DPR,W,H,S.cam,S.target,S.year,S.sel,S.clusters];
+  ctx=$('#stCv').getContext('2d');DPR=o.f;W=o.lw;H=o.lh;S.cam=o.cam;S.target=null;S.year=o.year;if(o.life)S.sel={type:'person',id:o.life};
+  share.on=true;share.hide=$('#shLiving').checked;share.life=!!o.life;
+  try{return fn()}finally{share.on=share.life=false;[ctx,DPR,W,H,S.cam,S.target,S.year,S.sel,S.clusters]=keep}
+}
+/* marges : les réseaux posent leurs boutons en haut et en bas des vidéos verticales */
+const stSafe=()=>studio.fmt==='v'?{t:72,b:112}:{t:12,b:12};
+/* Cadrage sur des lieux, entre le cartouche de l'année et la frise. */
+function stFit(pts){
+  if(!pts.length)return null;let x0=1,x1=0,y0=1,y1=0;for(const [lo,la] of pts){const x=mx(lo),y=my(la);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const m=stSafe(),wide=W>H*1.2,l=wide?250:46,rt=46,top=m.t+(wide?40:140),bot=m.b+(wide?100:130),aw=Math.max(80,W-l-rt),ah=Math.max(80,H-top-bot);
+  const z=Math.max(1.2,Math.min(7.2,Math.log2(aw/256/Math.max(x1-x0,1e-9)),Math.log2(ah/256/Math.max(y1-y0,1e-9)))),k=256*Math.pow(2,z);
+  return {x:(x0+x1)/2-(l-rt)/2/k,y:(y0+y1)/2-(top-bot)/2/k,z};
+}
+const stPts=o=>o.life?routeOf(o.life,'person').map(s=>S.places.get(s.k)).map(Q=>[Q.lon,Q.lat]):viewData(S.year).groups.map(G=>[G.Q.lon,G.Q.lat]);
+function stFollow(o){const g=stFit(stPts(o));if(!g)return;const c=o.tgt||o.cam;if(Math.abs(g.z-c.z)<.35&&Math.abs(g.x-c.x)*scale()<W*.1&&Math.abs(g.y-c.y)*scale()<H*.08)return;o.tgt=g}
+/* La vue de la carte à l'écran, transposée au format choisi : même centre, même étendue. */
+const stKeepCam=z=>({x:S.cam.x,y:S.cam.y,z:S.cam.z+Math.log2(Math.sqrt(z.lw*z.lh/(W*H)))});
+/* Personnes visibles par année, pour la petite frise de l'image. */
+function stCounts(){
+  const hide=$('#shLiving').checked,key=[hide,S.fileName,S.persons.size,S.countMin,pub.on].join('|');if(studio.counts&&studio.counts.key===key)return studio.counts;
+  const a=new Array(S.counts.length).fill(0);for(const p of S.persons.values()){if(p.b==null||p.hid||hide&&p.alive)continue;for(let y=Math.max(p.b,S.countMin);y<=p.e&&y-S.countMin<a.length;y++)a[y-S.countMin]++}
+  let i0=a.findIndex(v=>v),i1=a.length-1;while(i1>0&&!a[i1])i1--;if(i0<0){i0=0;i1=a.length-1}
+  return studio.counts={key,a,y0:Math.max(S.minY,S.countMin+i0),y1:Math.min(S.maxY,S.countMin+i1)};
+}
+const plain=h=>h.replace(/&(lt|gt|quot|amp|#39);/g,(m,k)=>({lt:'<',gt:'>',quot:'"',amp:'&','#39':"'"})[k]);
+/* Naissances, mariages et décès de l'année ; jamais ceux d'une personne qui ne doit pas être montrée. */
+function stEvents(Y,life){
+  const kids=life?new Set(childrenOf(life)):null,out=[];
+  for(const e of S.events.get(Y)||[]){const F=e.t==='m'?S.fams.get(e.f):null,who=e.t==='b'||e.t==='d'?[e.p]:F?[F.h,F.w]:[],ps=who.map(P).filter(Boolean);
+    if(!ps.length||ps.some(veiled)||life&&!who.includes(life)&&!(e.t==='b'&&kids.has(e.p)))continue;out.push(plain(evLine(e,Y)))}
+  return out;
+}
+/* Pendant un enregistrement, le fond n'est redessiné que s'il change (cadrage, carte d'époque, régions, données qui arrivent) : le reste du temps,
+   on recopie le dernier, ce qui garde une vidéo fluide sur un téléphone. */
+function stBase(){
+  const b=share.base,c=S.cam;histRegs(S.year);const k=[c.x,c.y,c.z,histYear(S.year),reg.key,share.rev].join('|');
+  if(b.kept===k){ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(b.cv,0,0);return}
+  paintBase();if(b.seen===k&&k.endsWith('|'+share.rev)){b.cv.width=ctx.canvas.width;b.cv.height=ctx.canvas.height;b.cv.getContext('2d').drawImage(ctx.canvas,0,0);b.kept=k}b.seen=k;
+}
+function clip(txt,w){if(ctx.measureText(txt).width<=w)return txt;let n=txt.length;while(n>1&&ctx.measureText(txt.slice(0,n)+'…').width>w)n--;return txt.slice(0,n).trimEnd()+'…'}
+function stBox(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fillStyle=colors.panel;ctx.globalAlpha=.93;ctx.fill();ctx.globalAlpha=1;ctx.lineWidth=1;ctx.strokeStyle=colors.line;ctx.stroke()}
+/* Une image complète : la carte, le cartouche de l'année, les événements et la frise. */
+function stPaint(o){
+  paint();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.setLineDash([]);ctx.globalAlpha=1;ctx.textBaseline='alphabetic';
+  const m=stSafe(),d=viewData(S.year),hs=histFor(S.year),p=o.life&&P(o.life),ff='Inter,"Segoe UI",system-ui,sans-serif',fy='700 40px "Space Grotesk","Segoe UI",system-ui,sans-serif',ft='12px '+ff,fh='700 15px '+ff;
+  const head=$('#stTitle').value.trim()||(p?dispName(p):''),lines=[p?t('age',S.year-p.b):t('living',d.living.length)+' · '+t('nplaces',d.groups.length)];
+  if(p){lines[0]=lifeTxt(p)+' · '+lines[0]}if(hs)lines.push(t('histOf',hs.y));if(share.hide)lines.push(t('shHidden'));
+  const max=Math.min(W-56,W>H*1.2?W*.42:W-56);ctx.font=fy;let w=ctx.measureText(S.year).width;ctx.font=ft;for(const l of lines)w=Math.max(w,ctx.measureText(l).width);
+  ctx.font=fh;const hd=head?clip(head,max):'';if(hd)w=Math.max(w,ctx.measureText(hd).width);w=Math.min(w,max);
+  const h0=hd?22:0,y0=m.t;stBox(14,y0,w+28,h0+58+lines.length*17,12);ctx.textAlign='left';
+  if(hd){ctx.fillStyle=colors.direct;ctx.fillText(hd,28,y0+25)}
+  ctx.fillStyle=colors.ink;ctx.font=fy;ctx.fillText(S.year,28,y0+h0+43);ctx.font=ft;ctx.fillStyle=colors.muted;lines.forEach((l,i)=>ctx.fillText(clip(l,max),28,y0+h0+63+i*17));
+  /* frise */
+  const c=stCounts(),x0=14,fw=W-28,fh2=58,yf=H-m.b-fh2,a=o.y0,b=o.y1,lo=Math.min(a,b),hi=Math.max(a,b),X=y=>x0+12+(fw-24)*(y-lo)/Math.max(1,hi-lo),top=yf+8,base=yf+36;stBox(x0,yf,fw,fh2,12);
+  let mxc=1;for(let y=lo;y<=hi;y++)mxc=Math.max(mxc,c.a[y-S.countMin]||0);
+  ctx.beginPath();ctx.moveTo(X(lo),base);for(let y=lo;y<=hi;y++)ctx.lineTo(X(y),base-(base-top)*(c.a[y-S.countMin]||0)/mxc);ctx.lineTo(X(hi),base);ctx.closePath();ctx.fillStyle=colors.direct;ctx.globalAlpha=.25;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=colors.direct;ctx.lineWidth=1.2;ctx.stroke();
+  const cx=X(o.pos==null?S.year:o.pos);ctx.strokeStyle=colors.focus;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,top-3);ctx.lineTo(cx,base+2);ctx.stroke();
+  ctx.font='11px '+ff;ctx.fillStyle=colors.muted;ctx.fillText(lo,x0+12,yf+50);ctx.textAlign='right';ctx.fillText(hi,x0+fw-12,yf+50);ctx.textAlign='center';ctx.font='600 11px '+ff;ctx.fillText('GenealoMap',W/2,yf+50);
+  /* événements */
+  if(o.cap&&o.cap.length){ctx.font='13px '+ff;const l=o.cap.slice(0,3),mw=Math.min(W-28,W>H*1.2?W*.6:W-28)-24;let bw=0;const q=l.map(v=>clip(v,mw));for(const v of q)bw=Math.max(bw,ctx.measureText(v).width);const bh=q.length*19+13,yb=yf-10-bh;stBox(14,yb,bw+24,bh,10);ctx.textAlign='left';ctx.fillStyle=colors.ink;q.forEach((v,i)=>ctx.fillText(v,26,yb+20+i*19))}
+}
+/* Ce que montre l'atelier selon les choix : années de début et de fin, personne, cadrage. */
+function stScene(){
+  const z=stSize(),c=stCounts(),w=studio.what[studio.kind],back=S.dir<0,Y=S.year,o={...z,year:Y,y0:c.y0,y1:c.y1,life:null};
+  if(w==='life'&&studio.life){const p=P(studio.life);o.life=p.id;o.y0=p.b;o.y1=Math.min(NOW,p.e);o.year=studio.kind==='v'?o.y0:Math.max(o.y0,Math.min(o.y1,Y))}
+  else if(studio.kind==='v'){if(w==='from'){if(back)o.y1=Math.max(c.y0,Math.min(c.y1,Y));else o.y0=Math.max(c.y0,Math.min(c.y1,Y))}if(back)[o.y0,o.y1]=[o.y1,o.y0];o.year=o.y0}
+  else{o.y0=Math.min(o.y0,Y);o.y1=Math.max(o.y1,Y)}
+  o.auto=!!o.life||stCamOf()==='a';o.cam=stKeepCam(z);return o;
+}
+function stDraw(){
+  const cv2=$('#stCv');if(studio.what[studio.kind]==='tree'&&studio.kind==='i'){stTree();return}
+  const o=stScene();cv2.width=Math.round(o.lw*o.f/2)*2;cv2.height=Math.round(o.lh*o.f/2)*2;
+  onStage(o,()=>{if(o.auto){const g=stFit(stPts(o));if(g)S.cam=g}if($('#stCap').checked)o.cap=stEvents(o.year,o.life);stPaint(o)});
+  cv2.setAttribute('aria-label',t('stT')+' · '+o.year);stPrep();
+}
+/* ---------- L'arbre affiché, en image : on relit la place des cases à l'écran et on les redessine ---------- */
+function stTree(){
+  const cv2=$('#stCv'),run=++studio.run,F=FMT[studio.fmt],body=$('#treebody');share.on=true;share.hide=$('#shLiving').checked;let g=null,svg='';
+  let name='';
+  try{tree.html='';renderTree();name=$('#tree').getAttribute('aria-label')||'';if(name===t('treeL',t('living1')))name=t('vTree');const fan=body.querySelector('svg.fan');
+    if(fan){const css=getComputedStyle(fan),k=fan.cloneNode(true),A=[...fan.querySelectorAll('*')],B=[...k.querySelectorAll('*')];
+      A.forEach((el,i)=>{const s=getComputedStyle(el),q=B[i];for(const n of ['class','data-p','tabindex','role','aria-label'])q.removeAttribute(n);if(s.opacity!=='1')q.setAttribute('opacity',s.opacity);
+        if(el.tagName==='path'){q.setAttribute('fill',s.fill);q.setAttribute('stroke',s.stroke);q.setAttribute('stroke-width',s.strokeWidth);if(s.strokeDasharray!=='none')q.setAttribute('stroke-dasharray',s.strokeDasharray)}else if(el.tagName==='text')q.setAttribute('fill',s.fill)});
+      const v=fan.viewBox.baseVal;k.removeAttribute('class');k.setAttribute('font-family',css.fontFamily.replace(/"/g,"'"));k.setAttribute('width',v.width*2);k.setAttribute('height',v.height*2);svg=new XMLSerializer().serializeToString(k);g={w:v.width,h:v.height}}
+    else{const T=body.querySelector('.tr');if(T){const o=T.getBoundingClientRect(),R=new Map(),nodes=[...T.querySelectorAll('.nd')],hz=$('#trDir').value==='h';for(const n of nodes){const r=n.getBoundingClientRect();R.set(n,{x:r.left-o.left,y:r.top-o.top,w:r.width,h:r.height})}
+      const box=li=>li&&li.querySelector(':scope>.nd'),root=T.querySelector('.nd.root'),links=[];
+      for(const n of nodes){const li=n.parentElement,up=li.parentElement.closest('li');let q=box(up);if(!q&&li.closest('.hgd,.rev'))q=root;if(q&&q!==n)links.push([R.get(q),R.get(n)])}
+      g={w:Math.max(o.width,...[...R.values()].map(r=>r.x+r.w)),h:o.height,hz,links,nodes:nodes.map(n=>({r:R.get(n),off:n.classList.contains('off'),root:n.classList.contains('root'),dot:(/d-(\w+)/.exec(n.querySelector('.dot').className)||[])[1],name:n.querySelector('b').textContent,sm:[...n.querySelectorAll('small')].map(e=>e.textContent)}))}}}
+  }finally{share.on=false;tree.html='';renderTree()}
+  if(!g)return;
+  const pad=24,head=62,nat=Math.min(2,8000/(g.w+2*pad),8000/(g.h+2*pad+head),Math.sqrt(15e6/((g.w+2*pad)*(g.h+2*pad+head)))),cw=F?F[0]:Math.round((g.w+2*pad)*nat),ch=F?F[1]:Math.round((g.h+2*pad+head)*nat),f=F?F[0]/F[2]:nat;
+  const draw=im=>{if(run!==studio.run)return;cv2.width=cw;cv2.height=ch;const keep=ctx;ctx=cv2.getContext('2d');share.hide=$('#shLiving').checked;
+    try{const lw=cw/f,lh=ch/f;ctx.setTransform(f,0,0,f,0,0);ctx.fillStyle=colors.bg;ctx.fillRect(0,0,lw,lh);const m=F?stSafe():{t:12,b:12};
+      ctx.textAlign='left';ctx.fillStyle=colors.ink;ctx.font='700 18px "Space Grotesk","Segoe UI",system-ui,sans-serif';ctx.fillText(clip($('#stTitle').value.trim()||name,lw-pad*2),pad,m.t+20);
+      ctx.font='12px Inter,"Segoe UI",system-ui,sans-serif';ctx.fillStyle=colors.muted;ctx.fillText(clip([S.year,share.hide?t('shHidden'):'','GenealoMap'].filter(Boolean).join(' · '),lw-pad*2),pad,m.t+39);
+      const aw=lw-2*pad,ah=lh-m.t-m.b-head+10,k=Math.min(F?2.4:1,aw/g.w,ah/g.h);ctx.translate((lw-g.w*k)/2,m.t+head-12+Math.max(0,(ah-g.h*k)/2));ctx.scale(k,k);
+      if(im)ctx.drawImage(im,0,0,g.w,g.h);
+      else{ctx.strokeStyle=colors.border;ctx.lineWidth=1.2;ctx.beginPath();for(const [a,b] of g.links){if(g.hz){const r=b.x>a.x,x1=r?a.x+a.w:a.x,x2=r?b.x:b.x+b.w,xm=(x1+x2)/2;ctx.moveTo(x1,a.y+a.h/2);ctx.lineTo(xm,a.y+a.h/2);ctx.lineTo(xm,b.y+b.h/2);ctx.lineTo(x2,b.y+b.h/2)}else{const dn=b.y>a.y,y1=dn?a.y+a.h:a.y,y2=dn?b.y:b.y+b.h,ym=dn?y2-16:y2+16,xa=a.x+a.w/2,xb=b.x+b.w/2;ctx.moveTo(xa,y1);ctx.lineTo(xa,ym);ctx.lineTo(xb,ym);ctx.lineTo(xb,y2)}}ctx.stroke();
+        for(const n of g.nodes){const r=n.r;ctx.globalAlpha=n.off?.6:1;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(r.x,r.y,r.w,r.h,8);else ctx.rect(r.x,r.y,r.w,r.h);ctx.fillStyle=colors.panel;ctx.fill();ctx.lineWidth=n.root?2:1;ctx.strokeStyle=n.root?colors.focus:colors.line;ctx.stroke();
+          ctx.beginPath();ctx.arc(r.x+13,r.y+14,4.5,0,6.3);ctx.fillStyle=tintColor(n.dot);ctx.fill();let y=r.y+18;
+          const put=(txt,font,col,x,lh2)=>{ctx.font=font;ctx.fillStyle=col;let line='',first=true;const wmax=()=>r.w-10-(first?x:9),flush=()=>{ctx.fillText(clip(line,wmax()),r.x+(first?x:9),y);y+=lh2;first=false;line=''};for(const w of txt.split(' ')){const v=line?line+' '+w:w;if(line&&ctx.measureText(v).width>wmax()){flush();line=w}else line=v}if(line)flush()};
+          put(n.name,'700 12.5px Inter,"Segoe UI",system-ui,sans-serif',colors.ink,22,17);for(const s of n.sm)if(y<r.y+r.h)put(s,'11px Inter,"Segoe UI",system-ui,sans-serif',colors.muted,9,15)}
+        ctx.globalAlpha=1}
+    }finally{ctx=keep}cv2.setAttribute('aria-label',name);stPrep()};
+  if(!svg)return draw(null);const im=new Image();im.onload=()=>draw(im);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+/* ---------- Vidéo : la frise est jouée dans la toile, que le navigateur enregistre au fil de l'eau ---------- */
+const VID=['video/mp4;codecs=avc1.4D0028','video/mp4;codecs=avc1.42E01F','video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+const vidType=()=>{try{return VID.find(m=>MediaRecorder.isTypeSupported(m))||''}catch(e){return ''}};
+async function stRecord(){
+  if(studio.rec){studio.rec.stop=true;return}
+  const o=stScene(),cv2=$('#stCv'),mime=vidType(),dur=studio.test||+$('#stDur').value,rec=studio.rec={stop:false,drop:false,mr:null};share.base={cv:document.createElement('canvas'),kept:'',seen:''};stUi();
+  /* les cartes d'époque de toute la période d'abord, pour que les frontières ne sautent pas pendant l'enregistrement */
+  $('#shMsg').textContent=t('stLoad');const lo=Math.min(o.y0,o.y1),hi=Math.max(o.y0,o.y1),need=[...new Set([histYear(lo),...HIST.filter(y=>y>=lo&&y<=hi)])].filter(Boolean);
+  const until=performance.now()+6000;while(hist.on&&!hist.ko&&need.some(y=>!histSnap(y))&&performance.now()<until&&!rec.drop)await new Promise(r=>setTimeout(r,60));
+  if(rec.drop){studio.rec=share.base=null;dirty();return}
+  cv2.width=Math.round(o.lw*o.f/2)*2;cv2.height=Math.round(o.lh*o.f/2)*2;let mr=null;const parts=[];
+  onStage(o,()=>{const g=o.auto&&stFit(stPts(o));if(g)o.cam=g});
+  const log=[],shot=now=>onStage(o,()=>{
+    if(o.year!==o.seen){o.seen=o.year;if(o.auto)stFollow(o);const ev=$('#stCap').checked?stEvents(o.year,o.life):[];if(ev.length)pulse.until=now+900;
+      /* trois annonces au plus, chacune avec son année ; une annonce trop récente n'est pas chassée : dans un grand arbre, toutes ne passent pas */
+      for(const x of ev){if(log.length>2){if(o.el-log[0].at<1)break;log.shift()}log.push({at:o.el,txt:o.year+' · '+x})}}
+    while(log.length&&o.el-log[0].at>2.6)log.shift();o.cap=log.map(x=>x.txt);
+    if(o.tgt){/* s'éloigner avant de se déplacer, se déplacer avant de s'approcher */
+      const e=v=>1-Math.pow(v,o.dt*60),c=o.cam,k=e(.89);c.x+=(o.tgt.x-c.x)*k;c.y+=(o.tgt.y-c.y)*k;c.z+=(o.tgt.z-c.z)*e(o.tgt.z<c.z?.8:.94);
+      if(Math.abs(o.tgt.x-c.x)*scale()<.4&&Math.abs(o.tgt.y-c.y)*scale()<.4&&Math.abs(o.tgt.z-c.z)<.004){o.cam=o.tgt;o.tgt=null}}
+    stPaint(o)});
+  o.el=0;o.dt=0;o.pos=o.y0;shot(performance.now());
+  try{mr=new MediaRecorder(cv2.captureStream(30),{mimeType:mime,videoBitsPerSecond:6e6});mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};mr.start(1000)}catch(e){mr=null}
+  if(!mr){studio.rec=share.base=null;stUi();$('#shMsg').textContent=t('shKo');return}
+  rec.mr=mr;let real=0;const head=.8,tail=1.6,total=head+dur+tail;let last=performance.now();
+  await new Promise(done=>{
+    const step=now=>{
+      if(rec.stop||rec.drop)return done();const gone=(now-last)/1000;
+      /* page passée à l'arrière-plan : l'enregistrement attend qu'elle revienne, sans image figée */
+      if(document.hidden){if(mr.state==='recording')mr.pause();last=now;return setTimeout(()=>step(performance.now()),250)}
+      if(mr.state==='paused')mr.resume();
+      if(gone>=.03){last=now;real+=gone;o.dt=Math.min(.25,gone);o.el+=o.dt;const k=Math.max(0,Math.min(1,(o.el-head)/dur));o.pos=o.y0+(o.y1-o.y0)*k;o.year=Math.round(o.pos);shot(now);
+        $('#stProg').value=o.el/total;const left=Math.max(0,Math.ceil(total-o.el));if(left!==o.left){o.left=left;$('#shMsg').textContent=t('stGo',left)}
+        if(o.el>=total)return done()}
+      requestAnimationFrame(step)};
+    requestAnimationFrame(step)});
+  await new Promise(r=>{mr.onstop=r;try{mr.stop()}catch(e){r()}});for(const k of mr.stream.getTracks())k.stop();
+  studio.rec=share.base=null;dirty();if(rec.drop||!parts.length){stUi();return}
+  const type=mime.split(';')[0];studio.blob=new Blob(parts,{type});studio.name='genealomap-'+Math.min(o.y0,o.year)+'-'+Math.max(o.y0,o.year)+(/mp4/.test(type)?'.mp4':'.webm');stUi();
+  $('#shMsg').textContent=t('stOk',Math.round(real),(studio.blob.size/1048576).toLocaleString(LANG,{maximumFractionDigits:1}))+(/webm/.test(type)?' '+t('stWebm'):'')+(stCanShare(studio.blob,studio.name)?'':' '+t('stNo'));
+}
+/* ---------- Fichier, menu de partage, presse-papiers ---------- */
+const stFile=(b,n)=>new File([b],n,{type:b.type});
+const stCanShare=(b,n)=>{try{return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:[stFile(b,n)]}))}catch(e){return false}};
+const stPng=()=>new Promise((ok,ko)=>$('#stCv').toBlob(b=>b?ok(b):ko(),'image/png'));
+/* L'image est préparée dès que l'aperçu est stable : le menu de partage doit s'ouvrir dans l'élan du clic, sinon certains navigateurs le refusent. */
+let stWait=0;
+function stPrep(){studio.png=null;clearTimeout(stWait);if(studio.kind!=='i'||!studio.open)return;const n=++studio.pn;stWait=setTimeout(()=>stPng().then(b=>{if(n===studio.pn)studio.png=b},()=>{}),250)}
+const stName=()=>studio.kind==='v'?studio.name:'genealomap-'+(studio.what.i==='tree'?'tree-':'')+S.year+'.png';
+const stReady=()=>studio.kind==='v'?studio.blob:studio.png;
+/* État des boutons et des réglages. */
+function stUi(){
+  const v=studio.kind==='v',rec=!!studio.rec,done=v&&!!studio.blob,tr=!v&&studio.what.i==='tree',life=studio.what[studio.kind]==='life',can=stCanShare(new Blob(['x'],{type:v?(vidType().split(';')[0]||'video/mp4'):'image/png'}),v?'x.mp4':'x.png');
+  $('#stOpts').classList.toggle('busy',rec||done);$('#stOpts').inert=rec||done;
+  for(const [id,val] of [['#stKind',studio.kind],['#stFmt',studio.fmt]])for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.v===val));
+  $('#stFmtH').textContent=t(studio.fmt==='e'&&tr?'stEt':{v:'stVh',s:'stSh',l:'stLh',e:'stEh'}[studio.fmt]);
+  $('#stDurL').hidden=!v;$('#stCamL').hidden=tr||life;$('#stCapL').hidden=tr;$('#stCam').value=stCamOf();
+  $('#stRec').hidden=!v||done;$('#stRec').textContent=t(rec?'shStop':'stRec');$('#stRec').disabled=v&&!vidType();
+  $('#stShare').hidden=!can||v&&!done;$('#stSave').hidden=v&&!done;$('#stSave').classList.toggle('primary',!can);$('#stCopy').hidden=v||!window.ClipboardItem||!navigator.clipboard||!navigator.clipboard.write;$('#stAgain').hidden=!done;
+  $('#stBar').hidden=!rec;$('#stProg').value=0;if(!rec&&!done)$('#shMsg').textContent=v&&!vidType()?t('shKo'):!v&&!can?t('stNo'):'';
+}
+/* Sujets possibles : la vie d'une personne demande quelqu'un que l'on peut montrer (la personne choisie, sinon la référence). */
+function stSubjects(){
+  const v=studio.kind==='v',hide=$('#shLiving').checked,c=stCounts(),back=S.dir<0,a=back?c.y1:c.y0,b=back?c.y0:c.y1,Y=Math.max(c.y0,Math.min(c.y1,S.year)),ok=p=>p&&!p.hid&&p.b!=null&&p.e>p.b&&!(hide&&p.alive)&&routeOf(p.id,'person').length;
+  const p=[S.sel.type==='person'?P(S.sel.id):null,P(tree.rootId),P(S.ref)].find(ok);studio.life=p?p.id:null;
+  const l=v?[['all',t('stAll',a,b)]]:[['now',t('stNow',S.year)]];if(v&&Y!==a&&Y!==b)l.push(['from',t('stFrom',Y,b)]);if(p)l.push(['life',t('stLife',dispName(p))]);if(!v&&tree.on)l.push(['tree',t('stTree')]);
+  if(!l.some(x=>x[0]===studio.what[studio.kind]))studio.what[studio.kind]=l[0][0];
+  $('#stWhat').innerHTML=l.map(([k,n])=>'<option value="'+k+'">'+esc(n)+'</option>').join('');$('#stWhat').value=studio.what[studio.kind];
+}
+function stRefresh(){if(studio.rec)return;studio.blob=null;share.cache.clear();stSubjects();stUi();stDraw()}
+function stLang(){for(const o of $('#stDur').options)o.textContent=t('stSec',o.value);$('#stRec').textContent=t('stRec');if(studio.open)stRefresh()}
+/* À l'ouverture, la carte finit d'un coup son mouvement : l'atelier part d'une vue stable. */
+$('#sharebtn').onclick=()=>{setPlaying(false);if(S.target){Object.assign(S.cam,S.target);S.target=null}pulse.until=0;$('#settings').hidden=true;if(tree.on){studio.kind='i';studio.what.i='tree';studio.fmt='e'}else if(studio.what.i==='tree'){studio.what.i='now';studio.fmt='v'}
+  studio.open=true;$('#studio').showModal();stRefresh()};
+$('#stX').onclick=()=>$('#studio').close();
+$('#studio').addEventListener('close',()=>{if(studio.rec)studio.rec.drop=true;studio.open=false;studio.blob=null;studio.run++;$('#shMsg').textContent='';dirty()});
+$('#stKind').onclick=e=>{const b=e.target.closest('button');if(b){studio.kind=b.dataset.v;if(studio.kind==='v'&&studio.fmt==='e'&&tree.on)studio.fmt='v';stRefresh()}};
+$('#stFmt').onclick=e=>{const b=e.target.closest('button');if(b){studio.fmt=b.dataset.v;stRefresh()}};
+$('#stWhat').onchange=e=>{studio.what[studio.kind]=e.target.value;stRefresh()};
+$('#stCam').onchange=e=>{studio.cam[studio.kind]=e.target.value;stRefresh()};
+$('#shLiving').onchange=$('#stCap').onchange=()=>stRefresh();$('#stTitle').oninput=()=>stDraw();
+$('#stRec').onclick=stRecord;$('#stAgain').onclick=stRefresh;
+$('#stSave').onclick=async()=>{const b=stReady()||await stPng();if(b)download(b,stName())};
+$('#stShare').onclick=async()=>{try{const b=stReady()||await stPng();await navigator.share({files:[stFile(b,stName())]})}catch(e){if(!e||e.name!=='AbortError')$('#shMsg').textContent=t('stFail')}};
+$('#stCopy').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':studio.png||stPng()})]);$('#shMsg').textContent=t('stCopied')}catch(e){$('#shMsg').textContent=t('stFail')}};
 const pulse={until:0};
 function drawTowns(names){
   const sc=scale();const lon0=(S.cam.x-W/2/sc)*360-180,lon1=(S.cam.x+W/2/sc)*360-180;const inv=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI;const lat1=inv(S.cam.y-H/2/sc),lat0=inv(S.cam.y+H/2/sc);
@@ -1606,7 +1847,7 @@ function drawTowns(names){
   for(const ix of c){if(placed.length>=30)break;const t=S.gaz[ix];const X=sx(mx(t[3])),Y=sy(my(t[2]));if(X<4||X>W-4||Y<4||Y>H-4)continue;if(placed.some(q=>Math.abs(q[0]-X)<84&&Math.abs(q[1]-Y)<16))continue;const w=ctx.measureText(t[0]).width/2+4;if(names.some(q=>Math.abs(q[0]-X-w)<q[2]+w&&Math.abs(q[1]-Y)<14))continue;placed.push([X,Y]);
     ctx.globalAlpha=.6;ctx.fillStyle=colors.muted;ctx.fillRect(X-2,Y-2,4,4);ctx.fillText(t[0],X+6,Y+4);ctx.globalAlpha=1}
 }
-function drawScale(){const lat=Math.atan(Math.sinh(Math.PI*(1-2*S.cam.y)))*180/Math.PI;const mpp=40075016*Math.cos(lat*Math.PI/180)/scale();let m=mpp*90;const pw=Math.pow(10,Math.floor(Math.log10(m)));const st=[1,2,5,10].map(v=>v*pw).filter(v=>v<=m).pop()||pw;const px=st/mpp;const x=W-60-px,y=H-64;
+function drawScale(){if(share.on)return;const lat=Math.atan(Math.sinh(Math.PI*(1-2*S.cam.y)))*180/Math.PI;const mpp=40075016*Math.cos(lat*Math.PI/180)/scale();let m=mpp*90;const pw=Math.pow(10,Math.floor(Math.log10(m)));const st=[1,2,5,10].map(v=>v*pw).filter(v=>v<=m).pop()||pw;const px=st/mpp;const x=W-60-px,y=H-64;
   if(W<520)return;ctx.strokeStyle=colors.muted;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y-4);ctx.lineTo(x,y);ctx.lineTo(x+px,y);ctx.lineTo(x+px,y-4);ctx.stroke();ctx.font='11px Inter,sans-serif';ctx.fillStyle=colors.muted;ctx.textAlign='center';ctx.fillText(st>=1000?(st/1000)+' km':st+' m',x+px/2,y-6)}
 /* Couleur d'une personne selon le réglage : parenté (par défaut), lignées paternelle / maternelle de la référence, ou port de son nom de famille. */
 /* Classes de parenté par rapport à la référence, calculées une fois (ensembles) : ascendants et descendants = ligne directe ; descendants d'un
@@ -1641,12 +1882,12 @@ function routeOf(id,mode){
   const chain=[id];
   if(mode==='pat'||mode==='mat'){let c=id;for(let i=0;i<80;i++){const p=P(c);let nx=null;for(const fc of p.famc){const F=S.fams.get(fc),a=F&&(mode==='pat'?F.h:F.w);if(a&&P(a)){nx=a;break}}if(!nx||chain.includes(nx))break;chain.unshift(nx);c=nx}}
   const out=[];
-  chain.forEach((pid,i)=>{const p=P(pid);if(p.hid)return;const nx=i<chain.length-1?P(chain[i+1]):null,lim=nx&&nx.b!=null?nx.b:Infinity;
+  chain.forEach((pid,i)=>{const p=P(pid);if(veiled(p))return;const nx=i<chain.length-1?P(chain[i+1]):null,lim=nx&&nx.b!=null?nx.b:Infinity;
     for(const s of p.tl){if(s.y>lim)break;const last=out[out.length-1];if(!last||last.k!==s.k)out.push({y:s.y,k:s.k,p:pid})}});
   return out;
 }
 function drawRoute(){
-  const mode=$('#route').value,sp=S.sel.type==='person'?P(S.sel.id):null;if(!mode||!sp||sp.hid||(share.on&&share.hide&&sp.alive))return;
+  const mode=share.on&&share.life?'person':$('#route').value,sp=S.sel.type==='person'?P(S.sel.id):null;if(!mode||!sp||sp.hid||(share.on&&share.hide&&sp.alive))return;
   const st=routeOf(sp.id,mode);if(st.length<2)return;
   const pt=st.map(s=>{const Q=S.places.get(s.k);return {x:sx(mx(Q.lon)),y:sy(my(Q.lat)),s,Q}});
   ctx.lineWidth=2.2;ctx.lineJoin='round';ctx.strokeStyle=colors.focus;ctx.fillStyle=colors.focus;
@@ -1670,7 +1911,7 @@ function drawMarkers(){
     for(const G of d.groups){if(G.k===selLoc.k)continue;const nb=near(selP.id,2,2),sps=spousesOf(selP.id);if(!G.people.some(o=>(nb.has(o.id)&&(()=>{const b=blood(selP.id,o.id);return b&&b.du<=2&&b.dx<=2})())||sps.includes(o.id)))continue;const x1=sx(mx(G.Q.lon)),y1=sy(my(G.Q.lat));ctx.beginPath();ctx.moveTo(x0,y0);const mxx=(x0+x1)/2,myy=(y0+y1)/2-Math.hypot(x1-x0,y1-y0)*.12;ctx.quadraticCurveTo(mxx,myy,x1,y1);ctx.stroke()}
     ctx.setLineDash([]);ctx.globalAlpha=1}
   drawRoute();
-  const evs=S.events.get(S.year)||[];const now=performance.now();
+  const evs=(S.events.get(S.year)||[]).filter(e=>!P(e.p)||!veiled(P(e.p)));const now=performance.now();
   for(const c of cl){
     let top='ally',hp=false,hm=false,approx=false,hasSel=false,hasPlaceSel=false;
     for(const it of c.items){if(it.G.Q.q==='approx')approx=true;if(S.sel.type==='place'&&S.sel.id===it.G.k)hasPlaceSel=true;for(const p of it.G.people){const k=tint(p.id);if(tintRank(k)>tintRank(top))top=k;if(k==='pat')hp=true;if(k==='mat')hm=true;if(selP&&p.id===selP.id)hasSel=true}}
@@ -1759,11 +2000,11 @@ let timer=0,acc=0,lastT=0;
 function tick(t){if(!S.playing)return;const dt=Math.min(.25,(t-lastT)/1000);lastT=t;acc+=dt*(+$('#speed').value);
   if(acc>=1){const st=Math.floor(acc);acc-=st;const ny=S.year+S.dir*st;if(ny>S.maxY||ny<S.minY){setYear(ny);setPlaying(false);return}pulse.until=performance.now()+900;setYear(ny)}
   timer=requestAnimationFrame(tick)}
-function setPlaying(v){const was=S.playing;S.playing=v;if(!v)stopRec();if(was&&!v)renderPanel();$('#play').textContent=v?'❚❚':'▶';$('#play').setAttribute('aria-label',v?t('pause'):t('play'));if(v){if(S.dir>0&&S.year>=S.maxY)setYear(S.minY);if(S.dir<0&&S.year<=S.minY)setYear(S.maxY);lastT=performance.now();acc=0;followCam();timer=requestAnimationFrame(tick)}else cancelAnimationFrame(timer)}
+function setPlaying(v){const was=S.playing;S.playing=v;if(was&&!v)renderPanel();$('#play').textContent=v?'❚❚':'▶';$('#play').setAttribute('aria-label',v?t('pause'):t('play'));if(v){if(S.dir>0&&S.year>=S.maxY)setYear(S.minY);if(S.dir<0&&S.year<=S.minY)setYear(S.maxY);lastT=performance.now();acc=0;followCam();timer=requestAnimationFrame(tick)}else cancelAnimationFrame(timer)}
 $('#play').onclick=()=>setPlaying(!S.playing);
 $('#dir').onclick=()=>{S.dir*=-1;$('#dir').textContent=S.dir>0?t('dirF'):t('dirB');if(S.sel.type==='chrono')renderPanel()};
 $('#slider').oninput=e=>{setPlaying(false);setYear(+e.target.value,2)};
-document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Escape')unselect();else if(e.key===' '){e.preventDefault();setPlaying(!S.playing)}else if(e.key==='ArrowRight')setYear(S.year+1,2);else if(e.key==='ArrowLeft')setYear(S.year-1,2)});
+document.addEventListener('keydown',e=>{if(studio.open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='Escape')unselect();else if(e.key===' '){e.preventDefault();setPlaying(!S.playing)}else if(e.key==='ArrowRight')setYear(S.year+1,2);else if(e.key==='ArrowLeft')setYear(S.year-1,2)});
 
 /* ---------- Panneau ---------- */
 function ageTxt(p,Y){return (p.bEst?'≈ ':'')+t('age',Y-p.b)}
@@ -1785,8 +2026,8 @@ const aliveIn=(q,Y)=>!!q&&q.b!=null&&Y>=q.b&&Y<=q.e;
 const treeMax=()=>S.playing?250:tree.max;
 function treeNode(p,root,extra){
   const alive=p.b!=null&&S.year>=p.b&&S.year<=p.e;
-  return '<button type="button" class="nd'+(alive?'':' off')+(root?' root':'')+'"'+(p.hid?' disabled':' data-p="'+esc(p.id)+'"')+'><span><i class="dot d-'+tint(p.id)+'"></i><b>'+esc(dispName(p))+'</b></span>'
-    +(p.hid?'':'<small>'+lifeTxt(p)+'</small>'+((tt=>tt?'<small>'+esc(tt)+'</small>':'')(boxTitle(p.id))))+(extra||'')+'</button>';
+  return '<button type="button" class="nd'+(alive?'':' off')+(root?' root':'')+'"'+(veiled(p)?' disabled':' data-p="'+esc(p.id)+'"')+'><span><i class="dot d-'+tint(p.id)+'"></i><b>'+esc(dispName(p))+'</b></span>'
+    +(veiled(p)?'':'<small>'+lifeTxt(p)+'</small>'+((tt=>tt?'<small>'+esc(tt)+'</small>':'')(P(S.ref)&&!P(S.ref).hid&&veiled(P(S.ref))?'':boxTitle(p.id))))+(extra||'')+'</button>';
 }
 /* Titres de parenté dans les cases : aucun pendant la lecture ; à l'arrêt, au plus 40 ms de calcul par dessin, le reste au dessin suivant
    (chaque titre calculé est gardé), pour qu'un grand arbre ne bloque jamais la page. */
@@ -1863,17 +2104,17 @@ function fanSvg(p,G,n,trim){
   const fit=(txt,len,fs)=>{const m=Math.max(2,Math.floor(len/(fs*.56)));return txt.length>m?txt.slice(0,m-1)+'…':txt};
   let out='',cnt=0;
   const box=(id,inner,root)=>{const q=id&&P(id);if(q)cnt++;const al=q&&q.b!=null&&S.year>=q.b&&S.year<=q.e;
-    return '<g class="fs'+(q?' c-'+tint(id)+(al?'':' off')+(root?' root':''):' none')+'"'+(q&&!q.hid?' data-p="'+esc(id)+'" tabindex="0" role="button" aria-label="'+esc(dispName(q)+', '+lifeTxt(q))+'"':'')+'>'+inner+'</g>'};
+    return '<g class="fs'+(q?' c-'+tint(id)+(al?'':' off')+(root?' root':''):' none')+'"'+(q&&!veiled(q)?' data-p="'+esc(id)+'" tabindex="0" role="button" aria-label="'+esc(dispName(q)+', '+lifeTxt(q))+'"':'')+'>'+inner+'</g>'};
   /* centre : la personne */
   {const q=P(p.id),nm=dispName(q).split(' ');out+=box(p.id,'<path d="M '+r0+' 0 A '+r0+' '+r0+' 0 1 1 '+(-r0)+' 0 A '+r0+' '+r0+' 0 1 1 '+r0+' 0 Z"/>'
     +'<text text-anchor="middle" font-size="12" font-weight="600" y="-6">'+esc(fit(nm.slice(0,-1).join(' ')||nm[0],2*r0-10,12))+'</text><text text-anchor="middle" font-size="11" font-weight="600" y="9">'+esc(fit(nm.length>1?nm[nm.length-1]:'',2*r0-10,11))+'</text>'
-    +(q.hid?'':'<text class="y" text-anchor="middle" font-size="10" y="23">'+esc(lifeTxt(q))+'</text>'),true)}
+    +(veiled(q)?'':'<text class="y" text-anchor="middle" font-size="10" y="23">'+esc(lifeTxt(q))+'</text>'),true)}
   for(let g=1;g<G;g++){const N=2**g,ri=R[g-1],ro=R[g],fs=[0,12,11,10,9,8.5,8,7.5,7][g];
     for(let i=0;i<N;i++){if(trim&&!who[N+i])continue;if(n.c>=treeMax()){n.cut=true;break}n.c++;
       const id=who[N+i],b0=a0+span*i/N,b1=a0+span*(i+1)/N,mid=(b0+b1)/2,large=b1-b0>180?1:0;
       const d='M '+pt(ri,b0)+' L '+pt(ro,b0)+' A '+ro+' '+ro+' 0 '+large+' 1 '+pt(ro,b1)+' L '+pt(ri,b1)+' A '+ri+' '+ri+' 0 '+large+' 0 '+pt(ri,b0)+' Z';
       let txt='';const q=id&&P(id);
-      if(q){const nm=dispName(q),yrs=q.hid?'':lifeTxt(q),rm=(ri+ro)/2;
+      if(q){const nm=dispName(q),yrs=veiled(q)?'':lifeTxt(q),rm=(ri+ro)/2;
         if(g<=3){/* texte le long de l'anneau */let rot=mid+90;if(Math.sin(rad(mid))>0.2)rot-=180;const len=rad(b1-b0)*rm-8;
           txt='<g transform="translate('+pt(rm,mid).replace(' ',',')+') rotate('+f1(rot)+')"><text text-anchor="middle" font-size="'+fs+'" font-weight="600" y="-2">'+esc(fit(nm,len,fs))+'</text>'+(yrs?'<text class="y" text-anchor="middle" font-size="'+(fs-1.5)+'" y="'+(fs+1)+'">'+esc(fit(yrs,len,fs-1.5))+'</text>':'')+'</g>'}
         else{/* texte dans le sens du rayon */const left=Math.cos(rad(mid))<0,rot=left?mid+180:mid,len=ro-ri-8,gap=rad(b1-b0)*rm,two=gap>fs*2.4&&yrs;
@@ -2368,7 +2609,7 @@ function applyLang(){
   $('#mapwrap').setAttribute('aria-label',t('mapL'));$('#panel').setAttribute('aria-label',t('detL'));
   $('#tilesHint').textContent=tiles.ko?t('sTilesKo'):t('sTilesHint');$('#histHint').textContent=hist.ko?t('sHistKo'):t('sHistHint');
   cv.setAttribute('aria-label',t('mapL'));renderLegend();offText();
-  for(const o of $('#trGen').options)o.textContent=t('trGen',o.value);$('#viewbtn').textContent=t(tree.on?'vMap':'vTree');if(share.rec)$('#shVid').textContent=t('shStop');histNote();
+  for(const o of $('#trGen').options)o.textContent=t('trGen',o.value);$('#viewbtn').textContent=t(tree.on?'vMap':'vTree');stLang();histNote();
   const a=$('#support');if(SUPPORT_URL){a.href=SUPPORT_URL;a.target='_blank';a.rel='noopener noreferrer';a.textContent='🍺 '+t('support');a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.textContent='🍺 '+t('supportSoon');a.setAttribute('aria-disabled','true')}
 }
 function setLang(l){LANG=LANGS[l]?l:'en';store.set('cg.lang',LANG);$('#lang').value=LANG;S.kinCache.clear();applyLang();if(S.persons.size){renderChips();setYear(S.year,true)}}
