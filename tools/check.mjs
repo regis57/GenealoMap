@@ -68,6 +68,12 @@ try {
   for (const cc of idx) if (!data.includes(`gaz/${cc}.json`)) errors.push(`gaz/index.json lists ${cc} but gaz/${cc}.json is missing`);
 } catch (e) { errors.push('gaz/index.json is missing or invalid'); }
 
+// Historical regions: years in order, eight names, a colour the page knows, and something to draw.
+try {
+  const H = JSON.parse(readFileSync(new URL('../hist/regions/hist.json', import.meta.url), 'utf8'));
+  for (const h of H.r) if (!(h.y0 <= h.y1) || h.n.length !== H.langs.length || h.n.some(n => !n) || !h.fill.length || (h.c && !h.line.length) || (h.h !== undefined && !(h.h >= 0 && h.h < 6))) errors.push(`hist/regions/hist.json: bad entry ${h.n[0]} ${h.y0}-${h.y1}`);
+} catch (e) { errors.push('hist/regions/hist.json is missing or invalid'); }
+
 // 5. Offline copy (optional files): sw.js stays within this folder, knows the same snapshot years, and the manifest and icons exist.
 if (existsSync(new URL('../sw.js', import.meta.url))) {
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');

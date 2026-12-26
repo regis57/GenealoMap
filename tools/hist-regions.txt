@@ -1,6 +1,276 @@
-# Historical regions drawn over the borders of their time, as unions of today's first-level subdivisions (Natural Earth codes).
-# Only regions whose extent is exactly a set of today's subdivisions belong here: nothing is drawn by guess.
-# from | to | codes | name in en | fr | de | it | es | pt | nl | lb
+# Historical regions drawn over the borders of their time. Nothing here is drawn by guess: an outline is either
+#   - a set of today's subdivisions (Natural Earth codes: FR-67 FR-68; IE-* a whole country, GB-NIR-* Northern Ireland), only when the region
+#     was exactly that set;
+#   - histogis:<file>  an outline published with its dates and sources by HistoGIS (Austrian Academy of Sciences, CC BY 4.0);
+#   - unit:<id>        an outline of tools/hist-units.geojson (unions of municipalities or districts, made by tools/build-units.py).
+# from | to | level | outline | name in en | fr | de | it | es | pt | nl | lb        (years included; "=" for the names: same region as the line above,
+# whose outline changed). Level 1: states of a confederation, provinces, crown lands. Level 2: parts of a level 1 region, drawn thinner, named closer in.
+# A title in brackets may end with a colour: "own" (each region of the section has its own), or a name (the whole section has the colour of that
+# state on the maps of the time). The region is then painted over the coarser map of the time; without it, it only gets a light tint.
+# HistoGIS stops the states of the German Confederation in 1867 or 1870; they kept the same outline inside the Empire until 1918.
+
+[Alsace-Lorraine]
 # Reichsland Elsass-Lothringen (Treaty of Frankfurt, 10 May 1871, to the armistice and return to France, 1918): today's Bas-Rhin,
 # Haut-Rhin and Moselle, which were cut out of the annexed land in 1919 along its 1871 boundary.
-1871|1918|FR-67 FR-68 FR-57|Alsace-Lorraine|Alsace-Lorraine|Elsass-Lothringen|Alsazia-Lorena|Alsacia-Lorena|Alsácia-Lorena|Elzas-Lotharingen|Elsass-Lothringen
+1871|1918|1|FR-67 FR-68 FR-57|Alsace-Lorraine|Alsace-Lorraine|Elsass-Lothringen|Alsazia-Lorena|Alsacia-Lorena|Alsácia-Lorena|Elzas-Lotharingen|Elsass-Lothringen
+
+[Holy Roman Empire: Imperial Circles, 1512-1792. They cover Germany, Austria, the Low Countries with Luxembourg, and Trento] own
+1512|1554|1|histogis:osterreichischer-kreis__1512-01-01_1554-12-31|Austrian Circle|Cercle d’Autriche|Österreichischer Reichskreis|Circolo austriaco|Círculo de Austria|Círculo da Áustria|Oostenrijkse Kreits|Éisträichesche Reechskrees
+1555|1647|1|histogis:osterreichischer-kreis__1555-01-01_1647-12-31|=
+1648|1791|1|histogis:osterreichischer-kreis__1648-01-01_1791-12-31|=
+1792|1792|1|histogis:osterreichischer-kreis__1792-01-01_1792-12-31|=
+1512|1554|1|histogis:bayerischer-kreis__1512-01-01_1554-12-31|Bavarian Circle|Cercle de Bavière|Bayerischer Reichskreis|Circolo bavarese|Círculo de Baviera|Círculo da Baviera|Beierse Kreits|Bayeresche Reechskrees
+1555|1647|1|histogis:bayerischer-kreis__1555-01-01_1647-12-31|=
+1648|1791|1|histogis:bayerischer-kreis__1648-01-01_1791-12-31|=
+1792|1792|1|histogis:bayerischer-kreis__1792-01-01_1792-12-31|=
+1512|1554|1|histogis:burgundischer-kreis__1512-01-01_1554-12-31|Burgundian Circle|Cercle de Bourgogne|Burgundischer Reichskreis|Circolo di Borgogna|Círculo de Borgoña|Círculo da Borgonha|Bourgondische Kreits|Burgundesche Reechskrees
+1555|1647|1|histogis:burgundischer-kreis__1555-01-01_1647-12-31|=
+1648|1791|1|histogis:burgundischer-kreis__1648-01-01_1791-12-31|=
+1792|1792|1|histogis:burgundischer-kreis__1792-01-01_1792-12-31|=
+1512|1554|1|histogis:frankischer-kreis__1512-01-01_1554-12-31|Franconian Circle|Cercle de Franconie|Fränkischer Reichskreis|Circolo di Franconia|Círculo de Franconia|Círculo da Francónia|Frankische Kreits|Fränkesche Reechskrees
+1555|1647|1|histogis:frankischer-kreis__1555-01-01_1647-12-31|=
+1648|1791|1|histogis:frankischer-kreis__1648-01-01_1791-12-31|=
+1792|1792|1|histogis:frankischer-kreis__1792-01-01_1792-12-31|=
+1512|1554|1|histogis:kurrheinischer-kreis__1512-01-01_1554-12-31|Electoral Rhenish Circle|Cercle électoral du Rhin|Kurrheinischer Reichskreis|Circolo elettorale del Reno|Círculo Electoral del Rin|Círculo Eleitoral do Reno|Keur-Rijnse Kreits|Kurrhäinesche Reechskrees
+1555|1647|1|histogis:kurrheinischer-kreis__1555-01-01_1647-12-31|=
+1648|1791|1|histogis:kurrheinischer-kreis__1648-01-01_1791-12-31|=
+1792|1792|1|histogis:kurrheinischer-kreis__1792-01-01_1792-12-31|=
+1512|1554|1|histogis:niederrheinisch-westfalischer-kreis__1512-01-01_1554-12-31|Lower Rhenish-Westphalian Circle|Cercle du Bas-Rhin-Westphalie|Niederrheinisch-Westfälischer Reichskreis|Circolo del Basso Reno-Vestfalia|Círculo del Bajo Rin-Westfalia|Círculo do Baixo Reno-Vestfália|Nederrijns-Westfaalse Kreits|Nidderrhäinesch-Westfälesche Reechskrees
+1555|1647|1|histogis:niederrheinisch-westfalischer-kreis__1555-01-01_1647-12-31|=
+1648|1791|1|histogis:niederrheinisch-westfalischer-kreis__1648-01-01_1791-12-31|=
+1792|1792|1|histogis:niederrheinisch-westfalischer-kreis__1792-01-01_1792-12-31|=
+1512|1554|1|histogis:niedersachsischer-kreis__1512-01-01_1554-12-31|Lower Saxon Circle|Cercle de Basse-Saxe|Niedersächsischer Reichskreis|Circolo della Bassa Sassonia|Círculo de Baja Sajonia|Círculo da Baixa Saxónia|Nedersaksische Kreits|Niddersächsesche Reechskrees
+1555|1647|1|histogis:niedersachsischer-kreis__1555-01-01_1647-12-31|=
+1648|1791|1|histogis:niedersachsischer-kreis__1648-01-01_1791-12-31|=
+1792|1792|1|histogis:niedersachsischer-kreis__1792-01-01_1792-12-31|=
+1512|1554|1|histogis:oberrheinischer-kreis__1512-01-01_1554-12-31|Upper Rhenish Circle|Cercle du Haut-Rhin|Oberrheinischer Reichskreis|Circolo dell’Alto Reno|Círculo del Alto Rin|Círculo do Alto Reno|Opper-Rijnse Kreits|Uewerrhäinesche Reechskrees
+1555|1647|1|histogis:oberrheinischer-kreis__1555-01-01_1647-12-31|=
+1648|1791|1|histogis:oberrheinischer-kreis__1648-01-01_1791-12-31|=
+1792|1792|1|histogis:oberrheinischer-kreis__1792-01-01_1792-12-31|=
+1512|1554|1|histogis:obersachsischer-kreis__1512-01-01_1554-12-31|Upper Saxon Circle|Cercle de Haute-Saxe|Obersächsischer Reichskreis|Circolo dell’Alta Sassonia|Círculo de Alta Sajonia|Círculo da Alta Saxónia|Oppersaksische Kreits|Uewersächsesche Reechskrees
+1555|1647|1|histogis:obersachsischer-kreis__1555-01-01_1647-12-31|=
+1648|1791|1|histogis:obersachsischer-kreis__1648-01-01_1791-12-31|=
+1792|1792|1|histogis:obersachsischer-kreis__1792-01-01_1792-12-31|=
+1512|1554|1|histogis:schwabischer-kreis__1512-01-01_1554-12-31|Swabian Circle|Cercle de Souabe|Schwäbischer Reichskreis|Circolo di Svevia|Círculo de Suabia|Círculo da Suábia|Zwabische Kreits|Schwäbesche Reechskrees
+1555|1647|1|histogis:schwabischer-kreis__1555-01-01_1647-12-31|=
+1648|1791|1|histogis:schwabischer-kreis__1648-01-01_1791-12-31|=
+1792|1792|1|histogis:schwabischer-kreis__1792-01-01_1792-12-31|=
+
+[Germany: states, 1815-1918] own
+1815|1866|1|histogis:bayern__1815-06-09_1870-12-31|Bavaria|Bavière|Bayern|Baviera|Baviera|Baviera|Beieren|Bayern
+# after the peace of 1866 Bavaria ceded Gersfeld and Orb: union of its eight districts as they were from 1867
+1867|1918|1|unit:bavaria-1867|=
+1815|1918|1|histogis:wurttemberg__1815-06-09_1870-12-31|Württemberg|Wurtemberg|Württemberg|Württemberg|Wurtemberg|Württemberg|Württemberg|Württemberg
+1815|1918|1|histogis:baden__1815-06-09_1870-12-31|Baden|Bade|Baden|Baden|Baden|Baden|Baden|Baden
+1815|1918|1|histogis:sachsen__1815-06-09_1867-06-30|Saxony|Saxe|Sachsen|Sassonia|Sajonia|Saxónia|Saksen|Sachsen
+1815|1865|1|histogis:hessen-darmstadt__1815-06-09_1866-03-24|Grand Duchy of Hesse|Grand-duché de Hesse|Großherzogtum Hessen|Granducato d’Assia|Gran Ducado de Hesse|Grão-Ducado de Hesse|Groothertogdom Hessen|Groussherzogtum Hessen
+1866|1918|1|histogis:hessen-darmstadt__1866-03-25_1867-06-30|=
+1815|1865|1|histogis:hessen-homburg__1815-06-09_1866-03-24|Hesse-Homburg|Hesse-Hombourg|Hessen-Homburg|Assia-Homburg|Hesse-Homburg|Hesse-Homburgo|Hessen-Homburg|Hessen-Homburg
+1815|1866|1|histogis:hessen-kassel__1815-06-09_1866-09-30|Electoral Hesse|Hesse électorale|Kurhessen|Assia Elettorale|Electorado de Hesse|Eleitorado de Hesse|Keur-Hessen|Kurhessen
+1815|1866|1|histogis:nassau__1815-06-09_1866-09-30|Nassau|Nassau|Nassau|Nassau|Nassau|Nassau|Nassau|Nassau
+1815|1866|1|histogis:frankfurt__1815-06-09_1866-09-30|Frankfurt|Francfort|Frankfurt|Francoforte|Fráncfort|Frankfurt|Frankfurt|Frankfurt
+1815|1827|1|histogis:hannover__1815-06-09_1827-04-30|Hanover|Hanovre|Hannover|Hannover|Hannover|Hanôver|Hannover|Hannover
+1828|1866|1|histogis:hannover__1827-05-01_1866-09-30|=
+1815|1918|1|histogis:braunschweig__1815-06-09_1867-06-30|Brunswick|Brunswick|Braunschweig|Brunswick|Brunswick|Brunsvique|Brunswijk|Braunschweig
+1815|1918|1|histogis:oldenburg__1815-06-09_1867-06-30|Oldenburg|Oldenbourg|Oldenburg|Oldenburg|Oldemburgo|Oldemburgo|Oldenburg|Oldenburg
+1815|1918|1|histogis:mecklenburg-schwerin__1815-06-09_1867-06-30|Mecklenburg-Schwerin|Mecklembourg-Schwerin|Mecklenburg-Schwerin|Meclemburgo-Schwerin|Mecklemburgo-Schwerin|Mecklemburgo-Schwerin|Mecklenburg-Schwerin|Mecklenburg-Schwerin
+1815|1918|1|histogis:mecklenburg-strelitz__1815-06-09_1867-06-30|Mecklenburg-Strelitz|Mecklembourg-Strelitz|Mecklenburg-Strelitz|Meclemburgo-Strelitz|Mecklemburgo-Strelitz|Mecklemburgo-Strelitz|Mecklenburg-Strelitz|Mecklenburg-Strelitz
+1815|1853|1|histogis:anhalt-dessau__1815-06-09_1853-05-22|Anhalt-Dessau|Anhalt-Dessau|Anhalt-Dessau|Anhalt-Dessau|Anhalt-Dessau|Anhalt-Dessau|Anhalt-Dessau|Anhalt-Dessau
+1815|1853|1|histogis:anhalt-kothen__1815-06-09_1853-05-22|Anhalt-Köthen|Anhalt-Köthen|Anhalt-Köthen|Anhalt-Köthen|Anhalt-Köthen|Anhalt-Köthen|Anhalt-Köthen|Anhalt-Köthen
+1854|1862|1|histogis:anhalt-dessau-kothen__1853-05-23_1862-12-31|Anhalt-Dessau-Köthen|Anhalt-Dessau-Köthen|Anhalt-Dessau-Köthen|Anhalt-Dessau-Köthen|Anhalt-Dessau-Köthen|Anhalt-Dessau-Köthen|Anhalt-Dessau-Köthen|Anhalt-Dessau-Köthen
+1815|1862|1|histogis:anhalt-bernburg__1815-06-09_1862-12-31|Anhalt-Bernburg|Anhalt-Bernbourg|Anhalt-Bernburg|Anhalt-Bernburg|Anhalt-Bernburg|Anhalt-Bernburg|Anhalt-Bernburg|Anhalt-Bernburg
+1863|1918|1|histogis:anhalt__1863-01-01_1867-06-30|Anhalt|Anhalt|Anhalt|Anhalt|Anhalt|Anhalt|Anhalt|Anhalt
+1815|1918|1|histogis:sachsen-weimar-eisenach__1815-06-09_1867-06-30|Saxe-Weimar-Eisenach|Saxe-Weimar-Eisenach|Sachsen-Weimar-Eisenach|Sassonia-Weimar-Eisenach|Sajonia-Weimar-Eisenach|Saxe-Weimar-Eisenach|Saksen-Weimar-Eisenach|Sachsen-Weimar-Eisenach
+1815|1826|1|histogis:sachsen-meiningen__1815-06-09_1826-11-14|Saxe-Meiningen|Saxe-Meiningen|Sachsen-Meiningen|Sassonia-Meiningen|Sajonia-Meiningen|Saxe-Meiningen|Saksen-Meiningen|Sachsen-Meiningen
+1827|1918|1|histogis:sachsen-meiningen__1826-11-15_1867-06-30|=
+1815|1826|1|histogis:sachsen-hildburghausen__1815-06-09_1826-11-14|Saxe-Hildburghausen|Saxe-Hildburghausen|Sachsen-Hildburghausen|Sassonia-Hildburghausen|Sajonia-Hildburghausen|Saxe-Hildburghausen|Saksen-Hildburghausen|Sachsen-Hildburghausen
+1815|1826|1|histogis:sachsen-coburg-saalfeld__1815-06-09_1826-11-14|Saxe-Coburg-Saalfeld|Saxe-Cobourg-Saalfeld|Sachsen-Coburg-Saalfeld|Sassonia-Coburgo-Saalfeld|Sajonia-Coburgo-Saalfeld|Saxe-Coburgo-Saalfeld|Saksen-Coburg-Saalfeld|Sachsen-Coburg-Saalfeld
+1815|1826|1|histogis:sachsen-gotha-altenburg__1815-06-09_1826-11-14|Saxe-Gotha-Altenburg|Saxe-Gotha-Altenbourg|Sachsen-Gotha-Altenburg|Sassonia-Gotha-Altenburg|Sajonia-Gotha-Altemburgo|Saxe-Gota-Altemburgo|Saksen-Gotha-Altenburg|Sachsen-Gotha-Altenburg
+1827|1834|1|histogis:sachsen-coburg-und-gotha__1826-11-15_1834-05-31|Saxe-Coburg and Gotha|Saxe-Cobourg et Gotha|Sachsen-Coburg und Gotha|Sassonia-Coburgo e Gotha|Sajonia-Coburgo y Gotha|Saxe-Coburgo e Gota|Saksen-Coburg en Gotha|Sachsen-Coburg a Gotha
+1835|1918|1|histogis:sachsen-coburg-und-gotha__1834-06-01_1867-06-30|=
+1827|1918|1|histogis:sachsen-altenburg__1826-11-15_1867-06-30|Saxe-Altenburg|Saxe-Altenbourg|Sachsen-Altenburg|Sassonia-Altenburg|Sajonia-Altemburgo|Saxe-Altemburgo|Saksen-Altenburg|Sachsen-Altenburg
+1815|1918|1|histogis:schwarzburg-rudolstadt__1815-06-09_1867-06-30|Schwarzburg-Rudolstadt|Schwarzbourg-Rudolstadt|Schwarzburg-Rudolstadt|Schwarzburg-Rudolstadt|Schwarzburgo-Rudolstadt|Schwarzburgo-Rudolstadt|Schwarzburg-Rudolstadt|Schwarzburg-Rudolstadt
+1815|1918|1|histogis:schwarzburg-sondershausen__1815-06-09_1867-06-30|Schwarzburg-Sondershausen|Schwarzbourg-Sondershausen|Schwarzburg-Sondershausen|Schwarzburg-Sondershausen|Schwarzburgo-Sondershausen|Schwarzburgo-Sondershausen|Schwarzburg-Sondershausen|Schwarzburg-Sondershausen
+1815|1918|1|histogis:reu-altere-linie-reu-greiz__1815-06-09_1867-06-30|Reuss-Greiz|Reuss-Greiz|Reuß-Greiz|Reuss-Greiz|Reuss-Greiz|Reuss-Greiz|Reuss-Greiz|Reuss-Greiz
+1815|1918|1|histogis:reu-jungere-linie-reu-schleiz__1815-06-09_1867-06-30|Reuss-Gera|Reuss-Gera|Reuß-Gera|Reuss-Gera|Reuss-Gera|Reuss-Gera|Reuss-Gera|Reuss-Gera
+1815|1918|1|histogis:lippe-detmold__1815-06-09_1867-06-30|Lippe|Lippe|Lippe|Lippe|Lippe|Lippe|Lippe|Lippe
+1815|1918|1|histogis:schaumburg-lippe__1815-06-09_1867-06-30|Schaumburg-Lippe|Schaumbourg-Lippe|Schaumburg-Lippe|Schaumburg-Lippe|Schaumburgo-Lippe|Schaumburgo-Lippe|Schaumburg-Lippe|Schaumburg-Lippe
+1815|1918|1|histogis:waldeck__1815-06-09_1870-12-31|Waldeck|Waldeck|Waldeck|Waldeck|Waldeck|Waldeck|Waldeck|Waldeck
+1815|1918|1|histogis:lubeck__1815-06-09_1867-06-30|Lübeck|Lübeck|Lübeck|Lubecca|Lübeck|Lubeque|Lübeck|Lübeck
+1815|1918|1|histogis:hamburg__1815-06-09_1867-06-30|Hamburg|Hambourg|Hamburg|Amburgo|Hamburgo|Hamburgo|Hamburg|Hamburg
+1815|1827|1|histogis:bremen__1815-06-09_1827-04-30|Bremen|Brême|Bremen|Brema|Bremen|Bremen|Bremen|Bremen
+1828|1918|1|histogis:bremen__1827-05-01_1867-06-30|=
+1815|1876|1|histogis:lauenburg__1815-06-09_1867-06-30|Lauenburg|Lauenbourg|Lauenburg|Lauenburg|Lauemburgo|Lauemburgo|Lauenburg|Lauenburg
+1815|1864|1|histogis:holstein__1815-06-09_1864-11-16|Holstein|Holstein|Holstein|Holstein|Holstein|Holstein|Holstein|Holstein
+1865|1866|1|histogis:holstein__1864-11-17_1866-08-22|=
+1865|1866|1|histogis:schleswig__1864-11-17_1866-08-22|Schleswig|Schleswig|Schleswig|Schleswig|Schleswig|Schleswig|Sleeswijk|Schleswig
+1815|1850|1|histogis:hohenzollern-hechingen__1815-06-09_1850-04-07|Hohenzollern-Hechingen|Hohenzollern-Hechingen|Hohenzollern-Hechingen|Hohenzollern-Hechingen|Hohenzollern-Hechingen|Hohenzollern-Hechingen|Hohenzollern-Hechingen|Hohenzollern-Hechingen
+1815|1850|1|histogis:hohenzollern-sigmaringen__1815-06-09_1850-04-07|Hohenzollern-Sigmaringen|Hohenzollern-Sigmaringen|Hohenzollern-Sigmaringen|Hohenzollern-Sigmaringen|Hohenzollern-Sigmaringen|Hohenzollern-Sigmaringen|Hohenzollern-Sigmaringen|Hohenzollern-Sigmaringen
+
+[Germany and Poland: provinces of Prussia, 1815-1918. Posen, West Prussia, Silesia, Pomerania and part of East Prussia are Polish today] Prussia
+1815|1829|1|histogis:ostpreuen__1815-06-09_1829-12-02|East Prussia|Prusse-Orientale|Ostpreußen|Prussia Orientale|Prusia Oriental|Prússia Oriental|Oost-Pruisen|Ostpreisen
+1878|1918|1|histogis:ostpreuen__1878-04-01_1919-12-31|East Prussia|Prusse-Orientale|Ostpreußen|Prussia Orientale|Prusia Oriental|Prússia Oriental|Oost-Pruisen|Ostpreisen
+1815|1829|1|histogis:westpreuen__1815-06-09_1829-12-02|West Prussia|Prusse-Occidentale|Westpreußen|Prussia Occidentale|Prusia Occidental|Prússia Ocidental|West-Pruisen|Westpreisen
+1878|1918|1|histogis:westpreuen__1878-04-01_1919-12-31|West Prussia|Prusse-Occidentale|Westpreußen|Prussia Occidentale|Prusia Occidental|Prússia Ocidental|West-Pruisen|Westpreisen
+1830|1877|1|histogis:preuen__1829-12-03_1878-03-31|Province of Prussia|Province de Prusse|Provinz Preußen|Provincia di Prussia|Provincia de Prusia|Província da Prússia|Provincie Pruisen|Provënz Preisen
+1815|1918|1|histogis:posen__1815-06-09_1919-12-31|Posen|Posnanie|Posen|Posnania|Posnania|Posnânia|Posen|Posen
+1815|1825|1|histogis:schlesien__1815-06-09_1825-07-30|Silesia (Prussia)|Silésie (Prusse)|Schlesien (Preußen)|Slesia (Prussia)|Silesia (Prusia)|Silésia (Prússia)|Silezië (Pruisen)|Schlesien (Preisen)
+1826|1918|1|histogis:schlesien__1825-08-01_1870-12-31|=
+1815|1918|1|histogis:pommern__1815-06-09_1919-12-31|Pomerania|Poméranie|Pommern|Pomerania|Pomerania|Pomerânia|Pommeren|Pommern
+1815|1825|1|histogis:brandenburg__1815-06-09_1825-07-30|Brandenburg|Brandebourg|Brandenburg|Brandeburgo|Brandeburgo|Brandemburgo|Brandenburg|Brandebuerg
+1826|1880|1|histogis:brandenburg__1825-08-01_1881-03-31|=
+1881|1908|1|histogis:brandenburg__1881-04-01_1908-03-30|=
+1909|1918|1|histogis:brandenburg__1908-04-01_1919-12-31|=
+1881|1908|1|histogis:berlin__1881-04-01_1908-03-30|Berlin|Berlin|Berlin|Berlino|Berlín|Berlim|Berlijn|Berlin
+1909|1918|1|histogis:berlin__1908-04-01_1919-12-31|=
+1815|1918|1|histogis:sachsen__1815-06-09_1918-12-31|Province of Saxony|Province de Saxe|Provinz Sachsen|Provincia di Sassonia|Provincia de Sajonia|Província da Saxónia|Provincie Saksen|Provënz Sachsen
+1815|1918|1|histogis:westfalen__1815-06-09_1919-12-31|Westphalia|Westphalie|Westfalen|Vestfalia|Westfalia|Vestfália|Westfalen|Westfalen
+1815|1822|1|histogis:julich-kleve-berg__1815-06-09_1822-06-21|Jülich-Cleves-Berg|Juliers-Clèves-Berg|Jülich-Kleve-Berg|Jülich-Kleve-Berg|Juliers-Cléveris-Berg|Jülich-Cleves-Berg|Gulik-Kleef-Berg|Jülich-Kleve-Berg
+1815|1822|1|histogis:niederrhein__1815-06-09_1822-06-21|Lower Rhine (Prussia)|Bas-Rhin (Prusse)|Niederrhein (Preußen)|Basso Reno (Prussia)|Bajo Rin (Prusia)|Baixo Reno (Prússia)|Nederrijn (Pruisen)|Nidderrhäin (Preisen)
+1823|1834|1|histogis:rheinprovinz__1822-06-22_1834-05-31|Rhine Province|Province rhénane|Rheinprovinz|Provincia del Reno|Provincia del Rin|Província do Reno|Rijnprovincie|Rhäinprovënz
+1835|1866|1|histogis:rheinprovinz__1834-06-01_1866-09-30|=
+1867|1918|1|histogis:rheinprovinz__1866-10-01_1918-12-31|=
+1851|1918|1|histogis:hohenzollern__1850-04-06_1918-12-31|Hohenzollern (Prussia)|Hohenzollern (Prusse)|Hohenzollern (Preußen)|Hohenzollern (Prussia)|Hohenzollern (Prusia)|Hohenzollern (Prússia)|Hohenzollern (Pruisen)|Hohenzollern (Preisen)
+1867|1918|1|histogis:hannover__1867-01-01_1918-12-31|Hanover (Prussia)|Hanovre (Prusse)|Hannover (Preußen)|Hannover (Prussia)|Hannover (Prusia)|Hanôver (Prússia)|Hannover (Pruisen)|Hannover (Preisen)
+1867|1918|1|histogis:hessen-nassau__1868-12-07_1918-12-31|Hesse-Nassau|Hesse-Nassau|Hessen-Nassau|Assia-Nassau|Hesse-Nassau|Hesse-Nassau|Hessen-Nassau|Hessen-Nassau
+1867|1876|1|histogis:schleswig-holstein__1867-01-01_1876-06-30|Schleswig-Holstein|Schleswig-Holstein|Schleswig-Holstein|Schleswig-Holstein|Schleswig-Holstein|Schleswig-Holstein|Sleeswijk-Holstein|Schleswig-Holstein
+1877|1918|1|histogis:schleswig-holstein__1876-07-01_1918-12-31|=
+
+[Germany: districts of Bavaria, 1838-1918 (the Palatinate from 1818)]
+1838|1857|2|histogis:oberbayern__1838-01-01_1857-12-31|Upper Bavaria|Haute-Bavière|Oberbayern|Alta Baviera|Alta Baviera|Alta Baviera|Opper-Beieren|Uewerbayern
+1858|1879|2|histogis:oberbayern__1858-01-01_1879-12-31|=
+1880|1918|2|histogis:oberbayern__1880-01-01_1910-12-31|=
+1838|1857|2|histogis:niederbayern__1838-01-01_1857-12-31|Lower Bavaria|Basse-Bavière|Niederbayern|Bassa Baviera|Baja Baviera|Baixa Baviera|Neder-Beieren|Nidderbayern
+1858|1879|2|histogis:niederbayern__1858-01-01_1879-12-31|=
+1880|1918|2|histogis:niederbayern__1880-01-01_1919-12-31|=
+1818|1837|2|histogis:rheinkreis__1818-01-01_1837-12-31|Palatinate (Bavaria)|Palatinat (Bavière)|Pfalz (Bayern)|Palatinato (Baviera)|Palatinado (Baviera)|Palatinado (Baviera)|Palts (Beieren)|Palz (Bayern)
+1838|1918|2|histogis:pfalz__1838-01-01_1919-12-31|=
+1838|1879|2|histogis:oberpfalz-und-regensburg__1838-01-01_1879-12-31|Upper Palatinate|Haut-Palatinat|Oberpfalz|Alto Palatinato|Alto Palatinado|Alto Palatinado|Opper-Palts|Uewerpalz
+1880|1918|2|histogis:oberpfalz-und-regensburg__1880-01-01_1894-12-31|=
+1838|1918|2|histogis:oberfranken__1838-01-01_1919-12-31|Upper Franconia|Haute-Franconie|Oberfranken|Alta Franconia|Alta Franconia|Alta Francónia|Opper-Franken|Uewerfranken
+1838|1879|2|histogis:mittelfranken__1838-01-01_1879-12-31|Middle Franconia|Moyenne-Franconie|Mittelfranken|Media Franconia|Franconia Media|Média Francónia|Midden-Franken|Mëttelfranken
+1880|1918|2|histogis:mittelfranken__1880-01-01_1894-12-31|=
+1838|1866|2|histogis:unterfranken-und-aschaffenburg__1838-01-01_1866-12-31|Lower Franconia|Basse-Franconie|Unterfranken|Bassa Franconia|Baja Franconia|Baixa Francónia|Neder-Franken|Nidderfranken
+1867|1918|2|histogis:unterfranken-und-aschaffenburg__1867-01-01_1919-12-31|=
+1838|1879|2|histogis:schwaben-und-neuburg__1838-01-01_1879-12-31|Swabia (Bavaria)|Souabe (Bavière)|Schwaben (Bayern)|Svevia (Baviera)|Suabia (Baviera)|Suábia (Baviera)|Zwaben (Beieren)|Schwaben (Bayern)
+1880|1918|2|histogis:schwaben-und-neuburg__1880-01-01_1910-12-31|=
+
+[Germany: the Saar after the war. The protectorate had today's outline of the Saarland from June 1947; the League of Nations territory of 1920-1935 was smaller and is not drawn]
+1947|1956|1|DE-SL|Saar (protectorate)|Sarre (protectorat)|Saarland (Protektorat)|Saar (protettorato)|Sarre (protectorado)|Sarre (protetorado)|Saarland (protectoraat)|Saarland (Protektorat)
+
+[Luxembourg and Belgium] own
+# the Grand Duchy before the partition of 1839, with today's Belgian province of Luxembourg
+1815|1839|1|histogis:letzebuerg__1815-06-09_1839-04-08|Grand Duchy of Luxembourg|Grand-duché de Luxembourg|Großherzogtum Luxemburg|Granducato di Lussemburgo|Gran Ducado de Luxemburgo|Grão-Ducado do Luxemburgo|Groothertogdom Luxemburg|Groussherzogtum Lëtzebuerg
+# from the language border (1963) to the split into Flemish Brabant, Walloon Brabant and Brussels (1 January 1995)
+1963|1994|1|BE-VBR BE-WBR BE-BRU|Brabant|Brabant|Brabant|Brabante|Brabante|Brabante|Brabant|Brabant
+
+[Poland under the partitions. The Prussian share is above, the Austrian share (Galicia) below]
+1815|1912|1|histogis:polska__1815-06-09_1867-12-31|Kingdom of Poland|Royaume de Pologne|Königreich Polen|Regno di Polonia|Reino de Polonia|Reino da Polónia|Koninkrijk Polen|Kinnekräich Polen
+1815|1846|1|histogis:krakow__1815-06-09_1846-11-16|Free City of Kraków|Ville libre de Cracovie|Freie Stadt Krakau|Città libera di Cracovia|Ciudad libre de Cracovia|Cidade livre de Cracóvia|Vrije Stad Krakau|Fräi Stad Krakau
+
+[Austria: crown lands, 1815-1918]
+1815|1918|1|histogis:erzherzogtum-osterreich-unter-der-enns__1815-06-09_1867-12-21|Lower Austria|Basse-Autriche|Niederösterreich|Bassa Austria|Baja Austria|Baixa Áustria|Neder-Oostenrijk|Nidderéisträich
+1815|1849|1|histogis:erzherzogtum-osterreich-ob-der-enns__1815-06-09_1849-03-04|Upper Austria|Haute-Autriche|Oberösterreich|Alta Austria|Alta Austria|Alta Áustria|Opper-Oostenrijk|Uewerdéisträich
+1850|1918|1|histogis:erzherzogtum-osterreich-ob-der-enns__1849-03-05_1867-12-21|=
+1850|1918|1|histogis:herzogtum-salzburg__1849-03-05_1867-12-21|Salzburg|Salzbourg|Salzburg|Salisburgo|Salzburgo|Salzburgo|Salzburg|Salzburg
+1815|1918|1|histogis:herzogtum-steiermark__1815-06-09_1867-12-21|Styria|Styrie|Steiermark|Stiria|Estiria|Estíria|Stiermarken|Steiermark
+1815|1849|1|histogis:konigreich-illyrien__1815-06-09_1849-03-04|Kingdom of Illyria|Royaume d’Illyrie|Königreich Illyrien|Regno d’Illiria|Reino de Iliria|Reino da Ilíria|Koninkrijk Illyrië|Kinnekräich Illyrien
+1850|1918|1|histogis:herzogtum-karnten__1849-03-05_1867-12-21|Carinthia|Carinthie|Kärnten|Carinzia|Carintia|Caríntia|Karinthië|Kärnten
+1850|1918|1|histogis:herzogtum-krain__1849-03-05_1867-12-21|Carniola|Carniole|Krain|Carniola|Carniola|Carníola|Krain|Krain
+1850|1860|1|histogis:kustenland__1849-03-05_1861-02-26|Austrian Littoral|Littoral autrichien|Küstenland|Litorale austriaco|Litoral austríaco|Litoral austríaco|Oostenrijks Kustenland|Küsteland
+1861|1918|1|histogis:gefurstete-grafschaft-gorz-und-gradisca__1861-02-27_1867-12-21|Gorizia and Gradisca|Goritz et Gradisca|Görz und Gradisca|Gorizia e Gradisca|Gorizia y Gradisca|Gorizia e Gradisca|Görz en Gradisca|Görz a Gradisca
+1861|1918|1|histogis:markgrafschaft-istrien__1861-02-27_1867-12-21|Istria|Istrie|Istrien|Istria|Istria|Ístria|Istrië|Istrien
+1861|1918|1|histogis:triest-mit-gebiet__1861-02-27_1867-12-21|Trieste|Trieste|Triest|Trieste|Trieste|Trieste|Triëst|Triest
+1815|1860|1|histogis:gefurstete-grafschaft-tirol-mit-dem-lande-vorarlberg__1815-06-09_1860-10-20|Tyrol and Vorarlberg|Tyrol et Vorarlberg|Tirol und Vorarlberg|Tirolo e Vorarlberg|Tirol y Vorarlberg|Tirol e Vorarlberg|Tirol en Vorarlberg|Tirol a Vorarlberg
+1861|1918|1|histogis:gefurstete-grafschaft-tirol__1860-10-21_1867-12-21|Tyrol|Tyrol|Tirol|Tirolo|Tirol|Tirol|Tirol|Tirol
+1861|1918|1|histogis:land-vorarlberg__1860-10-21_1867-12-21|Vorarlberg|Vorarlberg|Vorarlberg|Vorarlberg|Vorarlberg|Vorarlberg|Vorarlberg|Vorarlberg
+1815|1918|1|histogis:konigreich-bohmen__1815-06-09_1867-12-21|Bohemia|Bohême|Böhmen|Boemia|Bohemia|Boémia|Bohemen|Béimen
+1815|1918|1|histogis:markgrafschaft-mahren__1815-06-09_1867-12-21|Moravia|Moravie|Mähren|Moravia|Moravia|Morávia|Moravië|Mähren
+1815|1918|1|histogis:herzogtum-ober-und-niederschlesien__1815-06-09_1867-12-21|Austrian Silesia|Silésie autrichienne|Österreichisch-Schlesien|Slesia austriaca|Silesia austríaca|Silésia austríaca|Oostenrijks-Silezië|Éisträichesch-Schlesien
+1815|1846|1|histogis:konigreich-galizien-und-lodomerien__1815-06-09_1846-11-15|Galicia (Austria)|Galicie (Autriche)|Galizien|Galizia (Austria)|Galitzia|Galícia (Áustria)|Galicië (Oostenrijk)|Galizien
+1847|1849|1|histogis:konigreich-galizien-und-lodomerien__1846-11-16_1849-03-04|=
+1850|1918|1|histogis:konigreich-galizien-und-lodomerien__1849-03-05_1867-12-21|=
+1850|1918|1|histogis:herzogtum-bukowina__1849-03-05_1867-12-21|Bukovina|Bucovine|Bukowina|Bucovina|Bucovina|Bucovina|Boekovina|Bukowina
+1815|1918|1|histogis:konigreich-dalmatien__1815-06-09_1867-12-21|Dalmatia|Dalmatie|Dalmatien|Dalmazia|Dalmacia|Dalmácia|Dalmatië|Dalmatien
+
+[Italy: Austrian lands]
+1815|1859|1|histogis:konigreich-lombardo-venetien__1815-06-09_1850-12-31|Lombardy-Venetia|Lombardie-Vénétie|Lombardo-Venetien|Lombardo-Veneto|Lombardía-Véneto|Lombardo-Véneto|Lombardije-Venetië|Lombardo-Venetien
+1860|1866|1|histogis:konigreich-venetien__1851-01-01_1866-10-03|Venetia (Austria)|Vénétie (Autriche)|Venetien (Österreich)|Veneto (Austria)|Véneto (Austria)|Véneto (Áustria)|Venetië (Oostenrijk)|Venetien (Éisträich)
+
+[Italy: states before unification, then regions] own
+1815|1859|1|histogis:sardegna__1815-06-09_1859-11-10|Kingdom of Sardinia|Royaume de Sardaigne|Königreich Sardinien|Regno di Sardegna|Reino de Cerdeña|Reino da Sardenha|Koninkrijk Sardinië|Kinnekräich Sardinien
+1860|1860|1|histogis:sardegna__1860-06-15_1861-03-17|=
+1815|1860|2|FR-73 FR-74|Savoy (Sardinia)|Savoie (Sardaigne)|Savoyen (Sardinien)|Savoia (Sardegna)|Saboya (Cerdeña)|Saboia (Sardenha)|Savoye (Sardinië)|Savoyen (Sardinien)
+1815|1859|1|histogis:parma__1815-06-09_1859-12-07|Parma|Parme|Parma|Parma|Parma|Parma|Parma|Parma
+1815|1829|1|histogis:modena__1815-06-09_1829-11-14|Modena|Modène|Modena|Modena|Módena|Módena|Modena|Modena
+1830|1859|1|histogis:modena__1829-11-15_1859-12-07|=
+1815|1829|1|histogis:massa-e-carrara__1815-06-09_1829-11-14|Massa and Carrara|Massa et Carrare|Massa und Carrara|Massa e Carrara|Massa y Carrara|Massa e Carrara|Massa en Carrara|Massa a Carrara
+1815|1847|1|histogis:lucca__1815-06-09_1847-12-16|Lucca|Lucques|Lucca|Lucca|Lucca|Luca|Lucca|Lucca
+1815|1847|1|histogis:toscana__1815-06-09_1847-12-16|Tuscany|Toscane|Toskana|Toscana|Toscana|Toscana|Toscane|Toskana
+1848|1859|1|histogis:toscana__1847-12-17_1859-12-07|=
+1815|1859|1|histogis:status-pontificius__1815-06-09_1859-12-07|Papal States|États pontificaux|Kirchenstaat|Stato Pontificio|Estados Pontificios|Estados Pontifícios|Kerkelijke Staat|Kierchestaat
+1860|1870|1|histogis:status-pontificius__1860-03-22_1870-10-09|=
+1816|1860|1|histogis:regno-delle-due-sicilie__1816-12-08_1861-03-17|Kingdom of the Two Sicilies|Royaume des Deux-Siciles|Königreich beider Sizilien|Regno delle Due Sicilie|Reino de las Dos Sicilias|Reino das Duas Sicílias|Koninkrijk der Beide Siciliën|Kinnekräich vun deenen zwee Sizilien
+# the Kingdom before Rome: Venetia joined in 1866
+1861|1866|1|histogis:italia__1861-03-18_1866-10-03|Kingdom of Italy|Royaume d’Italie|Königreich Italien|Regno d’Italia|Reino de Italia|Reino de Itália|Koninkrijk Italië|Kinnekräich Italien
+1867|1870|1|histogis:italia__1866-10-04_1870-10-09|=
+# from the move of Cittaducale to Rieti (1927) to the separation of Molise (1963)
+1927|1963|1|IT-AQ IT-CH IT-PE IT-TE IT-CB IT-IS|Abruzzi and Molise|Abruzzes et Molise|Abruzzen und Molise|Abruzzi e Molise|Abruzos y Molise|Abruzos e Molise|Abruzzen en Molise|Abruzzen a Molise
+# after the last communes left for Brescia (1934), until the region Trentino-Alto Adige (1948)
+1934|1947|1|IT-BZ IT-TN|Venezia Tridentina|Vénétie tridentine|Venezia Tridentina|Venezia Tridentina|Venecia Tridentina|Veneza Tridentina|Venezia Tridentina|Venezia Tridentina
+1932|1947|1|IT-PZ IT-MT|Lucania|Lucanie|Lukanien|Lucania|Lucania|Lucânia|Lucanië|Lukanien
+
+[Switzerland]
+# subject lands of the Confederates south of the Alps (the Leventina of Uri alone), today's Ticino, from the submission of Mendrisio
+1521|1797|1|CH-TI|Italian bailiwicks|Bailliages italiens|Ennetbirgische Vogteien|Baliaggi italiani|Bailías italianas|Bailiados italianos|Italiaanse voogdijen|Italieenesch Vogteien
+# one canton until the partition of 1597
+1513|1597|1|CH-AR CH-AI|Appenzell|Appenzell|Appenzell|Appenzello|Appenzell|Appenzell|Appenzell|Appenzell
+1802|1810|1|CH-VS|Rhodanic Republic|République rhodanique|Republik Wallis|Repubblica Rodanica|República Rodánica|República Rodânica|Republiek Wallis|Republik Wallis
+1811|1813|1|CH-VS|Simplon (French department)|Simplon (département français)|Simplon (französisches Departement)|Sempione (dipartimento francese)|Simplon (departamento francés)|Simplon (departamento francês)|Simplon (Frans departement)|Simplon (franséischen Departement)
+# canton from 1815, principality of the king of Prussia until 1848
+1815|1848|1|CH-NE|Principality of Neuchâtel|Principauté de Neuchâtel|Fürstentum Neuenburg|Principato di Neuchâtel|Principado de Neuchâtel|Principado de Neuchâtel|Vorstendom Neuchâtel|Fürstentum Neuenburg
+
+[United Kingdom]
+# the whole island, part of the United Kingdom from 1 January 1801 to 1922
+1801|1922|1|IE-* GB-NIR-*|Ireland|Irlande|Irland|Irlanda|Irlanda|Irlanda|Ierland|Irland
+# counties of the 1974 reform and Scottish regions of 1975, exact unions of the authorities that replaced them in 1996-1998
+1974|1996|1|GB-BST GB-BAS GB-NSM GB-SGC|Avon|Avon|Avon|Avon|Avon|Avon|Avon|Avon
+1974|1996|1|GB-HPL GB-MDB GB-RCC GB-STT|Cleveland|Cleveland|Cleveland|Cleveland|Cleveland|Cleveland|Cleveland|Cleveland
+1974|1996|1|GB-ERY GB-KHL GB-NEL GB-NLN|Humberside|Humberside|Humberside|Humberside|Humberside|Humberside|Humberside|Humberside
+1974|1998|1|GB-RDG GB-BRC GB-SLG GB-WNM GB-WOK GB-WBK|Berkshire|Berkshire|Berkshire|Berkshire|Berkshire|Berkshire|Berkshire|Berkshire
+1974|1998|1|GB-HEF GB-WOR|Hereford and Worcester|Hereford et Worcester|Hereford und Worcester|Hereford e Worcester|Hereford y Worcester|Hereford e Worcester|Hereford en Worcester|Hereford a Worcester
+1974|1996|1|GB-CGN GB-CMN GB-PEM|Dyfed|Dyfed|Dyfed|Dyfed|Dyfed|Dyfed|Dyfed|Dyfed
+1974|1996|1|GB-SWA GB-NTL|West Glamorgan|West Glamorgan|West Glamorgan|West Glamorgan|West Glamorgan|West Glamorgan|West Glamorgan|West Glamorgan
+1975|1996|1|GB-AGB GB-EDU GB-WDU GB-GLG GB-IVC GB-RFW GB-ERW GB-NLK GB-SLK GB-EAY GB-NAY GB-SAY|Strathclyde|Strathclyde|Strathclyde|Strathclyde|Strathclyde|Strathclyde|Strathclyde|Strathclyde
+1975|1996|1|GB-EDH GB-ELN GB-MLN GB-WLN|Lothian|Lothian|Lothian|Lothian|Lothian|Lothian|Lothian|Lothian
+1975|1996|1|GB-ANS GB-DND GB-PKN|Tayside|Tayside|Tayside|Tayside|Tayside|Tayside|Tayside|Tayside
+1975|1996|1|GB-ABE GB-ABD GB-MRY|Grampian|Grampian|Grampian|Grampian|Grampian|Grampian|Grampian|Grampian
+1975|1996|1|GB-CLK GB-FAL GB-STG|Central (Scotland)|Central (Écosse)|Central (Schottland)|Central (Scozia)|Central (Escocia)|Central (Escócia)|Central (Schotland)|Central (Schottland)
+
+[Spain: the regions of the decree of 30 November 1833, whose provinces kept today's outline from 1851 (Requena moved to Valencia), until the autonomous communities]
+1851|1978|1|ES-BU ES-VA ES-P ES-AV ES-SG ES-SO ES-LO ES-S|Old Castile|Vieille-Castille|Altkastilien|Vecchia Castiglia|Castilla la Vieja|Castela-a-Velha|Oud-Castilië|Alkastilien
+1851|1978|1|ES-M ES-TO ES-CR ES-CU ES-GU|New Castile|Nouvelle-Castille|Neukastilien|Nuova Castiglia|Castilla la Nueva|Castela-a-Nova|Nieuw-Castilië|Neikastilien
+1851|1978|1|ES-LE ES-SA ES-ZA|León|León|León|León|León|Leão|León|León
+1851|1978|1|ES-MU ES-AB|Murcia|Murcie|Murcia|Murcia|Murcia|Múrcia|Murcia|Murcia
+1851|1978|1|ES-V ES-A ES-CS|Valencia|Valence|Valencia|Valencia|Valencia|Valência|Valencia|Valencia
+1851|1978|1|ES-CO ES-J ES-GR ES-AL ES-MA ES-SE ES-CA ES-H|Andalusia|Andalousie|Andalusien|Andalusia|Andalucía|Andaluzia|Andalusië|Andalusien
+1851|1978|1|ES-Z ES-HU ES-TE|Aragon|Aragon|Aragonien|Aragona|Aragón|Aragão|Aragón|Aragonien
+1851|1978|1|ES-B ES-T ES-L ES-GI|Catalonia|Catalogne|Katalonien|Catalogna|Cataluña|Catalunha|Catalonië|Katalounien
+1851|1978|1|ES-BA ES-CC|Extremadura|Estrémadure|Extremadura|Estremadura|Extremadura|Estremadura (Espanha)|Extremadura|Extremadura
+1851|1978|1|ES-C ES-LU ES-OR ES-PO|Galicia (Spain)|Galice|Galicien|Galizia (Spagna)|Galicia|Galiza|Galicië (Spanje)|Galicien
+1851|1978|1|ES-O|Asturias|Asturies|Asturien|Asturie|Asturias|Astúrias|Asturië|Asturien
+1851|1978|1|ES-VI ES-BI ES-SS|Basque Provinces|Provinces basques|Baskische Provinzen|Province basche|Provincias Vascongadas|Províncias Vascongadas|Baskische provincies|Baskesch Provënzen
+1851|1978|1|ES-NA|Navarre|Navarre|Navarra|Navarra|Navarra|Navarra|Navarra|Navarra
+
+[Portugal: the provinces of 1936, by municipality; statistical and historical names after 1959]
+1936|1976|1|unit:PT-minho|Minho|Minho|Minho|Minho|Miño|Minho|Minho|Minho
+1936|1976|1|unit:PT-tras-os-montes|Trás-os-Montes e Alto Douro|Trás-os-Montes e Alto Douro|Trás-os-Montes e Alto Douro|Trás-os-Montes e Alto Douro|Trás-os-Montes y Alto Duero|Trás-os-Montes e Alto Douro|Trás-os-Montes e Alto Douro|Trás-os-Montes e Alto Douro
+1936|1976|1|unit:PT-douro-litoral|Douro Litoral|Douro Litoral|Douro Litoral|Douro Litorale|Duero Litoral|Douro Litoral|Douro Litoral|Douro Litoral
+1936|1976|1|unit:PT-beira-litoral|Beira Litoral|Beira Litoral|Beira Litoral|Beira Litorale|Beira Litoral|Beira Litoral|Beira Litoral|Beira Litoral
+1936|1976|1|unit:PT-beira-alta|Beira Alta|Beira Alta|Beira Alta|Beira Alta|Beira Alta|Beira Alta|Beira Alta|Beira Alta
+1936|1976|1|unit:PT-beira-baixa|Beira Baixa|Beira Baixa|Beira Baixa|Beira Bassa|Beira Baja|Beira Baixa|Beira Baixa|Beira Baixa
+1936|1976|1|unit:PT-ribatejo|Ribatejo|Ribatejo|Ribatejo|Ribatejo|Ribatejo|Ribatejo|Ribatejo|Ribatejo
+1936|1976|1|unit:PT-estremadura|Estremadura (Portugal)|Estrémadure (Portugal)|Estremadura (Portugal)|Estremadura (Portogallo)|Estremadura (Portugal)|Estremadura|Estremadura (Portugal)|Estremadura (Portugal)
+1936|1976|1|unit:PT-alto-alentejo|Alto Alentejo|Haut-Alentejo|Alto Alentejo|Alto Alentejo|Alto Alentejo|Alto Alentejo|Alto Alentejo|Alto Alentejo
+1936|1976|1|unit:PT-baixo-alentejo|Baixo Alentejo|Bas-Alentejo|Baixo Alentejo|Basso Alentejo|Bajo Alentejo|Baixo Alentejo|Baixo Alentejo|Baixo Alentejo
+1936|1976|1|unit:PT-algarve|Algarve|Algarve|Algarve|Algarve|Algarve|Algarve|Algarve|Algarve
