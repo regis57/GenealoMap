@@ -8,7 +8,7 @@
 // No dependency. Usage:
 //   node tools/build-regions.mjs                          downloads the sources
 //   node tools/build-regions.mjs <file.geojson> [folder]  reads local copies: Natural Earth, and the folder of the HistoGIS files
-// Format of a country file: {"f":[{"n":["local","fr","de","it","es","pt","nl"],"c":"FR-57","k":[lon,lat],"a":area,"p":[rings]}]}
+// Format of a country file: {"f":[{"n":["local","fr","de","it","es","pt","nl"] and, in Haiti, "ht","c":"FR-57","k":[lon,lat],"a":area,"p":[rings]}]}
 // Format of hist.json: {"langs":[...],"r":[{"y0","y1","d":[from,to] of the whole run when the outline changed (to = 0: still today),"n":[names in
 //   langs, or one name for all],"k":[lon,lat],"a":area,"v":2 for a part of another region,"h":colour,"fill":[rings],"c":"FR-67 ..." for a union of
 //   today's subdivisions, with "line":[lines] when its border is not the fill itself,"q":1 approximate outline,"e":1 first year approximate, 2 last, 3 both}]}
@@ -47,6 +47,8 @@ const enc = ring => { const flat = []; let px = 0, py = 0; for (const [x, y] of 
 const polys = g => !g ? [] : g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
 const clean = s => String(s || '').replace(/^(Département|Kanton|Provinz|Region|Woiwodschaft|Bezirk|Distrikt|Gouvernement|Grafschaft) /, '').trim();
 const TOL = 0.015;
+// The departments of Haiti in Haitian Creole (GeoNames); elsewhere the page shows the French name.
+const CREOLE = {'HT-AR': 'Latibonit', 'HT-CE': 'Sant', 'HT-GA': 'Grandans', 'HT-ND': 'Nò', 'HT-NE': 'Nòdès', 'HT-NI': 'Nip', 'HT-NO': 'Nòdwès', 'HT-OU': 'Lwès', 'HT-SD': 'Sid', 'HT-SE': 'Sidès'};
 
 const byCC = new Map(), byCode = new Map();
 for (const f of feats) {
@@ -59,6 +61,7 @@ for (const f of feats) {
   });
   if (!rings.length || !big) continue;
   const k = labelPoint(big), n = [p.name, ...['fr', 'de', 'it', 'es', 'pt', 'nl'].map(l => clean(p['name_' + l]))].map(x => clean(x) || clean(p.name));
+  if (CREOLE[p.iso_3166_2]) n.push(CREOLE[p.iso_3166_2]);
   (byCC.get(cc) || byCC.set(cc, []).get(cc)).push({n, c: p.iso_3166_2, k: [+k[0].toFixed(2), +k[1].toFixed(2)], a: +bigA.toFixed(2), p: rings, box: polys(f.geometry).flat(2)});
 }
 const index = {};
@@ -93,8 +96,8 @@ for (const line of readFileSync(new URL('hist-regions.txt', import.meta.url), 'u
   if (line.startsWith('[')) { colour = line.slice(line.lastIndexOf(']') + 1).trim(); continue; }
   if (!line.trim() || line.startsWith('#')) continue;
   const c = line.split('|').map(x => x.trim());
-  if (line.startsWith('@')) { if (c.length !== 10) throw new Error('hist-regions.txt: bad line: ' + line); powers.set(c[0].slice(1), {map: c[1], n: c.slice(2)}); continue; }
-  const same = c.length === 5 && c[4] === '='; if (c.length !== 5 && c.length !== 12) throw new Error('hist-regions.txt: bad line: ' + line);
+  if (line.startsWith('@')) { if (c.length !== 11) throw new Error('hist-regions.txt: bad line: ' + line); powers.set(c[0].slice(1), {map: c[1], n: c.slice(2)}); continue; }
+  const same = c.length === 5 && c[4] === '='; if (c.length !== 5 && c.length !== 13) throw new Error('hist-regions.txt: bad line: ' + line);
   const from = years(c[0]), to = years(c[1]), [v, own] = c[2].split('@'), spec = c[3], power = own ? powers.get(own) : null, clio = spec.startsWith('clio:');
   if (own && !power) throw new Error('hist-regions.txt: unknown state in ' + line);
   const r = {y0: from.draw, y1: to.draw, d: [from.show, to.show], e: from.about + 2 * to.about, v: +v, spec, place, colour: power ? power.map : v === '1' && (spec.includes(':') || place !== 'eu') ? colour : ''};
@@ -178,6 +181,6 @@ for (const r of rows) {
 }
 console.log(`${Object.keys(index).length} countries, ${Math.round(total / 1024)} KB`);
 for (const a of AREAS) {
-  const json = JSON.stringify({langs: ['en', 'fr', 'de', 'it', 'es', 'pt', 'nl', 'lb'], r: H[a]});
+  const json = JSON.stringify({langs: ['en', 'fr', 'de', 'it', 'es', 'pt', 'nl', 'lb', 'ht'], r: H[a]});
   writeFileSync(new URL(a === 'eu' ? 'hist.json' : `hist-${a}.json`, out), json); console.log(`${a}: ${H[a].length} dated outlines of historical regions, ${Math.round(json.length / 1024)} KB`);
 }

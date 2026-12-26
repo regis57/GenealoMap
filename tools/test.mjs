@@ -254,6 +254,13 @@ eq(lab('@G1@', '@XB@'), 'beau-frère de Paul TEST (fils)', 'brother of a son\'s 
 eq(lab('@G1@', '@XG@'), 'grand-père de Lise DEHORS (épouse de Paul TEST (fils))', 'grandfather of a son\'s wife');
 eq(T.kin('@G1@', '@XP@').cat, 'ally', 'a relative of a spouse is by marriage, not by blood');
 eq(lab('@H@', '@XP@'), 'beau-père de Paul TEST (demi-frère)', 'father-in-law of a half-brother');
+// Haitian Creole: the name follows the term without a preposition, before a detail in brackets; a half-brother is named after the shared parent
+T.setLang('ht');
+eq(lab('@A@', '@H@'), 'frè menm papa', 'ht: half-brother by the father');
+for (const [du, dx, sex, c, want] of [[2, 0, 'F', {}, 'grann Camille'], [4, 0, 'M', {}, 'zansèt Camille (4yèm jenerasyon)'], [3, 2, 'M', {aSex: 'M'}, 'kouzen jèmen papa Camille'], [4, 2, 'F', {aSex: 'F'}, 'kouzin jèmèn grann Camille'],
+  [5, 1, 'F', {upSex: 'M'}, 'sè yon zansèt Camille (4yèm jenerasyon)'], [2, 6, 'M', {cSex: 'M'}, 'desandan yon kouzen jèmen Camille (4yèm jenerasyon)'], [1, 1, 'F', {half: true, hSex: 'F'}, 'sè menm manman ak Camille'], [1, 1, 'M', {half: true}, 'demi frè Camille']])
+  eq(T.KIN.ht.title(T.term(du, dx, sex, {aSex: 'U', cSex: 'U', upSex: 'U', ...c}), 'Camille'), want, 'ht: title with a name');
+T.setLang('fr');
 eq(lab('@XG@', '@G1@'), 'beau-père de Lise DEHORS (petite-fille)', 'the same link seen from the other family');
 const ids = [...T.S.persons.keys()];
 for (const a of ids) for (const b of ids) { if (a === b) continue; const x = T.blood(a, b), y = T.blood(b, a); ok(!x === !y, `blood(${a},${b}) and blood(${b},${a}) disagree`); if (x && y) ok(x.du === y.dx && x.dx === y.du, `generations between ${a} and ${b} are not mirrored`); const k = T.kin(a, b); ok(!x || k.cat === 'direct' || k.cat === 'blood', `${a}/${b}: a blood relationship is shown as "${k.cat}"`); ok(x || k.cat === 'ally' || k.cat === 'none', `${a}/${b}: no common ancestor but shown as "${k.cat}"`); }
@@ -265,7 +272,7 @@ els.get('#tint').value = '';
 // 4. dates, tables, routes, published tree
 const d = T.parseDate('ABT 14 MAR 1802'); ok(d && d.y === 1802 && d.m === 3 && d.d === 14 && d.q === '~', 'parseDate ABT 14 MAR 1802');
 ok(T.parseDate('BEF 1850').q === '<' && T.parseDate('AFT 1850').q === '>' && T.parseDate('') === null, 'parseDate qualifiers');
-eq(T.csvDate('1968-03-14'), '14 MAR 1968', 'csvDate ISO'); eq(T.csvDate('~1802'), 'ABT 1802', 'csvDate about'); eq(T.csvDate('14/03/1968'), '14 MAR 1968', 'csvDate day first');
+eq(T.csvDate('1968-03-14'), '14 MAR 1968', 'csvDate ISO'); eq(T.csvDate('~1802'), 'ABT 1802', 'csvDate about'); eq(['anviwon', 'anvan', 'apre', 'après'].map(w => T.csvDate(w + ' 1802')).join(), 'ABT 1802,BEF 1802,AFT 1802,AFT 1802', 'csvDate words'); eq(T.csvDate('14/03/1968'), '14 MAR 1968', 'csvDate day first');
 const ged = T.csvToGed('id;prenom;nom;sexe;naissance_date;pere_id\nP1;Ann;Test;F;1850;P2\nP2;Bob;Test;M;1820;\n');
 ok(ged && /0 @P1@ INDI/.test(ged) && /1 FAMC @F1@/.test(ged) && /1 HUSB @P2@/.test(ged), 'CSV table with French headers and semicolons becomes GEDCOM');
 ok(T.csvToGed('just some text\nwithout columns') === null, 'a text that is not a table is refused');
@@ -336,6 +343,12 @@ T.S.world = [{c: 'RU'}, {c: 'CN'}, {c: 'JP'}, {c: 'UA'}]; T.forgetCountries();
 T.loadGed('0 HEAD\n' + Object.keys(own).map((n, i) => `0 @O${i}@ INDI\n1 NAME A${i} /Test/\n1 BIRT\n2 DATE 1850\n2 PLAC ${n}\n`).join('') + '0 TRLR', 'own', false);
 T.resolvePlaces();
 for (const [n, [lat, q]] of Object.entries(own)) { const Q = T.S.places.get(n); ok(Q && Q.q === q && Math.abs(Q.lat - lat) < .01, `${n}: got ${Q && Q.q} ${Q && Q.lat}, expected ${q} ${lat}`); }
+// Haitian Creole: countries and towns written in Creole are found, even while the page is in another language
+T.S.gaz = [['Jacmel', 'HT', 18.236, -72.537, 51, 'Jakmèl|Yáquimo'], ['Jacmel', 'FR', 44, 1, 10, '']]; T.S.world = [{c: 'HT'}, {c: 'FR'}, {c: 'US'}, {c: 'DE'}]; T.forgetCountries();
+T.S.gazIndex = new Map(); T.S.gazGrid = new Map(); T.S.gazLoose = new Map(); T.gazAdd(0);
+for (const [n, c] of Object.entries({Ayiti: 'HT', Etazini: 'US', Almay: 'DE', Frans: 'FR', 'Haïti': 'HT'})) eq(T.countryCode(n), c, 'country written ' + n);
+T.loadGed('0 HEAD\n0 @A@ INDI\n1 NAME Ann /Test/\n1 BIRT\n2 DATE 1850\n2 PLAC Jakmèl, Ayiti\n0 TRLR', 'creole', false); T.resolvePlaces();
+{ const Q = T.S.places.get('Jakmèl, Ayiti'); ok(Q && Q.q === 'exact' && Math.abs(Q.lat - 18.236) < .01, 'a town of Haiti written in Creole is placed exactly'); }
 T.S.gaz = null; T.S.world = null; T.forgetCountries();
 
 // links: every address the GEDCOM holds, written under the person or in a shared note, source or media record

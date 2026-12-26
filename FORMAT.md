@@ -41,7 +41,7 @@ Older `.xls` files are not read: save them as `.xlsx`.
 | `given` | yes (or `surname`) | given names |
 | `surname` | | family name |
 | `sex` | | `M` or `F` |
-| `birth_date`, `death_date` | | `1968-03-14`, `1968-03`, `1968`, `14/03/1968`; prefix `~` (about), `<` (before), `>` (after), or the word in your language (`vers`, `about`, `um`, `circa`, `hacia`, `rond`, `cerca`; `avant`, `before`, `vor`, `voor`, `antes`; `après`, `after`, `nach`, `na`, `después`, `depois`) |
+| `birth_date`, `death_date` | | `1968-03-14`, `1968-03`, `1968`, `14/03/1968`; prefix `~` (about), `<` (before), `>` (after), or the word in your language (`vers`, `about`, `um`, `circa`, `hacia`, `rond`, `cerca`, `anviwon`; `avant`, `before`, `vor`, `voor`, `antes`, `anvan`; `après`, `after`, `nach`, `na`, `después`, `depois`, `apre`) |
 | `birth_place`, `death_place` | | `Town, Region, Country`, optionally followed by coordinates: `Florac, Lozère, France @44.326,3.594` |
 | `father_id`, `mother_id` | | the `id` of each parent |
 | `spouse_ids` | | one or more `id`, separated by `\|` |
