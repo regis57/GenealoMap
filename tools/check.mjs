@@ -48,7 +48,7 @@ const banned = [[/\beval\s*\(/, 'eval()'], [/\bnew Function\b/, 'new Function'],
 for (const [re, name] of banned) if (re.test(html)) errors.push(`forbidden: ${name}`);
 const fetches = [...html.matchAll(/\bfetch\(([^)]*)\)/g)].map(m => m[1].trim());
 // Besides the two base files: historical borders (hist/<year>.json) and the finer gazetteer by country (gaz/index.json, gaz/<CC>.json), all in this folder.
-const mayFetch = ["'world.json'", "'gaz.json'", "'hist/'+y+'.json'", "'hist/names.json'", "'hist/regions/index.json'", "'hist/regions/hist.json'", "'hist/regions/'+cc+'.json'", "'gaz/index.json'", "'gaz/'+cc+'.json'", 'pubFile'];
+const mayFetch = ["'world.json'", "'gaz.json'", "'hist/'+y+'.json'", "'hist/names.json'", "'hist/regions/index.json'", "'hist/regions/hist.json'", "'hist/regions/hist-'+a+'.json'", "'hist/regions/'+cc+'.json'", "'gaz/index.json'", "'gaz/'+cc+'.json'", 'pubFile'];
 // pubFile is the tree a site owner publishes next to the page: a bare file name (no slash), checked by the pattern in `pub`.
 if (!/const pub=\{name:\/\^\[\\w\.\\- \]\{1,80\}\\\./.test(html)) errors.push('the published file name must stay limited to a bare name in the same folder');
 for (const f of fetches) if (!mayFetch.includes(f)) errors.push(`fetch() may only load the data files of this folder, found: ${f}`);
@@ -68,11 +68,11 @@ try {
   for (const cc of idx) if (!data.includes(`gaz/${cc}.json`)) errors.push(`gaz/index.json lists ${cc} but gaz/${cc}.json is missing`);
 } catch (e) { errors.push('gaz/index.json is missing or invalid'); }
 
-// Historical regions: years in order, eight names, a colour the page knows, and something to draw.
-try {
-  const H = JSON.parse(readFileSync(new URL('../hist/regions/hist.json', import.meta.url), 'utf8'));
-  for (const h of H.r) if (!(h.y0 <= h.y1) || h.n.length !== H.langs.length || h.n.some(n => !n) || !h.fill.length || (h.c && !h.line.length) || (h.h !== undefined && !(h.h >= 0 && h.h < 6))) errors.push(`hist/regions/hist.json: bad entry ${h.n[0]} ${h.y0}-${h.y1}`);
-} catch (e) { errors.push('hist/regions/hist.json is missing or invalid'); }
+// Historical regions, one file per part of the world: years in order, eight names (or one for all), a colour the page knows, and something to draw.
+for (const f of ['hist', 'hist-am', 'hist-af', 'hist-as', 'hist-oc']) try {
+  const H = JSON.parse(readFileSync(new URL(`../hist/regions/${f}.json`, import.meta.url), 'utf8'));
+  for (const h of H.r) if (!(h.y0 <= h.y1) || (h.d && h.d[1] && h.d[0] > h.d[1]) || (h.n.length !== 1 && h.n.length !== H.langs.length) || h.n.some(n => !n) || !h.fill.length || (h.h !== undefined && !(h.h >= 0 && h.h < 6))) errors.push(`hist/regions/${f}.json: bad entry ${h.n[0]} ${h.y0}-${h.y1}`);
+} catch (e) { errors.push(`hist/regions/${f}.json is missing or invalid`); }
 
 // 5. Offline copy (optional files): sw.js stays within this folder, knows the same snapshot years, and the manifest and icons exist.
 if (existsSync(new URL('../sw.js', import.meta.url))) {

@@ -2,7 +2,9 @@
 #   - a set of today's subdivisions (Natural Earth codes: FR-67 FR-68; IE-* a whole country, GB-NIR-* Northern Ireland), only when the region
 #     was exactly that set;
 #   - histogis:<file>  an outline published with its dates and sources by HistoGIS (Austrian Academy of Sciences, CC BY 4.0);
-#   - unit:<id>        an outline of tools/hist-units.geojson (unions of municipalities or districts, made by tools/build-units.py).
+#   - unit:<id>        an outline of tools/hist-units.geojson (unions of municipalities or districts, made by tools/build-units.py);
+#   - clio:<name>      outside Europe, an outline published with its dates by Cliopatria (Seshat, CC BY 4.0), approximate: see "The rest of the
+#     world" below, where the writing of possessions and of parts of the world is explained too.
 # from | to | level | outline | name in en | fr | de | it | es | pt | nl | lb        (years included; "=" for the names: same region as the line above,
 # whose outline changed). Level 1: states of a confederation, provinces, crown lands. Level 2: parts of a level 1 region, drawn thinner, named closer in.
 # A title in brackets may end with a colour: "own" (each region of the section has its own), or a name (the whole section has the colour of that
@@ -274,3 +276,579 @@
 1936|1976|1|unit:PT-alto-alentejo|Alto Alentejo|Haut-Alentejo|Alto Alentejo|Alto Alentejo|Alto Alentejo|Alto Alentejo|Alto Alentejo|Alto Alentejo
 1936|1976|1|unit:PT-baixo-alentejo|Baixo Alentejo|Bas-Alentejo|Baixo Alentejo|Basso Alentejo|Bajo Alentejo|Baixo Alentejo|Baixo Alentejo|Baixo Alentejo
 1936|1976|1|unit:PT-algarve|Algarve|Algarve|Algarve|Algarve|Algarve|Algarve|Algarve|Algarve
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# The rest of the world. A line "> am" sends what follows to its own file, hist/regions/hist-am.json, loaded when that part of the world is on
+# screen: am Americas, af Africa, as Asia and the Middle East, oc Pacific. Three more ways of writing, used below:
+# - 1@FR as the level: a possession of another state, named in brackets and painted in its colour. The states are the lines starting with "@".
+#   They keep their usual name all along (Great Britain also before 1707). Changes of hands of less than three years and occupations during the
+#   world wars are left out. A year of change belongs to the newcomer.
+# - 1878(1947) as a year: drawn until 1878, while the region itself lasted until 1947, the year shown. "≈" before a year: traditional or
+#   approximate. An empty last year: still so today.
+# - clio:<name> + <name> @west,south,east,north: outlines of these polities in Cliopatria (Seshat, CC BY 4.0), one per period, cut to the box if
+#   there is one and to the coast (tools/build-polities.py -> tools/hist-polities.geojson). They are approximate: the page dashes them.
+# One name alone is the same in the eight languages.
+@FR|France|France|France|Frankreich|Francia|Francia|França|Frankrijk|Frankräich
+@GB|United Kingdom|Great Britain|Grande-Bretagne|Großbritannien|Gran Bretagna|Gran Bretaña|Grã-Bretanha|Groot-Brittannië|Groussbritannien
+@FG|United Kingdom|France and Great Britain|France et Grande-Bretagne|Frankreich und Großbritannien|Francia e Gran Bretagna|Francia y Gran Bretaña|França e Grã-Bretanha|Frankrijk en Groot-Brittannië|Frankräich a Groussbritannien
+@ES|Spain|Spain|Espagne|Spanien|Spagna|España|Espanha|Spanje|Spuenien
+@PT|Portugal|Portugal|Portugal|Portugal|Portogallo|Portugal|Portugal|Portugal|Portugal
+@NL|Netherlands|Netherlands|Pays-Bas|Niederlande|Paesi Bassi|Países Bajos|Países Baixos|Nederland|Holland
+@NA|Netherlands|Netherlands Antilles|Antilles néerlandaises|Niederländische Antillen|Antille Olandesi|Antillas Neerlandesas|Antilhas Neerlandesas|Nederlandse Antillen|Hollännesch Antillen
+@DK|Denmark|Denmark|Danemark|Dänemark|Danimarca|Dinamarca|Dinamarca|Denemarken|Dänemark
+@SE|Sweden|Sweden|Suède|Schweden|Svezia|Suecia|Suécia|Zweden|Schweden
+@US|United States|United States|États-Unis|Vereinigte Staaten|Stati Uniti|Estados Unidos|Estados Unidos|Verenigde Staten|Vereenegt Staaten
+@DE|German Empire|Germany|Allemagne|Deutschland|Germania|Alemania|Alemanha|Duitsland|Däitschland
+@BE|Belgium|Belgium|Belgique|Belgien|Belgio|Bélgica|Bélgica|België|Belsch
+@IT|Italy|Italy|Italie|Italien|Italia|Italia|Itália|Italië|Italien
+@RU|Russian Empire|Russia|Russie|Russland|Russia|Rusia|Rússia|Rusland|Russland
+@JP|Empire of Japan|Japan|Japon|Japan|Giappone|Japón|Japão|Japan|Japan
+@NZ|New Zealand|New Zealand|Nouvelle-Zélande|Neuseeland|Nuova Zelanda|Nueva Zelanda|Nova Zelândia|Nieuw-Zeeland|Neiséiland
+@AU|Australia|Australia|Australie|Australien|Australia|Australia|Austrália|Australië|Australien
+@ZA|South Africa|South Africa|Afrique du Sud|Südafrika|Sudafrica|Sudáfrica|África do Sul|Zuid-Afrika|Südafrika
+@HT|Haiti|Haiti|Haïti|Haiti|Haiti|Haití|Haiti|Haïti|Haiti
+@ET|Ethiopia|Ethiopia|Éthiopie|Äthiopien|Etiopia|Etiopía|Etiópia|Ethiopië|Ethiopien
+@OM|Oman|Oman|Oman|Oman|Oman|Omán|Omã|Oman|Oman
+@VE|Venice|Venice|Venise|Venedig|Venezia|Venecia|Veneza|Venetië|Venedeg
+@BR|Brooke|Rajah Brooke|rajah Brooke|Raja Brooke|ragià Brooke|rajá Brooke|rajá Brooke|radja Brooke|Raja Brooke
+
+> am
+[Greater Antilles] own
+1493|1696|1@ES|HT-* DO-*|Hispaniola|Hispaniola|Hispaniola|Hispaniola|La Española|Hispaniola|Hispaniola|Hispaniola
+# Western third: ceded to France by the Treaty of Ryswick (1697); independence proclaimed on 1 January 1804.
+1697|1803(1804)|1@FR|clio:New France + First French colonial empire + Saint-Domingue @-75.2,17.4,-71.2,20.4|Saint-Domingue
+# Eastern part: Spain; ceded to France in 1795 (Treaty of Basel); Spain again from 1809; united with Haiti 1822-1844; Spain again 1861-1865.
+1697|1794(1795)|1@ES|clio:Spanish Empire @-73.5,17.4,-68.2,20.1|Santo Domingo|Saint-Domingue espagnol|Santo Domingo|Santo Domingo|Santo Domingo|São Domingos|Santo Domingo|Santo Domingo
+1809|1821|1@ES|clio:Spanish Empire @-73.5,17.4,-68.2,20.1|=
+1804|1821()|1|clio:Empire of Haiti + Republic of Haiti|Haiti|Haïti|Haiti|Haiti|Haití|Haiti|Haïti|Haiti
+1822|1843(1844)|1|HT-* DO-*|Haiti (whole island)|Haïti (île entière)|Haiti (ganze Insel)|Haiti (tutta l’isola)|Haití (toda la isla)|Haiti (ilha inteira)|Haïti (hele eiland)|Haiti (ganz Insel)
+1844(1804)|1877()|1|clio:Republic of Haiti + Second Empire of Haiti|Haiti|Haïti|Haiti|Haiti|Haití|Haiti|Haïti|Haiti
+1844|1860()|1|clio:Dominican Republic|Dominican Republic|République dominicaine|Dominikanische Republik|Repubblica Dominicana|República Dominicana|República Dominicana|Dominicaanse Republiek|Dominikanesch Republik
+1861|1864(1865)|1@ES|clio:Spanish Empire @-73.5,17.4,-68.2,20.1|Santo Domingo|Saint-Domingue espagnol|Santo Domingo|Santo Domingo|Santo Domingo|São Domingos|Santo Domingo|Santo Domingo
+1865(1844)|1877()|1|clio:Dominican Republic|Dominican Republic|République dominicaine|Dominikanische Republik|Repubblica Dominicana|República Dominicana|República Dominicana|Dominicaanse Republiek|Dominikanesch Republik
+1511|1898(1898)|1@ES|CU-*|Cuba|Cuba|Kuba|Cuba|Cuba|Cuba|Cuba|Kuba
+1899|1901(1902)|1@US|CU-*|Cuba|Cuba|Kuba|Cuba|Cuba|Cuba|Cuba|Kuba
+1508|1897(1898)|1@ES|US-PR|Puerto Rico|Porto Rico|Puerto Rico|Porto Rico|Puerto Rico|Porto Rico|Puerto Rico|Puerto Rico
+1898||1@US|US-PR|Puerto Rico|Porto Rico|Puerto Rico|Porto Rico|Puerto Rico|Porto Rico|Puerto Rico|Puerto Rico
+1509|1654(1655)|1@ES|JM-*|Jamaica|Jamaïque|Jamaika|Giamaica|Jamaica|Jamaica|Jamaica|Jamaika
+1655|1962|1@GB|JM-*|Jamaica|Jamaïque|Jamaika|Giamaica|Jamaica|Jamaica|Jamaica|Jamaika
+1670||1@GB|KY-*|Cayman Islands|Îles Caïmans|Kaimaninseln|Isole Cayman|Islas Caimán|Ilhas Caimão|Kaaimaneilanden|Kaimaninselen
+
+[Bahamas, Turks and Caicos, Bermuda]
+1670|1973|1@GB|BS-*|Bahamas|Bahamas|Bahamas|Bahamas|Bahamas|Bahamas|Bahama’s|Bahamas
+1766||1@GB|TC-*|Turks and Caicos Islands|Îles Turques-et-Caïques|Turks- und Caicosinseln|Isole Turks e Caicos|Islas Turcas y Caicos|Ilhas Turcas e Caicos|Turks- en Caicoseilanden|Turks- a Caicosinselen
+1612||1@GB|BM-*|Bermuda|Bermudes|Bermuda|Bermuda|Bermudas|Bermudas|Bermuda|Bermuda
+
+[Virgin Islands]
+1672|1717|1@DK|VI-X02~|Saint Thomas|Saint-Thomas|Saint Thomas|Saint Thomas|Santo Tomás|São Tomás|Sint-Thomas|Saint Thomas
+1718|1732|1@DK|VI-X02~ VI-X03~|Saint Thomas and Saint John|Saint-Thomas et Saint-Jean|Saint Thomas und Saint John|Saint Thomas e Saint John|Santo Tomás y San Juan|São Tomás e São João|Sint-Thomas en Sint-Jan|Saint Thomas a Saint John
+1650|1732(1733)|1@FR|VI-X01~|Saint Croix|Sainte-Croix|Saint Croix|Saint Croix|Santa Cruz|Santa Cruz|Sint-Kruis|Saint Croix
+1733|1806(1807)|1@DK|VI-*|Danish West Indies|Antilles danoises|Dänisch-Westindien|Indie occidentali danesi|Indias Occidentales Danesas|Índias Ocidentais Dinamarquesas|Deens-West-Indië|Dänesch Westindien
+1807|1814(1815)|1@GB|VI-*|Danish West Indies|Antilles danoises|Dänisch-Westindien|Indie occidentali danesi|Indias Occidentales Danesas|Índias Ocidentais Dinamarquesas|Deens-West-Indië|Dänesch Westindien
+1815|1916(1917)|1@DK|VI-*|Danish West Indies|Antilles danoises|Dänisch-Westindien|Indie occidentali danesi|Indias Occidentales Danesas|Índias Ocidentais Dinamarquesas|Deens-West-Indië|Dänesch Westindien
+1917||1@US|VI-*|Virgin Islands|Îles Vierges|Jungferninseln|Isole Vergini|Islas Vírgenes|Ilhas Virgens|Maagdeneilanden|Joffereninselen
+1648|1671(1672)|1@NL|VG-*|Tortola
+1672||1@GB|VG-*|Virgin Islands|Îles Vierges|Jungferninseln|Isole Vergini|Islas Vírgenes|Ilhas Virgens|Maagdeneilanden|Joffereninselen
+
+[Leeward Islands]
+1650||1@GB|AI-*|Anguilla|Anguilla|Anguilla|Anguilla|Anguila|Anguila|Anguilla|Anguilla
+# Shared since the Treaty of Concordia (23 March 1648).
+1648||1@FR|MF-*|Saint-Martin|Saint-Martin|Saint-Martin|Saint-Martin|San Martín|São Martinho|Sint-Maarten|Saint-Martin
+1648|1809(1810)|1@NL|NL-SX|Sint Maarten|Saint-Martin|Sint Maarten|Sint Maarten|Sint Maarten|São Martinho|Sint Maarten|Sint Maarten
+1810|1815(1816)|1@GB|NL-SX|Sint Maarten|Saint-Martin|Sint Maarten|Sint Maarten|Sint Maarten|São Martinho|Sint Maarten|Sint Maarten
+1816|1953(1954)|1@NL|NL-SX|Sint Maarten|Saint-Martin|Sint Maarten|Sint Maarten|Sint Maarten|São Martinho|Sint Maarten|Sint Maarten
+1954|2009(2010)|1@NA|NL-SX|Sint Maarten|Saint-Martin|Sint Maarten|Sint Maarten|Sint Maarten|São Martinho|Sint Maarten|Sint Maarten
+2010||1@NL|NL-SX|Sint Maarten|Saint-Martin|Sint Maarten|Sint Maarten|Sint Maarten|São Martinho|Sint Maarten|Sint Maarten
+# Sold to Sweden in 1784, given back to France in 1878.
+1648|1783(1784)|1@FR|BL-*|Saint-Barthélemy|Saint-Barthélemy|Saint-Barthélemy|Saint-Barthélemy|San Bartolomé|São Bartolomeu|Sint-Bartholomeus|Saint-Barthélemy
+1784|1877(1878)|1@SE|BL-*|Saint-Barthélemy|Saint-Barthélemy|Saint-Barthélemy|Saint-Barthélemy|San Bartolomé|São Bartolomeu|Sint-Bartholomeus|Saint-Barthélemy
+1878||1@FR|BL-*|Saint-Barthélemy|Saint-Barthélemy|Saint-Barthélemy|Saint-Barthélemy|San Bartolomé|São Bartolomeu|Sint-Bartholomeus|Saint-Barthélemy
+1640|1809(1810)|1@NL|NL-BQ2|Saba
+1810|1815(1816)|1@GB|NL-BQ2|Saba
+1816|1953(1954)|1@NL|NL-BQ2|Saba
+1954|2009(2010)|1@NA|NL-BQ2|Saba
+2010||1@NL|NL-BQ2|Saba
+1636|1809(1810)|1@NL|NL-BQ3|Sint Eustatius|Saint-Eustache|Sint Eustatius|Sint Eustatius|San Eustaquio|Santo Eustáquio|Sint Eustatius|Sint Eustatius
+1810|1815(1816)|1@GB|NL-BQ3|Sint Eustatius|Saint-Eustache|Sint Eustatius|Sint Eustatius|San Eustaquio|Santo Eustáquio|Sint Eustatius|Sint Eustatius
+1816|1953(1954)|1@NL|NL-BQ3|Sint Eustatius|Saint-Eustache|Sint Eustatius|Sint Eustatius|San Eustaquio|Santo Eustáquio|Sint Eustatius|Sint Eustatius
+1954|2009(2010)|1@NA|NL-BQ3|Sint Eustatius|Saint-Eustache|Sint Eustatius|Sint Eustatius|San Eustaquio|Santo Eustáquio|Sint Eustatius|Sint Eustatius
+2010||1@NL|NL-BQ3|Sint Eustatius|Saint-Eustache|Sint Eustatius|Sint Eustatius|San Eustaquio|Santo Eustáquio|Sint Eustatius|Sint Eustatius
+# Shared between the French and the English until the Treaty of Utrecht (1713).
+1627|1712(1713)|1@FG|KN-01 KN-02 KN-03 KN-06 KN-08 KN-09 KN-11 KN-13 KN-14|Saint Christopher|Saint-Christophe|Saint Christopher|Saint Christopher|San Cristóbal|São Cristóvão|Saint Christopher|Saint Christopher
+1713|1881|1@GB|KN-01 KN-02 KN-03 KN-06 KN-08 KN-09 KN-11 KN-13 KN-14|Saint Christopher|Saint-Christophe|Saint Christopher|Saint Christopher|San Cristóbal|São Cristóvão|Saint Christopher|Saint Christopher
+1628|1881|1@GB|KN-04 KN-05 KN-07 KN-10 KN-12|Nevis|Niévès|Nevis|Nevis|Nieves|Névis|Nevis|Nevis
+1882|1983|1@GB|KN-*|Saint Christopher and Nevis|Saint-Christophe-et-Niévès|St. Kitts und Nevis|Saint Kitts e Nevis|San Cristóbal y Nieves|São Cristóvão e Névis|Saint Kitts en Nevis|St. Kitts an Nevis
+1632|1981|1@GB|AG-*|Antigua and Barbuda|Antigua-et-Barbuda|Antigua und Barbuda|Antigua e Barbuda|Antigua y Barbuda|Antígua e Barbuda|Antigua en Barbuda|Antigua a Barbuda
+1632||1@GB|MS-*|Montserrat
+# British 1759-1763 and 1810-1814 (promised to Sweden in 1813).
+1635|1758(1759)|1@FR|FR-GP|Guadeloupe|Guadeloupe|Guadeloupe|Guadalupa|Guadalupe|Guadalupe|Guadeloupe|Guadeloupe
+1759|1762(1763)|1@GB|FR-GP|Guadeloupe|Guadeloupe|Guadeloupe|Guadalupa|Guadalupe|Guadalupe|Guadeloupe|Guadeloupe
+1763|1809(1810)|1@FR|FR-GP|Guadeloupe|Guadeloupe|Guadeloupe|Guadalupa|Guadalupe|Guadalupe|Guadeloupe|Guadeloupe
+1810|1813(1814)|1@GB|FR-GP|Guadeloupe|Guadeloupe|Guadeloupe|Guadalupa|Guadalupe|Guadalupe|Guadeloupe|Guadeloupe
+1814||1@FR|FR-GP|Guadeloupe|Guadeloupe|Guadeloupe|Guadalupa|Guadalupe|Guadalupe|Guadeloupe|Guadeloupe
+
+[Windward Islands]
+1761|1777(1778)|1@GB|DM-*|Dominica|Dominique|Dominica|Dominica|Dominica|Dominica|Dominica|Dominica
+1778|1783(1784)|1@FR|DM-*|Dominica|Dominique|Dominica|Dominica|Dominica|Dominica|Dominica|Dominica
+1784|1978|1@GB|DM-*|Dominica|Dominique|Dominica|Dominica|Dominica|Dominica|Dominica|Dominica
+# British 1794-1802 and 1809-1814.
+1635|1793(1794)|1@FR|FR-MQ|Martinique|Martinique|Martinique|Martinica|Martinica|Martinica|Martinique|Martinique
+1794|1801(1802)|1@GB|FR-MQ|Martinique|Martinique|Martinique|Martinica|Martinica|Martinica|Martinique|Martinique
+1802|1808(1809)|1@FR|FR-MQ|Martinique|Martinique|Martinique|Martinica|Martinica|Martinica|Martinique|Martinique
+1809|1813(1814)|1@GB|FR-MQ|Martinique|Martinique|Martinique|Martinica|Martinica|Martinica|Martinique|Martinique
+1814||1@FR|FR-MQ|Martinique|Martinique|Martinique|Martinica|Martinica|Martinica|Martinique|Martinique
+# Claimed by both and declared neutral several times before the Treaty of Paris (1763).
+1763|1777(1778)|1@FR|LC-*|Saint Lucia|Sainte-Lucie|St. Lucia|Santa Lucia|Santa Lucía|Santa Lúcia|Saint Lucia|St. Lucia
+1778|1782(1783)|1@GB|LC-*|Saint Lucia|Sainte-Lucie|St. Lucia|Santa Lucia|Santa Lucía|Santa Lúcia|Saint Lucia|St. Lucia
+1783|1795(1796)|1@FR|LC-*|Saint Lucia|Sainte-Lucie|St. Lucia|Santa Lucia|Santa Lucía|Santa Lúcia|Saint Lucia|St. Lucia
+1796|1979|1@GB|LC-*|Saint Lucia|Sainte-Lucie|St. Lucia|Santa Lucia|Santa Lucía|Santa Lúcia|Saint Lucia|St. Lucia
+1763|1778(1779)|1@GB|VC-*|Saint Vincent|Saint-Vincent|St. Vincent|Saint Vincent|San Vicente|São Vicente|Saint Vincent|St. Vincent
+1779|1782(1783)|1@FR|VC-*|Saint Vincent|Saint-Vincent|St. Vincent|Saint Vincent|San Vicente|São Vicente|Saint Vincent|St. Vincent
+1783|1979|1@GB|VC-*|Saint Vincent|Saint-Vincent|St. Vincent|Saint Vincent|San Vicente|São Vicente|Saint Vincent|St. Vincent
+1649|1761(1762)|1@FR|GD-*|Grenada|Grenade|Grenada|Grenada|Granada|Granada|Grenada|Grenada
+1762|1778(1779)|1@GB|GD-*|Grenada|Grenade|Grenada|Grenada|Granada|Granada|Grenada|Grenada
+1779|1782(1783)|1@FR|GD-*|Grenada|Grenade|Grenada|Grenada|Granada|Granada|Grenada|Grenada
+1783|1974|1@GB|GD-*|Grenada|Grenade|Grenada|Grenada|Granada|Granada|Grenada|Grenada
+1627|1966|1@GB|BB-*|Barbados|Barbade|Barbados|Barbados|Barbados|Barbados|Barbados|Barbados
+1592|1796(1797)|1@ES|TT-TUP TT-SJL TT-DMN TT-POS TT-CHA TT-CTT TT-SFO TT-PED TT-SIP TT-PTF TT-PRT TT-RCM TT-SGE TT-ARI|Trinidad|Trinité|Trinidad|Trinidad|Trinidad|Trindade|Trinidad|Trinidad
+1797|1888(1889)|1@GB|TT-TUP TT-SJL TT-DMN TT-POS TT-CHA TT-CTT TT-SFO TT-PED TT-SIP TT-PTF TT-PRT TT-RCM TT-SGE TT-ARI|Trinidad|Trinité|Trinidad|Trinidad|Trinidad|Trindade|Trinidad|Trinidad
+1763|1780(1781)|1@GB|TT-ETO TT-WTO|Tobago
+1781|1792(1793)|1@FR|TT-ETO TT-WTO|Tobago
+1793|1888(1889)|1@GB|TT-ETO TT-WTO|Tobago
+1889|1962|1@GB|TT-*|Trinidad and Tobago|Trinité-et-Tobago|Trinidad und Tobago|Trinidad e Tobago|Trinidad y Tobago|Trindade e Tobago|Trinidad en Tobago|Trinidad an Tobago
+
+[Off South America and in the western Caribbean]
+1634|1806(1807)|1@NL|CW-X01~|Curaçao|Curaçao|Curaçao|Curaçao|Curazao|Curaçao|Curaçao|Curaçao
+1807|1815(1816)|1@GB|CW-X01~|Curaçao|Curaçao|Curaçao|Curaçao|Curazao|Curaçao|Curaçao|Curaçao
+1816|1953(1954)|1@NL|CW-X01~|Curaçao|Curaçao|Curaçao|Curaçao|Curazao|Curaçao|Curaçao|Curaçao
+1954|2009(2010)|1@NA|CW-X01~|Curaçao|Curaçao|Curaçao|Curaçao|Curazao|Curaçao|Curaçao|Curaçao
+2010||1@NL|CW-X01~|Curaçao|Curaçao|Curaçao|Curaçao|Curazao|Curaçao|Curaçao|Curaçao
+1636|1806(1807)|1@NL|NL-BQ1|Bonaire
+1807|1815(1816)|1@GB|NL-BQ1|Bonaire
+1816|1953(1954)|1@NL|NL-BQ1|Bonaire
+1954|2009(2010)|1@NA|NL-BQ1|Bonaire
+2010||1@NL|NL-BQ1|Bonaire
+1636|1806(1807)|1@NL|AW-X01~|Aruba
+1807|1815(1816)|1@GB|AW-X01~|Aruba
+1816|1953(1954)|1@NL|AW-X01~|Aruba
+1954|1985(1986)|1@NA|AW-X01~|Aruba
+1986||1@NL|AW-X01~|Aruba
+1629|1640(1641)|1@GB|CO-SAP|Providence Island|Île de la Providence|Insel Providencia|Isola di Providencia|Isla de Providencia|Ilha da Providência|Providencia-eiland|Insel Providencia
+1641|1821(1822)|1@ES|CO-SAP|San Andrés and Providencia|San Andrés et Providencia|San Andrés und Providencia|San Andrés e Providencia|San Andrés y Providencia|Santo André e Providência|San Andrés en Providencia|San Andrés a Providencia
+1852|1859(1860)|1@GB|HN-IB|Bay Islands|Îles de la Baie|Bay Islands|Isole della Baia|Islas de la Bahía|Ilhas da Baía|Baai-eilanden|Bay Islands
+1862|1972(1973)|1@GB|BZ-*|British Honduras|Honduras britannique|Britisch-Honduras|Honduras Britannico|Honduras Británica|Honduras Britânicas|Brits-Honduras|Britesch-Honduras
+1973|1981|1@GB|BZ-*|Belize
+
+[Guianas. Limits of today since the awards of 1891 (Lawa), 1899 (Venezuela) and 1900 (Brazil)]
+1900(1831)|1966|1@GB|GY-*|British Guiana|Guyane britannique|Britisch-Guayana|Guyana Britannica|Guayana Británica|Guiana Britânica|Brits-Guiana|Britesch-Guayana
+1892(1667)|1975|1@NL|SR-*|Suriname|Suriname|Suriname|Suriname|Surinam|Suriname|Suriname|Suriname
+1900(1664)||1@FR|FR-GF|French Guiana|Guyane|Französisch-Guayana|Guyana Francese|Guayana Francesa|Guiana Francesa|Frans-Guyana|Guayane
+
+[North America before 1783] own
+1608|1763|1@FR|clio:New France @-128,24,-50,62|New France|Nouvelle-France|Neufrankreich|Nuova Francia|Nueva Francia|Nova França|Nieuw-Frankrijk|Neifrankräich
+1624|1664|1@NL|clio:New Netherland @-80,36,-68,46|New Netherland|Nouvelle-Néerlande|Neuniederland|Nuovi Paesi Bassi|Nuevos Países Bajos|Novos Países Baixos|Nieuw-Nederland|Neiholland
+1638|1655|1@SE|clio:New Sweden|New Sweden|Nouvelle-Suède|Neuschweden|Nuova Svezia|Nueva Suecia|Nova Suécia|Nieuw-Zweden|Neischweden
+
+[North America since 1776] own
+1777|1790(1791)|1|US-VT|Vermont Republic|République du Vermont|Republik Vermont|Repubblica del Vermont|República de Vermont|República de Vermont|Republiek Vermont|Republik Vermont
+# The whole of today's contiguous States since the Gadsden Purchase, in force on 30 June 1854.
+1854(1776)|1877()|1|US-AL US-AZ US-AR US-CA US-CO US-CT US-DE US-FL US-GA US-ID US-IL US-IN US-IA US-KS US-KY US-LA US-ME US-MD US-MA US-MI US-MN US-MS US-MO US-MT US-NE US-NV US-NH US-NJ US-NM US-NY US-NC US-ND US-OH US-OK US-OR US-PA US-RI US-SC US-SD US-TN US-TX US-UT US-VT US-VA US-WA US-WV US-WI US-WY US-DC|United States|États-Unis|Vereinigte Staaten|Stati Uniti|Estados Unidos|Estados Unidos|Verenigde Staten|Vereenegt Staaten
+1836|1845|1|clio:Republic of Texas|Republic of Texas|République du Texas|Republik Texas|Repubblica del Texas|República de Texas|República do Texas|Republiek Texas|Republik Texas
+# The eleven States; West Virginia left Virginia on 20 June 1863.
+1861|1862(1865)|1|US-VA US-WV US-NC US-SC US-GA US-FL US-AL US-MS US-LA US-TX US-AR US-TN|Confederate States|États confédérés|Konföderierte Staaten|Stati Confederati|Estados Confederados|Estados Confederados|Geconfedereerde Staten|Konföderéiert Staaten
+1863(1861)|1865|1|US-VA US-NC US-SC US-GA US-FL US-AL US-MS US-LA US-TX US-AR US-TN|=
+1799|1866(1867)|1@RU|US-AK|Russian America|Amérique russe|Russisch-Amerika|America russa|América rusa|América Russa|Russisch-Amerika|Russescht Amerika
+1867|1958(1959)|1@US|US-AK|Alaska
+# Nova Scotia held New Brunswick and Prince Edward Island until 1784 and 1769.
+1763(1713)|1768(1784)|1@GB|CA-NS CA-NB CA-PE|Nova Scotia|Nouvelle-Écosse|Neuschottland|Nuova Scozia|Nueva Escocia|Nova Escócia|Nova Scotia|Neischottland
+1769(1713)|1783(1784)|1@GB|CA-NS CA-NB|Nova Scotia|Nouvelle-Écosse|Neuschottland|Nuova Scozia|Nueva Escocia|Nova Escócia|Nova Scotia|Neischottland
+# Labrador was joined to Newfoundland for good in 1809; its limit, disputed, was settled in 1927 as it had always been. Joined Canada on 31 March 1949.
+1809(1713)|1948(1949)|1@GB|CA-NL|Newfoundland|Terre-Neuve|Neufundland|Terranova|Terranova|Terra Nova|Newfoundland|Neifundland
+1816||1@FR|PM-*|Saint-Pierre-et-Miquelon|Saint-Pierre-et-Miquelon|Saint-Pierre und Miquelon|Saint-Pierre e Miquelon|San Pedro y Miquelón|São Pedro e Miquelão|Saint-Pierre en Miquelon|Saint-Pierre a Miquelon
+
+[Mexico and Central America] own
+1821|1877()|1|clio:First Mexican Empire + Federated Republic of Mexico + Centralist Republic of Mexico + Second Federal Republic of Mexico + Second Mexican Empire + Mexico|Mexico|Mexique|Mexiko|Messico|México|México|Mexico|Mexiko
+1823|1839|1|clio:United Provinces of Central America|Central America (federation)|Amérique centrale (fédération)|Zentralamerika (Föderation)|America Centrale (federazione)|Centroamérica (federación)|América Central (federação)|Midden-Amerika (federatie)|Zentralamerika (Federatioun)
+1840|1877()|1|clio:Guatemala|Guatemala
+1839|1877()|1|clio:Honduras|Honduras
+1841|1877()|1|SV-*|El Salvador|Salvador|El Salvador|El Salvador|El Salvador|El Salvador|El Salvador|El Salvador
+1839|1877()|1|clio:Republic of Nicaragua|Nicaragua
+1839|1877()|1|clio:Republic of Costa Rica|Costa Rica
+
+[Mexico: States before they were divided]
+1849|1930(1931)|1|MX-BCN MX-BCS|Baja California|Basse-Californie|Niederkalifornien|Bassa California|Baja California|Baixa Califórnia|Neder-Californië|Niddrecht Kalifornien
+1824|1861(1862)|1|MX-YUC MX-CAM MX-ROO|Yucatán|Yucatan|Yucatán|Yucatán|Yucatán|Iucatã|Yucatán|Yucatán
+1862|1901(1902)|1|MX-YUC MX-ROO|Yucatán|Yucatan|Yucatán|Yucatán|Yucatán|Iucatã|Yucatán|Yucatán
+
+[South America: states] own
+1819|1830|1|clio:Gran Colombia|Gran Colombia|Grande Colombie|Großkolumbien|Grande Colombia|Gran Colombia|Grã-Colômbia|Groot-Colombia|Grousskolumbien
+1831|1857(1858)|1|clio:Republic of New Granada|New Granada|Nouvelle-Grenade|Neugranada|Nuova Granada|Nueva Granada|Nova Granada|Nieuw-Granada|Neigranada
+1858|1877()|1|clio:Granadine Confederation + United States of Colombia + Republic of Colombia|Colombia|Colombie|Kolumbien|Colombia|Colombia|Colômbia|Colombia|Kolumbien
+1830|1877()|1|clio:Venezuela|Venezuela
+1830|1877()|1|clio:Republic of Ecuador|Ecuador|Équateur|Ecuador|Ecuador|Ecuador|Equador|Ecuador|Ecuador
+1821|1877()|1|clio:Republic of Peru|Peru|Pérou|Peru|Perù|Perú|Peru|Peru|Peru
+1825|1877()|1|clio:Bolivia|Bolivia|Bolivie|Bolivien|Bolivia|Bolivia|Bolívia|Bolivia|Bolivien
+1836|1839|1|clio:Peru-Bolivian Confederation|Peru-Bolivian Confederation|Confédération péruvio-bolivienne|Peruanisch-Bolivianische Konföderation|Confederazione Perù-Bolivia|Confederación Perú-Boliviana|Confederação Peru-Boliviana|Peruaans-Boliviaanse Confederatie|Peruanesch-Bolivianesch Konfederatioun
+1818|1877()|1|clio:Republic of Chile|Chile|Chili|Chile|Cile|Chile|Chile|Chili|Chile
+1811|1877()|1|clio:Paraguay|Paraguay|Paraguay|Paraguay|Paraguay|Paraguay|Paraguai|Paraguay|Paraguay
+1828|1877()|1|clio:Oriental Republic of Uruguay|Uruguay|Uruguay|Uruguay|Uruguay|Uruguay|Uruguai|Uruguay|Uruguay
+1810|1831|1|clio:Río de la Plata|Río de la Plata (United Provinces)|Río de la Plata (Provinces-Unies)|Río de la Plata (Vereinigte Provinzen)|Río de la Plata (Province Unite)|Provincias Unidas del Río de la Plata|Províncias Unidas do Rio da Prata|Río de la Plata (Verenigde Provinciën)|Río de la Plata (Vereenegt Provënzen)
+1831|1860(1861)|1|clio:Argentine Confederation|Argentine Confederation|Confédération argentine|Argentinische Konföderation|Confederazione argentina|Confederación Argentina|Confederação Argentina|Argentijnse Confederatie|Argentinesch Konfederatioun
+1861|1877()|1|clio:Argentine Republic|Argentina|Argentine|Argentinien|Argentina|Argentina|Argentina|Argentinië|Argentinien
+1852|1861|1|clio:State of Buenos Aires|State of Buenos Aires|État de Buenos Aires|Staat Buenos Aires|Stato di Buenos Aires|Estado de Buenos Aires|Estado de Buenos Aires|Staat Buenos Aires|Staat Buenos Aires
+1815|1820|1|clio:Federal League|Federal League|Ligue fédérale|Bund der Freien Völker|Lega federale|Liga Federal|Liga Federal|Federale Liga|Federal Liga
+1836|1845|1|clio:Riograndense Republic|Riograndense Republic|République riograndense|Republik Rio Grande do Sul|Repubblica Riograndense|República Riograndense|República Rio-Grandense|Republiek Rio Grande do Sul|Republik Rio Grande do Sul
+1822|1877(1889)|1|clio:Empire of Brazil|Empire of Brazil|Empire du Brésil|Kaiserreich Brasilien|Impero del Brasile|Imperio del Brasil|Império do Brasil|Keizerrijk Brazilië|Keeserräich Brasilien
+1609|1767|1|clio:Jesuit Reducciones|Jesuit missions of the Guaraní|Réductions jésuites des Guaranis|Jesuitenreduktionen der Guaraní|Riduzioni gesuite dei Guaraní|Reducciones jesuíticas guaraníes|Reduções jesuíticas dos Guaranis|Jezuïetenreducties van de Guaraní|Jesuitereduktioune vun de Guaraní
+
+[Canada]
+# From the extension of Manitoba, Ontario and Quebec (1912) to the creation of Nunavut (1 April 1999).
+1912(1870)|1998(1999)|1|CA-NT CA-NU|Northwest Territories|Territoires du Nord-Ouest|Nordwest-Territorien|Territori del Nord-Ovest|Territorios del Noroeste|Territórios do Noroeste|Northwest Territories|Nordwest-Territoiren
+
+[Brazil: states and territories that were divided since; limits of today in the west since 1903 and 1909]
+1901|1942(1943)|1|BR-PA BR-AP|Pará
+1943|1987(1988)|1|BR-AP|Amapá (territory)|Amapá (territoire)|Amapá (Territorium)|Amapá (territorio)|Amapá (territorio)|Amapá (território)|Amapá (territorium)|Amapá (Territoire)
+1943|1987(1988)|1|BR-RR|Rio Branco / Roraima (territory)|Rio Branco / Roraima (territoire)|Rio Branco / Roraima (Territorium)|Rio Branco / Roraima (territorio)|Rio Branco / Roraima (territorio)|Rio Branco / Roraima (território)|Rio Branco / Roraima (territorium)|Rio Branco / Roraima (Territoire)
+1943|1981(1982)|1|BR-RO|Guaporé / Rondônia (territory)|Guaporé / Rondônia (territoire)|Guaporé / Rondônia (Territorium)|Guaporé / Rondônia (territorio)|Guaporé / Rondônia (territorio)|Guaporé / Rondônia (território)|Guaporé / Rondônia (territorium)|Guaporé / Rondônia (Territoire)
+1921(1904)|1961(1962)|1|BR-AC|Acre (territory)|Acre (territoire)|Acre (Territorium)|Acre (territorio)|Acre (territorio)|Acre (território)|Acre (territorium)|Acre (Territoire)
+1946|1978(1979)|1|BR-MT BR-MS|Mato Grosso
+1855|1959(1960)|1|BR-GO BR-TO BR-DF|Goiás
+1960|1988|1|BR-GO BR-TO|Goiás
+
+> af
+[Africa: kingdoms, empires and states] own
+1472|1911(1912)|1|clio:Wattasid Dynasty + Saadi Sultanate + Sharifian Empire|Morocco|Maroc|Marokko|Marocco|Marruecos|Marrocos|Marokko|Marokko
+1475(1235)|1554|1|clio:Zayyanid Dynasty|Tlemcen (Zayyanids)|Tlemcen (Zianides)|Tlemcen (Zayyaniden)|Tlemcen (Zayyanidi)|Tremecén (ziyánidas)|Tremecém (Zianidas)|Tlemcen (Zayyaniden)|Tlemcen (Zayyaniden)
+1475(1229)|1574|1|clio:Hafsid Dynasty|Tunis (Hafsids)|Tunis (Hafsides)|Tunis (Hafsiden)|Tunisi (Hafsidi)|Túnez (hafsíes)|Tunes (Haféssidas)|Tunis (Hafsiden)|Tunis (Hafsiden)
+1706(1516)|1830|1|clio:Regency of Algiers|Regency of Algiers|Régence d’Alger|Regentschaft Algier|Reggenza di Algeri|Regencia de Argel|Regência de Argel|Regentschap Algiers|Regentschaft Algier
+1705|1881|1|clio:Beylik of Tunis|Beylik of Tunis|Régence de Tunis|Beylik von Tunis|Reggenza di Tunisi|Regencia de Túnez|Regência de Tunes|Beylik van Tunis|Beylik vun Tunis
+1711|1835|1|clio:Karamanli Dynasty|Tripolitania (Karamanli)|Tripolitaine (Karamanli)|Tripolitanien (Karamanli)|Tripolitania (Karamanli)|Tripolitania (Karamanli)|Tripolitânia (Karamanli)|Tripolitanië (Karamanli)|Tripolitanien (Karamanli)
+1805|1881(1914)|1|clio:Muhammad Ali Dynasty + Khedivate of Egypt|Egypt|Égypte|Ägypten|Egitto|Egipto|Egito|Egypte|Egypten
+1885|1898|1|clio:Mahdist State|Mahdist State|État mahdiste|Mahdistenstaat|Stato mahdista|Estado mahdista|Estado Mahdista|Mahdistenstaat|Mahdistestaat
+1507(1504)|1821|1|clio:Funj Sultanate|Sennar (Funj)|Sennar (Funj)|Sannar (Fundsch)|Sennar (Funj)|Senar (Funj)|Senar (Funj)|Sennar (Funj)|Sennar (Funj)
+1603|1874|1|clio:Sultanate of Darfur|Darfur|Darfour|Darfur|Darfur|Darfur|Darfur|Darfur|Darfur
+1635|1909|1|clio:Wadai Empire|Wadai|Ouaddaï|Wadai|Uaddai|Uadai|Uadai|Wadai|Wadai
+1487(≈1380)|1893|1|clio:Bornu Empire|Bornu|Bornou|Bornu|Bornu|Bornu|Bornu|Bornu|Bornu
+1475(1270)|1935(1974)|1|clio:Ethiopian Empire|Ethiopia|Éthiopie|Äthiopien|Etiopia|Etiopía|Etiópia|Ethiopië|Ethiopien
+1475(1415)|1577|1|clio:Adal Sultanate|Adal
+1475(≈1235)|≈1610|1|clio:Mali Empire|Mali
+1492(1464)|1591|1|clio:Songhai Empire|Songhai|Songhaï|Songhai|Songhai|Songhai|Songai|Songhai|Songhai
+1712|1861|1|clio:Bamana Empire|Segu (Bamana)|Ségou (Bambara)|Segu (Bambara)|Ségou (Bambara)|Segú (bambara)|Segu (Bambara)|Ségou (Bambara)|Segu (Bambara)
+1818|1862|1|clio:Massina Empire|Massina
+1804|1903|1|clio:Sokoto Caliphate|Sokoto Caliphate|Califat de Sokoto|Kalifat Sokoto|Califfato di Sokoto|Califato de Sokoto|Califado de Socoto|Kalifaat Sokoto|Kalifat Sokoto
+1609(≈1600)|1836|1|clio:Oyo Empire|Oyo
+1701|1901|1|clio:Ashanti Empire|Ashanti|Ashanti|Aschanti|Ashanti|Ashanti|Axante|Ashanti|Aschanti
+1847|1911()|1|clio:Republic of Liberia|Liberia|Liberia|Liberia|Liberia|Liberia|Libéria|Liberia|Liberia
+1492(≈1390)|1669|1|clio:Kingdom of Kongo|Kongo
+1814|1855|1|clio:Omani Slave Coast|Zanzibar and the coast (Oman)|Zanzibar et la côte (Oman)|Sansibar und die Küste (Oman)|Zanzibar e la costa (Oman)|Zanzíbar y la costa (Omán)|Zanzibar e a costa (Omã)|Zanzibar en de kust (Oman)|Sansibar an d’Küst (Oman)
+1856|1889(1963)|1|clio:Sultanate of Zanzibar|Zanzibar|Zanzibar|Sansibar|Zanzibar|Zanzíbar|Zanzibar|Zanzibar|Sansibar
+1787|1896(1897)|1|clio:Merina Kingdom|Merina (Madagascar)|Merina (Madagascar)|Merina (Madagaskar)|Merina (Madagascar)|Merina (Madagascar)|Merina (Madagáscar)|Merina (Madagaskar)|Merina (Madagaskar)
+1816|1887|1|clio:Zululand|Zululand|Zoulouland|Zululand|Zululand|Zululandia|Zululândia|Zoeloeland|Zululand
+1839|1842(1843)|1|clio:Natalia Republic|Natalia
+1854|1902|1|clio:Free Orange State|Orange Free State|État libre d’Orange|Oranje-Freistaat|Stato Libero dell’Orange|Estado Libre de Orange|Estado Livre de Orange|Oranje Vrijstaat|Oranje-Fräistaat
+1852|1902|1|clio:South African Republic|South African Republic (Transvaal)|République sud-africaine (Transvaal)|Südafrikanische Republik (Transvaal)|Repubblica Sudafricana (Transvaal)|República Sudafricana (Transvaal)|República Sul-Africana (Transvaal)|Zuid-Afrikaansche Republiek (Transvaal)|Südafrikanesch Republik (Transvaal)
+1885|1907(1908)|1|clio:Belgian Congo|Congo Free State|État indépendant du Congo|Kongo-Freistaat|Stato Libero del Congo|Estado Libre del Congo|Estado Livre do Congo|Congo-Vrijstaat|Kongo-Fräistaat
+
+[Africa: possessions, outlines of the time]
+1652|1794(1795)|1@NL|clio:Dutch Cape Colony|Cape Colony|Colonie du Cap|Kapkolonie|Colonia del Capo|Colonia del Cabo|Colónia do Cabo|Kaapkolonie|Kapkolonie
+1795|1802(1803)|1@GB|clio:British Cape Colony|Cape Colony|Colonie du Cap|Kapkolonie|Colonia del Capo|Colonia del Cabo|Colónia do Cabo|Kaapkolonie|Kapkolonie
+1803|1805(1806)|1@NL|clio:Napoleonic Batavia Republic @14,-36,36,-26|Cape Colony|Colonie du Cap|Kapkolonie|Colonia del Capo|Colonia del Cabo|Colónia do Cabo|Kaapkolonie|Kapkolonie
+1806|1884(1910)|1@GB|clio:British Cape Colony|Cape Colony|Colonie du Cap|Kapkolonie|Colonia del Capo|Colonia del Cabo|Colónia do Cabo|Kaapkolonie|Kapkolonie
+1843|1909(1910)|1@GB|clio:Colony of Natal|Natal
+1830|1899(1962)|1@FR|clio:French Algeria + French Africa @-3.2,27,8.7,37.6|Algeria|Algérie|Algerien|Algeria|Argelia|Argélia|Algerije|Algerien
+1884|1916|1@DE|clio:German Africa @8,1.5,19,13.5|Kamerun|Cameroun|Kamerun|Camerun|Camerún|Camarões|Kameroen|Kamerun
+1884|1914|1@DE|clio:German Africa @-1,5.5,2.6,12|Togoland|Togo|Togoland|Togoland|Togolandia|Togolândia|Togoland|Togoland
+1885|1916|1@DE|clio:German Africa @28,-12,42,0.5|German East Africa|Afrique orientale allemande|Deutsch-Ostafrika|Africa Orientale Tedesca|África Oriental Alemana|África Oriental Alemã|Duits-Oost-Afrika|Däitsch-Ostafrika
+1884|1915|1@DE|clio:German Africa @10,-30,26,-16.5|German South West Africa|Sud-Ouest africain allemand|Deutsch-Südwestafrika|Africa Tedesca del Sud-Ovest|África del Sudoeste Alemana|África do Sudoeste Alemã|Duits-Zuidwest-Afrika|Däitsch-Südwestafrika
+
+[Africa: possessions whose limits were those of today]
+1908|1960|1@BE|CD-*|Belgian Congo|Congo belge|Belgisch-Kongo|Congo Belga|Congo Belga|Congo Belga|Belgisch-Congo|Belsch-Kongo
+1923(1916)|1962|1@BE|RW-* BI-*|Ruanda-Urundi
+1912(1659)|1960|1@FR|SN-*|Senegal|Sénégal|Senegal|Senegal|Senegal|Senegal|Senegal|Senegal
+1945(1903)|1960|1@FR|MR-*|Mauritania|Mauritanie|Mauretanien|Mauritania|Mauritania|Mauritânia|Mauritanië|Mauretanien
+1947(1890)|1960|1@FR|ML-*|French Sudan|Soudan français|Französisch-Sudan|Sudan Francese|Sudán Francés|Sudão Francês|Frans-Soedan|Franséisch-Sudan
+1912(1891)|1958|1@FR|GN-*|French Guinea|Guinée française|Französisch-Guinea|Guinea Francese|Guinea Francesa|Guiné Francesa|Frans-Guinea|Franséisch-Guinea
+1919(1893)|1932(1960)|1@FR|CI-*|Ivory Coast|Côte d’Ivoire|Elfenbeinküste|Costa d’Avorio|Costa de Marfil|Costa do Marfim|Ivoorkust|Elfebeekëscht
+1947(1893)|1960|1@FR|CI-*|Ivory Coast|Côte d’Ivoire|Elfenbeinküste|Costa d’Avorio|Costa de Marfil|Costa do Marfim|Ivoorkust|Elfebeekëscht
+# Upper Volta was shared out among its neighbours from 1932 to 1947; it became Burkina Faso in 1984.
+1919|1932|1@FR|BF-*|Upper Volta|Haute-Volta|Obervolta|Alto Volta|Alto Volta|Alto Volta|Opper-Volta|Uewervolta
+1947|1960|1@FR|BF-*|Upper Volta|Haute-Volta|Obervolta|Alto Volta|Alto Volta|Alto Volta|Opper-Volta|Uewervolta
+1961|1983(1984)|1|BF-*|Upper Volta|Haute-Volta|Obervolta|Alto Volta|Alto Volta|Alto Volta|Opper-Volta|Uewervolta
+1947(1922)|1960|1@FR|NE-*|Niger
+1912(1894)|1960|1@FR|BJ-*|Dahomey|Dahomey|Dahomey|Dahomey|Dahomey|Daomé|Dahomey|Dahomey
+1961|1975|1|BJ-*|Dahomey|Dahomey|Dahomey|Dahomey|Dahomey|Daomé|Dahomey|Dahomey
+1946(1886)|1960|1@FR|GA-*|Gabon|Gabon|Gabun|Gabon|Gabón|Gabão|Gabon|Gabun
+1946(1903)|1960|1@FR|CG-*|Middle Congo|Moyen-Congo|Mittelkongo|Medio Congo|Congo Medio|Médio Congo|Midden-Congo|Mëttelkongo
+1946(1903)|1960|1@FR|CF-*|Ubangi-Shari|Oubangui-Chari|Ubangi-Schari|Ubangi-Sciari|Ubangui-Chari|Ubangui-Chari|Ubangi-Shari|Ubangi-Schari
+1946(1900)|1960|1@FR|TD-*|Chad|Tchad|Tschad|Ciad|Chad|Chade|Tsjaad|Tschad
+1922(1916)|1960|1@FR|CM-SU CM-EN CM-NO CM-AD CM-ES CM-LT CM-OU CM-CE|French Cameroon|Cameroun français|Französisch-Kamerun|Camerun Francese|Camerún Francés|Camarões Franceses|Frans-Kameroen|Franséisch-Kamerun
+1922(1916)|1961|1@GB|CM-NW CM-SW|Southern Cameroons|Cameroun britannique du Sud|Südkamerun|Camerun meridionale|Camerún Meridional|Camarões do Sul|Zuid-Kameroen|Südkamerun
+1922(1916)|1960|1@FR|TG-*|French Togoland|Togo français|Französisch-Togoland|Togoland Francese|Togolandia Francesa|Togolândia Francesa|Frans-Togoland|Franséisch-Togoland
+1897|1960|1@FR|MG-*|Madagascar|Madagascar|Madagaskar|Madagascar|Madagascar|Madagáscar|Madagaskar|Madagaskar
+1912(1881)|1956|1@FR|TN-*|Tunisia|Tunisie|Tunesien|Tunisia|Túnez|Tunísia|Tunesië|Tunesien
+1901(1896)|1966(1967)|1@FR|DJ-*|French Somaliland|Côte française des Somalis|Französisch-Somaliland|Somalia Francese|Somalia Francesa|Somalilândia Francesa|Frans-Somaliland|Franséisch-Somaliland
+1967|1977|1@FR|DJ-*|Afars and Issas|Afars et Issas|Afar- und Issa-Territorium|Afar e Issa|Afars e Issas|Afares e Issas|Afars en Issa’s|Afar an Issa
+1894(1816)|1965|1@GB|GM-*|Gambia|Gambie|Gambia|Gambia|Gambia|Gâmbia|Gambia|Gambia
+1912(1808)|1961|1@GB|SL-*|Sierra Leone|Sierra Leone|Sierra Leone|Sierra Leone|Sierra Leona|Serra Leoa|Sierra Leone|Sierra Leone
+# With the British part of Togoland, administered with it since 1922.
+1922(1821)|1957|1@GB|GH-*|Gold Coast|Côte-de-l’Or|Goldküste|Costa d’Oro|Costa de Oro|Costa do Ouro|Goudkust|Goldküst
+1922(1914)|1960|1@GB|NG-*|Nigeria|Nigeria|Nigeria|Nigeria|Nigeria|Nigéria|Nigeria|Nigeria
+1939|1966(1967)|2|NG-KE NG-NI NG-KW NG-BO NG-AD NG-TA NG-BE NG-SO NG-ZA NG-YO NG-KT NG-JI NG-BA NG-PL NG-NA NG-GO NG-KO NG-KD NG-KN NG-FC|Northern Nigeria|Nigeria du Nord|Nordnigeria|Nigeria settentrionale|Nigeria del Norte|Nigéria do Norte|Noord-Nigeria|Nordnigeria
+1939|1962(1967)|2|NG-OG NG-OY NG-LA NG-OS NG-ON NG-EK NG-ED NG-DE|Western Nigeria|Nigeria de l’Ouest|Westnigeria|Nigeria occidentale|Nigeria Occidental|Nigéria Ocidental|West-Nigeria|Westnigeria
+1963(1939)|1966(1967)|2|NG-OG NG-OY NG-LA NG-OS NG-ON NG-EK|Western Nigeria|Nigeria de l’Ouest|Westnigeria|Nigeria occidentale|Nigeria Occidental|Nigéria Ocidental|West-Nigeria|Westnigeria
+1963|1990(1991)|2|NG-ED NG-DE|Mid-West (Bendel)|Mid-West (Bendel)|Mittelwesten (Bendel)|Mid-West (Bendel)|Medio Oeste (Bendel)|Centro-Oeste (Bendel)|Midden-West (Bendel)|Mëttelwesten (Bendel)
+1939|1966(1967)|2|NG-AB NG-AN NG-EB NG-EN NG-IM NG-CR NG-AK NG-RI NG-BY|Eastern Nigeria|Nigeria de l’Est|Ostnigeria|Nigeria orientale|Nigeria Oriental|Nigéria Oriental|Oost-Nigeria|Ostnigeria
+1967|1969(1970)|1|NG-AB NG-AN NG-EB NG-EN NG-IM NG-CR NG-AK NG-RI NG-BY|Biafra
+1898(1884)|1960|1@GB|-99-X11~|British Somaliland|Somalie britannique|Britisch-Somaliland|Somalia Britannica|Somalia Británica|Somalilândia Britânica|Brits-Somaliland|Britesch-Somaliland
+1926(1920)|1963|1@GB|KE-*|Kenya|Kenya|Kenia|Kenya|Kenia|Quénia|Kenia|Kenia
+1926(1894)|1962|1@GB|UG-*|Uganda|Ouganda|Uganda|Uganda|Uganda|Uganda|Oeganda|Uganda
+1890|1963|1@GB|TZ-06 TZ-07 TZ-10 TZ-11 TZ-15|Zanzibar|Zanzibar|Sansibar|Zanzibar|Zanzíbar|Zanzibar|Zanzibar|Sansibar
+1923(1920)|1961|1@GB|TZ-14 TZ-29 TZ-21 TZ-08 TZ-28 TZ-20 TZ-05 TZ-17 TZ-13 TZ-01 TZ-09 TZ-25 TZ-12 TZ-19 TZ-02 TZ-16 TZ-03 TZ-26 TZ-23 TZ-24 TZ-04 TZ-18 TZ-30 TZ-27 TZ-22|Tanganyika|Tanganyika|Tanganjika|Tanganica|Tanganica|Tanganica|Tanganyika|Tanganjika
+1911|1964|1@GB|ZM-*|Northern Rhodesia|Rhodésie du Nord|Nordrhodesien|Rhodesia Settentrionale|Rodesia del Norte|Rodésia do Norte|Noord-Rhodesië|Nordrhodesien
+1898(1890)|1964(1965)|1@GB|ZW-*|Southern Rhodesia|Rhodésie du Sud|Südrhodesien|Rhodesia Meridionale|Rodesia del Sur|Rodésia do Sul|Zuid-Rhodesië|Südrhodesien
+1965|1979(1980)|1|ZW-*|Rhodesia|Rhodésie|Rhodesien|Rhodesia|Rodesia|Rodésia|Rhodesië|Rhodesien
+1907|1964|1@GB|MW-*|Nyasaland|Nyassaland|Njassaland|Nyasaland|Nyasalandia|Niassalândia|Nyasaland|Njassaland
+1895(1885)|1966|1@GB|BW-*|Bechuanaland|Bechuanaland|Betschuanaland|Bechuanaland|Bechuanalandia|Bechuanalândia|Beetsjoeanaland|Betschuanaland
+1884(1868)|1966|1@GB|LS-*|Basutoland|Basutoland|Basutoland|Basutoland|Basutolandia|Basutolândia|Basutoland|Basutoland
+1907(1903)|1968|1@GB|SZ-*|Swaziland|Swaziland|Swasiland|Swaziland|Suazilandia|Suazilândia|Swaziland|Swasiland
+# Walvis Bay, a South African enclave, was administered with it from 1922 to 1977.
+1922(1915)|1977(1990)|1@ZA|NA-*|South West Africa|Sud-Ouest africain|Südwestafrika|Africa del Sud-Ovest|África del Sudoeste|Sudoeste Africano|Zuidwest-Afrika|Südwestafrika
+1903(1902)|1909(1910)|1@GB|ZA-FS|Orange River Colony|Colonie de la rivière Orange|Oranjefluss-Kolonie|Colonia del Fiume Orange|Colonia del Río Orange|Colónia do Rio Orange|Oranjerivierkolonie|Oranjefloss-Kolonie
+1910|1994|1|ZA-FS|Orange Free State (province)|État libre d’Orange (province)|Oranje-Freistaat (Provinz)|Stato Libero dell’Orange (provincia)|Estado Libre de Orange (provincia)|Estado Livre de Orange (província)|Oranje Vrijstaat (provincie)|Oranje-Fräistaat (Provënz)
+1899|1955(1956)|1@GB|SD-* SS-*|Anglo-Egyptian Sudan|Soudan anglo-égyptien|Anglo-Ägyptischer Sudan|Sudan anglo-egiziano|Sudán anglo-egipcio|Sudão Anglo-Egípcio|Anglo-Egyptisch Soedan|Anglo-Egyptesche Sudan
+1908(1890)|1941(1941)|1@IT|ER-*|Eritrea|Érythrée|Eritrea|Eritrea|Eritrea|Eritreia|Eritrea|Eritrea
+1942(1941)|1951(1952)|1@GB|ER-*|Eritrea|Érythrée|Eritrea|Eritrea|Eritrea|Eritreia|Eritrea|Eritrea
+1952|1992(1993)|1@ET|ER-*|Eritrea|Érythrée|Eritrea|Eritrea|Eritrea|Eritreia|Eritrea|Eritrea
+1926(1889)|1941|1@IT|SO-*|Italian Somaliland|Somalie italienne|Italienisch-Somaliland|Somalia Italiana|Somalia Italiana|Somália Italiana|Italiaans-Somaliland|Italieenesch-Somaliland
+1950|1960|1@IT|SO-*|Somalia (trusteeship)|Somalie (tutelle)|Somalia (Treuhandgebiet)|Somalia (amministrazione fiduciaria)|Somalia (fideicomiso)|Somália (tutela)|Somalië (trustgebied)|Somalia (Treihandgebitt)
+1927(1575)|1975|1@PT|AO-*|Angola
+1920(1505)|1975|1@PT|MZ-*|Mozambique|Mozambique|Mosambik|Mozambico|Mozambique|Moçambique|Mozambique|Mosambik
+1905(1588)|1974|1@PT|GW-*|Portuguese Guinea|Guinée portugaise|Portugiesisch-Guinea|Guinea Portoghese|Guinea Portuguesa|Guiné Portuguesa|Portugees-Guinea|Portugisesch-Guinea
+1462|1975|1@PT|CV-*|Cape Verde|Cap-Vert|Kap Verde|Capo Verde|Cabo Verde|Cabo Verde|Kaapverdië|Kap Verde
+1486|1975|1@PT|ST-*|São Tomé and Príncipe|Sao Tomé-et-Principe|São Tomé und Príncipe|São Tomé e Príncipe|Santo Tomé y Príncipe|São Tomé e Príncipe|Sao Tomé en Principe|São Tomé a Príncipe
+1901(1778)|1968|1@ES|GQ-*|Spanish Guinea|Guinée espagnole|Spanisch-Guinea|Guinea Spagnola|Guinea Española|Guiné Espanhola|Spaans-Guinea|Spuenesch-Guinea
+1912(1884)|1975|1@ES|EH-X01~|Spanish Sahara|Sahara espagnol|Spanisch-Sahara|Sahara Spagnolo|Sahara Español|Saara Espanhol|Spaanse Sahara|Spuenesch Sahara
+
+[Indian Ocean and South Atlantic]
+1638|1710|1@NL|MU-*|Mauritius|Maurice|Mauritius|Mauritius|Mauricio|Maurícia|Mauritius|Mauritius
+1715|1809(1810)|1@FR|MU-*|Isle de France (Mauritius)|Isle de France (Maurice)|Isle de France (Mauritius)|Isola di Francia (Mauritius)|Isla de Francia (Mauricio)|Ilha de França (Maurícia)|Isle de France (Mauritius)|Isle de France (Mauritius)
+1810|1968|1@GB|MU-*|Mauritius|Maurice|Mauritius|Mauritius|Mauricio|Maurícia|Mauritius|Mauritius
+# Named Réunion in 1793, Bonaparte in 1806, Bourbon again in 1815 and Réunion for good in 1848.
+1649|1809(1810)|1@FR|FR-RE|Isle Bourbon (Réunion)|Île Bourbon (La Réunion)|Île Bourbon (Réunion)|Isola Borbone (Riunione)|Isla Borbón (Reunión)|Ilha Bourbon (Reunião)|Île Bourbon (Réunion)|Île Bourbon (La Réunion)
+1810|1814(1815)|1@GB|FR-RE|Isle Bourbon (Réunion)|Île Bourbon (La Réunion)|Île Bourbon (Réunion)|Isola Borbone (Riunione)|Isla Borbón (Reunión)|Ilha Bourbon (Reunião)|Île Bourbon (Réunion)|Île Bourbon (La Réunion)
+1815|1847(1848)|1@FR|FR-RE|Isle Bourbon (Réunion)|Île Bourbon (La Réunion)|Île Bourbon (Réunion)|Isola Borbone (Riunione)|Isla Borbón (Reunión)|Ilha Bourbon (Reunião)|Île Bourbon (Réunion)|Île Bourbon (La Réunion)
+1848||1@FR|FR-RE|Réunion|La Réunion|Réunion|Riunione|Reunión|Reunião|Réunion|La Réunion
+1756|1810(1811)|1@FR|SC-*|Seychelles|Seychelles|Seychellen|Seychelles|Seychelles|Seicheles|Seychellen|Seychellen
+1811|1976|1@GB|SC-*|Seychelles|Seychelles|Seychellen|Seychelles|Seychelles|Seicheles|Seychellen|Seychellen
+1841||1@FR|FR-YT|Mayotte
+1886|1975|1@FR|KM-*|Comoros|Comores|Komoren|Comore|Comoras|Comores|Comoren|Komoren
+1659||1@GB|SH-HL|Saint Helena|Sainte-Hélène|St. Helena|Sant’Elena|Santa Elena|Santa Helena|Sint-Helena|St. Helena
+
+> as
+[South Asia: states] own
+1451|1525(1526)|1|clio:Lodi Dynasty|Delhi Sultanate|Sultanat de Delhi|Sultanat von Delhi|Sultanato di Delhi|Sultanato de Delhi|Sultanato de Deli|Sultanaat Delhi|Sultanat Delhi
+1526|1857|1|clio:Mughal Empire|Mughal Empire|Empire moghol|Mogulreich|Impero Moghul|Imperio mogol|Império Mogol|Mogolrijk|Mogulräich
+1540|1555|1|clio:Sur Empire|Sur Empire|Empire suri|Sur-Reich|Impero Suri|Imperio suri|Império Suri|Suri-rijk|Sur-Räich
+1492(1336)|1571(1646)|1|clio:Vijayanagara Empire|Vijayanagara
+1490|1636|1|clio:Ahmadnagar Sultanate|Ahmadnagar
+1490|1574|1|clio:Berar Sultanate|Berar
+1492(1489)|1619|1|clio:Bidar Sultanate|Bidar
+1490|1686|1|clio:Bijapur Sultanate|Bijapur
+1518|1687|1|clio:Golconda Sultanate|Golconda|Golconde|Golkonda|Golconda|Golconda|Golconda|Golkonda|Golkonda
+1492(1352)|1538(1576)|1|clio:Sultanate of Bengal + Hussain Shahi Dynasty|Bengal|Bengale|Bengalen|Bengala|Bengala|Bengala|Bengalen|Bengalen
+1475(1339)|1586|1|clio:Kashmiri Sultanate|Kashmir|Cachemire|Kaschmir|Kashmir|Cachemira|Caxemira|Kasjmir|Kaschmir
+1429|1784|1|clio:Kingdom of Mrauk U|Arakan (Mrauk U)
+1529|1736|1|clio:Nayaks of Madurai|Madurai
+1534(1532)|1673|1|clio:Nayaks of Thanjavur|Thanjavur
+1674|1799(1855)|1|clio:Thanjavur Maratha Kingdom|Thanjavur
+1572(1399)|1799(1947)|1|clio:Kingdom of Mysore|Mysore|Mysore|Mysore|Mysore|Mysore|Maiçor|Mysore|Mysore
+1674|1818|1|clio:Maratha Empire|Maratha Confederacy|Confédération marathe|Marathenreich|Confederazione maratha|Confederación Maratha|Confederação Marata|Marathenrijk|Marathenräich
+1717|1764|1|clio:Nawabs of Bengal|Bengal (Nawabs)|Bengale (nababs)|Bengalen (Nawabs)|Bengala (nababbi)|Bengala (nababs)|Bengala (nababos)|Bengalen (nawabs)|Bengalen (Nawabs)
+1722|1802(1856)|1|clio:Nawab of Awadh|Oudh (Awadh)
+1724|1948|1|clio:Hyderabad State|Hyderabad
+1709(≈1690)|1801|1|clio:Carnatic Sultanate|Carnatic|Carnatic|Karnatik|Carnatico|Carnático|Carnático|Carnatic|Karnatik
+1747|1877()|1|clio:Durrani Empire + Durrani Dynasty + Emirate of Afghanistan|Afghanistan|Afghanistan|Afghanistan|Afghanistan|Afganistán|Afeganistão|Afghanistan|Afghanistan
+1762|1798|1|clio:Sikh Confederacy|Sikh Confederacy|Confédération sikhe|Sikh-Konföderation|Confederazione sikh|Confederación sij|Confederação Sique|Sikh-confederatie|Sikh-Konfederatioun
+1799|1849|1|clio:Sikh Empire|Sikh Empire|Empire sikh|Sikh-Reich|Impero Sikh|Imperio sij|Império Sique|Sikhrijk|Sikh-Räich
+1820(1783)|1843|1|clio:Talpur Dynasty|Sindh (Talpurs)
+1846|1947|1|clio:Kashmir and Jammu|Jammu and Kashmir|Jammu-et-Cachemire|Jammu und Kaschmir|Jammu e Kashmir|Jammu y Cachemira|Jammu e Caxemira|Jammu en Kasjmir|Jammu a Kaschmir
+1757|1857|1|clio:British East India Company|British East India Company|Compagnie anglaise des Indes orientales|Britische Ostindien-Kompanie|Compagnia britannica delle Indie orientali|Compañía Británica de las Indias Orientales|Companhia Britânica das Índias Orientais|Britse Oost-Indische Compagnie|Britesch Ostindien-Kompanie
+1858|1877(1947)|1|clio:British Raj|British India|Inde britannique|Britisch-Indien|India britannica|India británica|Índia Britânica|Brits-Indië|Britesch-Indien
+1768|1877(2008)|1|clio:Gorkha Kingdom + Kingdom of Nepal|Nepal|Népal|Nepal|Nepal|Nepal|Nepal|Nepal|Nepal
+
+[Ceylon and the trading posts]
+1475(1412)|1506(1597)|1|clio:Kingdom of Kotte|Kotte
+1475(≈1215)|1594(1619)|1|clio:Jaffna kingdom|Jaffna
+1597|1657(1658)|1@PT|clio:Portuguese Ceylon|Ceylon|Ceylan|Ceylon|Ceylon|Ceilán|Ceilão|Ceylon|Ceylon
+1658(1640)|1795(1796)|1@NL|clio:Dutch Ceylon|Ceylon|Ceylan|Ceylon|Ceylon|Ceilán|Ceilão|Ceylon|Ceylon
+1796|1814(1948)|1@GB|clio:British Ceylon|Ceylon|Ceylan|Ceylon|Ceylon|Ceilán|Ceilão|Ceylon|Ceylon
+1815(1796)|1947(1948)|1@GB|LK-*|Ceylon|Ceylan|Ceylon|Ceylon|Ceilán|Ceilão|Ceylon|Ceylon
+1948|1971(1972)|1|LK-*|Ceylon|Ceylan|Ceylon|Ceylon|Ceilán|Ceilão|Ceylon|Ceylon
+1816(1674)|1954|1@FR|IN-PY|French India|Établissements français de l’Inde|Französisch-Indien|India francese|India francesa|Índia Francesa|Frans-Indië|Franséisch-Indien
+1788(1510)|1961|1@PT|IN-GA|Goa
+1785(1535)|1954(1961)|1@PT|IN-DH|Daman and Diu|Daman et Diu|Daman und Diu|Daman e Diu|Damán y Diu|Damão e Diu|Daman en Diu|Daman an Diu
+
+[South Asia since 1947]
+1947|1971|1|BD-*|East Bengal / East Pakistan|Bengale-Oriental / Pakistan oriental|Ostbengalen / Ostpakistan|Bengala Orientale / Pakistan Orientale|Bengala Oriental / Pakistán Oriental|Bengala Oriental / Paquistão Oriental|Oost-Bengalen / Oost-Pakistan|Ostbengalen / Ostpakistan
+1956(1947)|1959(1960)|1|IN-MH IN-GJ|Bombay State|État de Bombay|Staat Bombay|Stato di Bombay|Estado de Bombay|Estado de Bombaim|Staat Bombay|Staat Bombay
+1956|2013(2014)|1|IN-AP IN-TG|Andhra Pradesh
+1956|1999(2000)|1|IN-MP IN-CT|Madhya Pradesh
+1950|1999(2000)|1|IN-UP IN-UT|Uttar Pradesh
+1956|1999(2000)|1|IN-BR IN-JH|Bihar
+1963|1971(1972)|1|IN-AS IN-ML IN-MZ|Assam
+1948(1947)|2018(2019)|1|IN-JK IN-LA|Jammu and Kashmir|Jammu-et-Cachemire|Jammu und Kaschmir|Jammu e Kashmir|Jammu y Cachemira|Jammu e Caxemira|Jammu en Kasjmir|Jammu a Kaschmir
+
+[Southeast Asia, mainland: states] own
+1364|1555|1|clio:Ava Kingdom|Ava
+1287|1539|1|clio:Hanthawaddy Kingdom|Pegu (Hanthawaddy)
+1510|1752|1|clio:Toungoo Dynasty|Burma (Taungoo)|Birmanie (Taungû)|Birma (Taungu)|Birmania (Taungû)|Birmania (Taungú)|Birmânia (Taungû)|Birma (Taungoo)|Birma (Taungu)
+1752|1885|1|clio:Konbaung Dynasty + Burma|Burma (Konbaung)|Birmanie (Konbaung)|Birma (Konbaung)|Birmania (Konbaung)|Birmania (Konbaung)|Birmânia (Konbaung)|Birma (Konbaung)|Birma (Konbaung)
+1351|1767|1|clio:Ayutthaya Kingdom|Siam (Ayutthaya)
+1768(1767)|1781(1782)|1|clio:Thonburi Kingdom|Siam (Thonburi)
+1782|1932(1939)|1|clio:Rattanakosin Kingdom|Siam
+1292|1774|1|clio:Lan Na Kingdom + Lan Na|Lan Na
+1775|1884(1899)|1|clio:Nakhon Chiang Mai|Chiang Mai
+1475(1353)|1707|1|clio:Lan Xang|Lan Xang
+1707|1893|1|clio:Kingdom of Luang Phrabang|Luang Prabang
+1707|1828|1|clio:Kingdom of Vientiane|Vientiane
+1713|1893|1|clio:Kingdom of Champasak|Champasak
+1475(≈1431)|1863|1|clio:Cambodia|Cambodia|Cambodge|Kambodscha|Cambogia|Camboya|Camboja|Cambodja|Kambodscha
+1428|1526(1527)|1|clio:Lê Dynasty|Đại Việt (Lê)
+1527|1676|1|clio:Mạc Dynasty|Đại Việt (Mạc)
+1572(1545)|1787|1|clio:Trịnh lords|Tonkin (Trịnh)
+1572(1558)|1777|1|clio:Nguyễn lords|Cochinchina (Nguyễn)|Cochinchine (Nguyễn)|Cochinchina (Nguyễn)|Cocincina (Nguyễn)|Cochinchina (Nguyễn)|Cochinchina (Nguyễn)|Cochinchina (Nguyễn)|Cochinchina (Nguyễn)
+1778|1801(1802)|1|clio:Tây Sơn Dynasty|Đại Việt (Tây Sơn)
+1802|1883|1|clio:Nguyễn Dynasty|Vietnam (Nguyễn)|Viêt Nam (Nguyễn)|Vietnam (Nguyễn)|Vietnam (Nguyễn)|Vietnam (Nguyễn)|Vietname (Nguyễn)|Vietnam (Nguyễn)|Vietnam (Nguyễn)
+1475(≈192)|1652(1832)|1|clio:Chámpa|Champa
+1955(1954)|1975(1976)|1|clio:Democratic Republic of Vietnam|North Vietnam|Viêt Nam du Nord|Nordvietnam|Vietnam del Nord|Vietnam del Norte|Vietname do Norte|Noord-Vietnam|Nordvietnam
+1955|1975|1|clio:Republic of Vietnam|South Vietnam|Viêt Nam du Sud|Südvietnam|Vietnam del Sud|Vietnam del Sur|Vietname do Sul|Zuid-Vietnam|Südvietnam
+
+[Southeast Asia, Malay Peninsula and islands: states] own
+1459(≈1400)|1511|1|clio:Sultanate of Malacca|Malacca|Malacca|Malakka|Malacca|Malaca|Malaca|Malakka|Malakka
+1528|1884|1|clio:Sultanate of Johor|Johor
+1528|1876|1|clio:Sultanate of Perak|Perak
+1474|1909|1|clio:Sultanate of Kedah|Kedah
+1572|1690(1902)|1|clio:Patani Kingdom|Patani
+1766|1876|1|clio:Sultanate of Selangor|Selangor
+1725|1909|1|clio:Sultanate of Terengganu|Terengganu
+1764|1909|1|clio:Kelantan|Kelantan
+1496|1903|1|clio:Sultanate of Aceh|Aceh
+1659|1823|1|clio:Sultanate of Palembang|Palembang
+1670(≈1615)|1904|1|clio:Sultanate of Jambi|Jambi
+1475|1548|1|clio:Demak Sultanate|Demak
+1586|1755|1|clio:Mataram Sultanate|Mataram
+1755|1829(1945)|1|clio:Sultan of Yogyakarta|Yogyakarta
+1755|1829(1945)|1|clio:Surakarta Sunanate|Surakarta
+1527|1813|1|clio:Sultanate of Banten|Banten
+1526|1859|1|clio:Sultanate of Banjar|Banjarmasin
+1519(≈1343)|1908|1|clio:Balinese Kingdom|Bali
+1512(≈1511)|1669|1|clio:Sultanate of Gowa|Makassar (Gowa)
+1512(≈1330)|1858(1905)|1|clio:Sultanate of Bone|Bone
+1459(1457)|1879(1915)|1|clio:Sultanate of Sulu|Sulu
+1521(≈1515)|1852(1888)|1|clio:Sultanate of Maguindanao|Maguindanao
+1500(≈1368)|1905()|1|clio:Sultanate of Brunei|Brunei
+
+[Southeast Asia: possessions]
+1609(1602)|1799|1@NL|clio:Dutch East India Company @94.5,-11.5,141.5,6.5|East India Company (VOC)|Compagnie des Indes orientales (VOC)|Ostindien-Kompanie (VOC)|Compagnia delle Indie orientali (VOC)|Compañía de las Indias Orientales (VOC)|Companhia das Índias Orientais (VOC)|Vereenigde Oostindische Compagnie|Ostindien-Kompanie (VOC)
+1800|1919(1949)|1@NL|clio:Dutch East Indies|Dutch East Indies|Indes orientales néerlandaises|Niederländisch-Indien|Indie Orientali Olandesi|Indias Orientales Neerlandesas|Índias Orientais Neerlandesas|Nederlands-Indië|Hollännesch-Indien
+1920(1800)|1948(1949)|1@NL|ID-*|Dutch East Indies|Indes orientales néerlandaises|Niederländisch-Indien|Indie Orientali Olandesi|Indias Orientales Neerlandesas|Índias Orientais Neerlandesas|Nederlands-Indië|Hollännesch-Indien
+1949|1962|1@NL|ID-PA ID-PB|Netherlands New Guinea|Nouvelle-Guinée néerlandaise|Niederländisch-Neuguinea|Nuova Guinea Olandese|Nueva Guinea Neerlandesa|Nova Guiné Neerlandesa|Nederlands-Nieuw-Guinea|Hollännesch-Neiguinea
+1916(1702)|1975|1@PT|TL-*|Portuguese Timor|Timor portugais|Portugiesisch-Timor|Timor Portoghese|Timor Portugués|Timor Português|Portugees-Timor|Portugisesch-Timor
+1565|1897(1898)|1@ES|clio:Spanish Empire @116,4.5,127.5,21.5|Philippines|Philippines|Philippinen|Filippine|Filipinas|Filipinas|Filipijnen|Philippinnen
+1898|1946|1@US|PH-*|Philippines|Philippines|Philippinen|Filippine|Filipinas|Filipinas|Filipijnen|Philippinnen
+1886|1947|1@GB|MM-*|Burma|Birmanie|Birma|Birmania|Birmania|Birmânia|Birma|Birma
+1826|1946|1@GB|MY-07 MY-04 SG-*|Straits Settlements|Établissements des Détroits|Straits Settlements|Stabilimenti dello Stretto|Colonias del Estrecho|Colónias do Estreito|Straits Settlements|Straits Settlements
+1895|1946|1@GB|MY-08 MY-10 MY-05 MY-06 MY-14 MY-16|Federated Malay States|États malais fédérés|Föderierte Malaiische Staaten|Stati Federati della Malesia|Estados Malayos Federados|Estados Malaios Federados|Gefedereerde Maleise Staten|Federéiert Malaiesch Staaten
+1914(1885)|1957|1@GB|MY-01|Johor
+1909|1957|1@GB|MY-02|Kedah
+1909|1957|1@GB|MY-09|Perlis
+1909|1957|1@GB|MY-03|Kelantan
+1909|1957|1@GB|MY-11|Terengganu
+1841|1904(1946)|1@BR|clio:Kingdom of Sarawak|Sarawak
+1905(1841)|1945(1946)|1@BR|MY-13|Sarawak
+1946|1963|1@GB|MY-13|Sarawak
+1903(1881)|1963|1@GB|MY-12|North Borneo|Bornéo du Nord|Nordborneo|Borneo del Nord|Borneo del Norte|Bornéu do Norte|Noord-Borneo|Nordborneo
+1906(1888)|1984|1@GB|BN-*|Brunei
+# Indochina. The three parts of Vietnam follow the limits of today's provinces; Laos and Cambodia have theirs since the treaties of 1907 and 1914.
+1867(1862)|1949|1@FR|VN-37 VN-41 VN-45 VN-44 VN-47 VN-52 VN-46 VN-43 VN-SG VN-59 VN-55 VN-73 VN-49 VN-51 VN-50 VN-39 VN-58 VN-57 VN-CT|Cochinchina|Cochinchine|Cochinchina|Cocincina|Cochinchina|Cochinchina|Cochinchina|Cochinchina
+1884(1883)|1949|1@FR|VN-28 VN-72 VN-33 VN-30 VN-21 VN-22 VN-23 VN-24 VN-25 VN-26 VN-27 VN-34 VN-40 VN-36 VN-32 VN-31 VN-29 VN-DN VN-35|Annam
+1884(1883)|1949|1@FR|VN-71 VN-05 VN-03 VN-04 VN-02 VN-01 VN-09 VN-13 VN-18 VN-67 VN-20 VN-HP VN-14 VN-07 VN-06 VN-70 VN-68 VN-HN VN-53 VN-66 VN-56 VN-54 VN-69 VN-61 VN-63|Tonkin
+1907(1893)|1953|1@FR|LA-*|Laos
+1914(1863)|1953|1@FR|KH-*|Cambodia|Cambodge|Kambodscha|Cambogia|Camboya|Camboja|Cambodja|Kambodscha
+1841|1997|1@GB|HK-*|Hong Kong|Hong Kong|Hongkong|Hong Kong|Hong Kong|Hong Kong|Hongkong|Hong Kong
+1557|1999|1@PT|MO-*|Macao|Macao|Macau|Macao|Macao|Macau|Macau|Macau
+
+[Middle East: states] own
+1501|1877(1935)|1|clio:Safavid Dynasty + Hotaki Dynasty + Afsharid Iran + Zand Dynasty + Qajar Dynasty|Persia|Perse|Persien|Persia|Persia|Pérsia|Perzië|Persien
+1640(≈1669)|1790(1796)|1|clio:Bani Khalid Emirate|Al-Ahsa (Banu Khalid)
+1744|1818|1|clio:Emirate of Diriyah|Diriyah (first Saudi state)|Dariya (premier État saoudien)|Diriyya (erster saudischer Staat)|Dir’iyya (primo Stato saudita)|Diriyah (primer Estado saudí)|Diriyah (primeiro Estado saudita)|Diriyah (eerste Saoedische staat)|Diriyya (éischte saudesche Staat)
+1824|1891|1|clio:Emirate of Nejd|Nejd|Nejd|Nadschd|Najd|Néyed|Négede|Nadjd|Nadschd
+1836|1921|1|clio:Emirate of Jabal Shammar|Jabal Shammar|Djebel Chammar|Dschabal Schammar|Jabal Shammar|Yabal Shammar|Jabal Shammar|Jabal Shammar|Dschabal Schammar
+1902|1925|1|clio:Third Saudi State|Nejd|Nejd|Nadschd|Najd|Néyed|Négede|Nadjd|Nadschd
+1916|1925|1|clio:Kingdom of Hejaz|Hejaz|Hedjaz|Hedschas|Hegiaz|Hiyaz|Hejaz|Hidjaz|Hedschas
+1917(≈1910)|1923(1934)|1|clio:Emirate of Asir|Asir
+1926|1932|1|clio:Kingdom of Hejaz and Nejd|Hejaz and Nejd|Hedjaz et Nejd|Hedschas und Nadschd|Hegiaz e Najd|Hiyaz y Néyed|Hejaz e Négede|Hidjaz en Nadjd|Hedschas an Nadschd
+1636(1597)|1872|1|clio:Qasimids + Imamate of Yemen|Yemen (imams)|Yémen (imams)|Jemen (Imame)|Yemen (imam)|Yemen (imanes)|Iémen (imãs)|Jemen (imams)|Jemen (Imamen)
+1918|1989(1990)|1|clio:Kingdom of Yemen + Yemen Arab Republic|North Yemen|Yémen du Nord|Nordjemen|Yemen del Nord|Yemen del Norte|Iémen do Norte|Noord-Jemen|Nordjemen
+1967|1989(1990)|1|clio:People's Democratic Republic of Yemen|South Yemen|Yémen du Sud|Südjemen|Yemen del Sud|Yemen del Sur|Iémen do Sul|Zuid-Jemen|Südjemen
+1624|1970|1|clio:Yarubid Dynasty + Sultanate of Oman + Sultanate of Muscat and Oman|Oman|Oman|Oman|Oman|Omán|Omã|Oman|Oman
+1913|1919(1955)|1|clio:Imamate of Oman|Oman (imamate)|Oman (imamat)|Oman (Imamat)|Oman (imamato)|Omán (imanato)|Omã (imamato)|Oman (imamaat)|Oman (Imamat)
+1820|1971|1|clio:Trucial States|Trucial States|États de la Trêve|Vertragsstaaten (Trucial States)|Stati della Tregua|Estados de la Tregua|Estados da Trégua|Verdragsstaten|Trucial States
+
+[Middle East: mandates and possessions]
+1920|1945(1946)|1@FR|clio:French Mandate for Syria and Lebanon|Syria and Lebanon (mandate)|Syrie et Liban (mandat)|Syrien und Libanon (Mandat)|Siria e Libano (mandato)|Siria y Líbano (mandato)|Síria e Líbano (mandato)|Syrië en Libanon (mandaat)|Syrien a Libanon (Mandat)
+1920|1943|2|LB-*|Greater Lebanon|Grand Liban|Großlibanon|Grande Libano|Gran Líbano|Grande Líbano|Groot-Libanon|Grousslibanon
+1921|1938|2|TR-31|Alexandretta|Alexandrette|Alexandrette|Alessandretta|Alejandreta|Alexandreta|Alexandrette|Alexandrette
+1489|1570(1571)|1@VE|CY-* -99-X04~ -99-X16~ -99-X17~|Cyprus|Chypre|Zypern|Cipro|Chipre|Chipre|Cyprus|Zypern
+1878|1960|1@GB|CY-* -99-X04~ -99-X16~ -99-X17~|Cyprus|Chypre|Zypern|Cipro|Chipre|Chipre|Cyprus|Zypern
+
+> oc
+[Polynesia: kingdoms] own
+1795|1893(1893)|1|US-HI|Kingdom of Hawaii|Royaume d’Hawaï|Königreich Hawaii|Regno delle Hawaii|Reino de Hawái|Reino do Havaí|Koninkrijk Hawaï|Kinnekräich Hawaii
+1894|1897(1898)|1|US-HI|Republic of Hawaii|République d’Hawaï|Republik Hawaii|Repubblica delle Hawaii|República de Hawái|República do Havaí|Republiek Hawaï|Republik Hawaii
+1791|1841(1842)|1|PF-X01~|Kingdom of Tahiti|Royaume de Tahiti|Königreich Tahiti|Regno di Tahiti|Reino de Tahití|Reino do Taiti|Koninkrijk Tahiti|Kinnekräich Tahiti
+1845|1899|1|TO-*|Tonga
+
+[Polynesia: possessions]
+1898|1959|1@US|US-HI|Hawaii (territory)|Hawaï (territoire)|Hawaii (Territorium)|Hawaii (territorio)|Hawái (territorio)|Havaí (território)|Hawaï (territorium)|Hawaii (Territoire)
+1842||1@FR|PF-X01~|Tahiti and Moorea|Tahiti et Moorea|Tahiti und Moorea|Tahiti e Moorea|Tahití y Moorea|Taiti e Moorea|Tahiti en Moorea|Tahiti a Moorea
+1842||1@FR|PF-X05~|Marquesas Islands|Îles Marquises|Marquesas-Inseln|Isole Marchesi|Islas Marquesas|Ilhas Marquesas|Marquesaseilanden|Marquesasinselen
+1844||1@FR|PF-X03~|Tuamotu and Gambier|Tuamotu et Gambier|Tuamotu und Gambier|Tuamotu e Gambier|Tuamotu y Gambier|Tuamotu e Gambier|Tuamotu en Gambier|Tuamotu a Gambier
+1888||1@FR|PF-X02~|Leeward Islands (Society Islands)|Îles Sous-le-Vent (îles de la Société)|Inseln unter dem Winde (Gesellschaftsinseln)|Isole Sottovento (isole della Società)|Islas de Sotavento (islas de la Sociedad)|Ilhas de Sotavento (ilhas da Sociedade)|Benedenwindse Eilanden (Genootschapseilanden)|Inselen ënnert dem Wand (Gesellschaftsinselen)
+1901||1@FR|PF-X04~|Austral Islands|Îles Australes|Austral-Inseln|Isole Australi|Islas Australes|Ilhas Austrais|Australeilanden|Australinselen
+1900|1970|1@GB|TO-*|Tonga
+1900|1913(1914)|1@DE|WS-*|German Samoa|Samoa allemandes|Deutsch-Samoa|Samoa Tedesche|Samoa Alemana|Samoa Alemã|Duits-Samoa|Däitsch-Samoa
+1914|1961(1962)|1@NZ|WS-*|Western Samoa|Samoa occidentales|Westsamoa|Samoa Occidentali|Samoa Occidental|Samoa Ocidental|West-Samoa|Westsamoa
+1900||1@US|AS-*|American Samoa|Samoa américaines|Amerikanisch-Samoa|Samoa Americane|Samoa Americana|Samoa Americana|Amerikaans-Samoa|Amerikanesch-Samoa
+1888|1900(1901)|1@GB|CK-*|Cook Islands|Îles Cook|Cookinseln|Isole Cook|Islas Cook|Ilhas Cook|Cookeilanden|Cookinselen
+1901||1@NZ|CK-*|Cook Islands|Îles Cook|Cookinseln|Isole Cook|Islas Cook|Ilhas Cook|Cookeilanden|Cookinselen
+1901||1@NZ|NU-*|Niue
+1889|1925(1926)|1@GB|TK-*|Tokelau
+1926||1@NZ|TK-*|Tokelau
+1887||1@FR|WF-*|Wallis and Futuna|Wallis-et-Futuna|Wallis und Futuna|Wallis e Futuna|Wallis y Futuna|Wallis e Futuna|Wallis en Futuna|Wallis a Futuna
+1892|1975(1976)|1@GB|TV-* KI-*|Gilbert and Ellice Islands|Îles Gilbert et Ellice|Gilbert- und Elliceinseln|Isole Gilbert ed Ellice|Islas Gilbert y Ellice|Ilhas Gilbert e Ellice|Gilbert- en Ellice-eilanden|Gilbert- an Elliceinselen
+1976|1978|1@GB|TV-*|Tuvalu
+1976|1979|1@GB|KI-*|Gilbert Islands|Îles Gilbert|Gilbertinseln|Isole Gilbert|Islas Gilbert|Ilhas Gilbert|Gilberteilanden|Gilbertinselen
+1838||1@GB|PN-*|Pitcairn
+1840|1907|1@GB|NZ-*|New Zealand|Nouvelle-Zélande|Neuseeland|Nuova Zelanda|Nueva Zelanda|Nova Zelândia|Nieuw-Zeeland|Neiséiland
+
+[Melanesia and Micronesia]
+1874|1970|1@GB|FJ-*|Fiji|Fidji|Fidschi|Figi|Fiyi|Fiji|Fiji|Fidschi
+1853||1@FR|NC-*|New Caledonia|Nouvelle-Calédonie|Neukaledonien|Nuova Caledonia|Nueva Caledonia|Nova Caledónia|Nieuw-Caledonië|Neikaledonien
+1906|1980|1@FG|VU-*|New Hebrides|Nouvelles-Hébrides|Neue Hebriden|Nuove Ebridi|Nuevas Hébridas|Novas Hébridas|Nieuwe Hebriden|Nei Hebriden
+1900|1978|1@GB|SB-*|Solomon Islands|Îles Salomon|Salomonen|Isole Salomone|Islas Salomón|Ilhas Salomão|Salomonseilanden|Salomounen
+1668|1897(1898)|1@ES|GU-*|Guam
+1898||1@US|GU-*|Guam
+1668|1898(1899)|1@ES|MP-*|Northern Mariana Islands|Îles Mariannes du Nord|Nördliche Marianen|Isole Marianne Settentrionali|Islas Marianas del Norte|Ilhas Marianas do Norte|Noordelijke Marianen|Nërdlech Marianen
+1899|1913(1914)|1@DE|MP-*|Northern Mariana Islands|Îles Mariannes du Nord|Nördliche Marianen|Isole Marianne Settentrionali|Islas Marianas del Norte|Ilhas Marianas do Norte|Noordelijke Marianen|Nërdlech Marianen
+1914|1943(1944)|1@JP|MP-*|Northern Mariana Islands|Îles Mariannes du Nord|Nördliche Marianen|Isole Marianne Settentrionali|Islas Marianas del Norte|Ilhas Marianas do Norte|Noordelijke Marianen|Nërdlech Marianen
+1944||1@US|MP-*|Northern Mariana Islands|Îles Mariannes du Nord|Nördliche Marianen|Isole Marianne Settentrionali|Islas Marianas del Norte|Ilhas Marianas do Norte|Noordelijke Marianen|Nërdlech Marianen
+1886|1898(1899)|1@ES|FM-* PW-*|Caroline Islands|Îles Carolines|Karolinen|Isole Caroline|Islas Carolinas|Ilhas Carolinas|Carolinen|Karolinnen
+1899|1913(1914)|1@DE|FM-* PW-*|Caroline Islands|Îles Carolines|Karolinen|Isole Caroline|Islas Carolinas|Ilhas Carolinas|Carolinen|Karolinnen
+1914|1943(1944)|1@JP|FM-* PW-*|Caroline Islands|Îles Carolines|Karolinen|Isole Caroline|Islas Carolinas|Ilhas Carolinas|Carolinen|Karolinnen
+1944|1986|1@US|FM-* PW-*|Caroline Islands|Îles Carolines|Karolinen|Isole Caroline|Islas Carolinas|Ilhas Carolinas|Carolinen|Karolinnen
+1885|1913(1914)|1@DE|MH-*|Marshall Islands|Îles Marshall|Marshallinseln|Isole Marshall|Islas Marshall|Ilhas Marshall|Marshalleilanden|Marshallinselen
+1914|1943(1944)|1@JP|MH-*|Marshall Islands|Îles Marshall|Marshallinseln|Isole Marshall|Islas Marshall|Ilhas Marshall|Marshalleilanden|Marshallinselen
+1944|1986|1@US|MH-*|Marshall Islands|Îles Marshall|Marshallinseln|Isole Marshall|Islas Marshall|Ilhas Marshall|Marshalleilanden|Marshallinselen
+1888|1913(1914)|1@DE|NR-*|Nauru
+1914|1968|1@AU|NR-*|Nauru

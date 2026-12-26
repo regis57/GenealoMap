@@ -224,12 +224,12 @@ await step('historical borders, export, keyboard', async () => {
   const p = await page('?lang=fr&year=1905');
   await p.waitForFunction(() => /1900/.test($('#histnote').textContent), null, {timeout: 10000});
   await p.evaluate(() => { setYear(1890, 2); S.target = null; Object.assign(S.cam, {x: mx(6.6), y: my(48.6), z: 6}); dirty(); });
-  await p.waitForFunction(() => reg.shown && reg.hist && /1880/.test($('#histnote').textContent) && /régions actuelles/.test($('#histnote').textContent), null, {timeout: 10000});
+  await p.waitForFunction(() => reg.shown && reg.hist.length && /1880/.test($('#histnote').textContent) && /régions actuelles/.test($('#histnote').textContent), null, {timeout: 10000});
   check(await p.evaluate(() => reg.hist.some(h => h.y0 === 1871 && h.y1 === 1918) && [...reg.ld.values()].some(r => r.ok)), 'regions or Alsace-Lorraine not loaded');
   check(await p.evaluate(() => { LANG = 'de'; hist.names = null; const n = histName('Kingdom of France'); LANG = 'fr'; hist.names = null; return n === 'Königreich Frankreich'; }), 'former state names not translated');
   // historical regions: the right ones for the year, named in the language, over the colours of the map; today's Länder give way, French départements stay
   const regs = await p.evaluate(() => {
-    const at = (y, lo, la) => { S.year = y; return histRegs(y).filter(h => covers.isPointInPath(h.f, mx(lo) * 1000, my(la) * 1000, 'evenodd')).map(h => h.n[1] + (h.v > 1 ? '*' : '')); };
+    const at = (y, lo, la) => { S.year = y; return histRegs(y).filter(h => covers.isPointInPath(h.f, mx(lo) * 1000, my(la) * 1000, 'evenodd')).map(h => (h.n[1] || h.n[0]) + (h.v > 1 ? '*' : '')); };
     const r = {breslau: at(1880, 17.03, 51.1), koenigsberg: at(1905, 20.5, 54.7), munich: at(1850, 11.57, 48.13), prague: at(1900, 14.42, 50.08), naples: at(1840, 14.6, 40.95), trent: at(1600, 11.35, 46.5), arlon: at(1830, 5.8, 49.7), burgos: at(1900, -3.7, 42.35), evora: at(1950, -7.9, 38.55), warsaw: at(1850, 21, 52.2), vienna: at(2000, 16.4, 48.2)};
     S.year = 1880; histRegs(1880); const left = cc => { const c = reg.ld.get(cc); if (!c || !c.ok) return null; regLeft(c); return [c.g.length, c.f.length]; };
     return {...r, de: left('DE'), fr: left('FR')};
@@ -237,6 +237,27 @@ await step('historical borders, export, keyboard', async () => {
   const want = {breslau: 'Silésie (Prusse)', koenigsberg: 'Prusse-Orientale', munich: 'Bavière,Haute-Bavière*', prague: 'Bohême', naples: 'Royaume des Deux-Siciles', trent: 'Cercle d’Autriche', arlon: 'Grand-duché de Luxembourg', burgos: 'Vieille-Castille', evora: 'Haut-Alentejo', warsaw: 'Royaume de Pologne', vienna: ''};
   for (const k in want) check(regs[k].join() === want[k], `historical region at ${k}: ${regs[k].join() || 'none'}`);
   check(regs.de && regs.de[0] === 0 && regs.fr && regs.fr[0] === regs.fr[1], "today's subdivisions under historical regions: " + JSON.stringify([regs.de, regs.fr]));
+  // the rest of the world: its files are loaded when it is on screen; owner in brackets, true years, approximate outlines marked
+  await p.evaluate(() => { S.target = null; Object.assign(S.cam, {x: .5, y: .4, z: 1}); regLoad(); });
+  await p.waitForFunction(() => ['Martinique', 'Sokoto Caliphate', 'Siam', 'Kingdom of Hawaii'].every(n => reg.hist.some(h => h.w && h.n[0].startsWith(n))), null, {timeout: 10000});
+  const far = await p.evaluate(() => {
+    const at = (y, lo, la) => { S.year = y; return histRegs(y).filter(h => covers.isPointInPath(h.f, mx(lo) * 1000, my(la) * 1000, 'evenodd')).map(h => histRegName(h) + ' ' + histRegYears(h) + (h.q ? ' ~' : '')).join(' + '); };
+    LANG = 'fr'; reg.y = null;
+    const r = {
+      martinique1700: at(1700, -61.02, 14.65), martinique2000: at(2000, -61.02, 14.65), guadeloupe1812: at(1812, -61.62, 16.2), barth: at(1850, -62.83, 17.9), stCroix1900: at(1900, -64.75, 17.73), stCroix1920: at(1920, -64.75, 17.73),
+      haiti1780: at(1780, -72.33, 19), haiti1830: at(1830, -70.2, 18.9), jamaica: at(1600, -76.8, 18.05), quebec: at(1750, -71.2, 46.8), texas: at(1840, -98, 31), bogota: at(1825, -74, 4.6),
+      ouaga1950: at(1950, -1.5, 12.4), ouaga1940: at(1940, -1.5, 12.4), congo: at(1950, 24, -3), sokoto: at(1850, 5.3, 13), tana: at(1930, 47.5, -18.9), mauritius: at(1700, 57.55, -20.25),
+      poona: at(1780, 74.5, 18.5), ceylon: at(1930, 80.6, 7.9), hanoi: at(1930, 105.8, 21), bangkok: at(1850, 100.5, 14.5), java: at(1900, 110, -7.5), persia: at(1800, 53, 32), damascus: at(1925, 36.3, 33.5),
+      tahiti1830: at(1830, -149.4, -17.65), tahiti1850: at(1850, -149.4, -17.65), samoa: at(1905, -172.45, -13.62), tonga: at(1905, -175.2, -21.2), france: at(2000, 2, 47)};
+    LANG = 'de'; r.guam = at(1905, 144.8, 13.45); LANG = 'fr'; return r;
+  });
+  const wantFar = {
+    martinique1700: 'Martinique (France) 1635–1794', martinique2000: 'Martinique (France) 1814–', guadeloupe1812: 'Guadeloupe (Grande-Bretagne) 1810–1814', barth: 'Saint-Barthélemy (Suède) 1784–1878', stCroix1900: 'Antilles danoises (Danemark) 1815–1917', stCroix1920: 'Îles Vierges (États-Unis) 1917–',
+    haiti1780: 'Saint-Domingue (France) 1697–1804 ~', haiti1830: 'Haïti (île entière) 1822–1844', jamaica: 'Jamaïque (Espagne) 1509–1655', quebec: 'Nouvelle-France (France) 1608–1763 ~', texas: 'République du Texas 1836–1845 ~', bogota: 'Grande Colombie 1819–1830 ~',
+    ouaga1950: 'Haute-Volta (France) 1947–1960', ouaga1940: '', congo: 'Congo belge (Belgique) 1908–1960', sokoto: 'Califat de Sokoto 1804–1903 ~', tana: 'Madagascar (France) 1897–1960', mauritius: 'Maurice (Pays-Bas) 1638–1710',
+    poona: 'Confédération marathe 1674–1818 ~', ceylon: 'Ceylan (Grande-Bretagne) 1796–1948', hanoi: 'Tonkin (France) 1883–1949', bangkok: 'Siam 1782–1939 ~', java: 'Indes orientales néerlandaises (Pays-Bas) 1800–1949 ~', persia: 'Perse 1501–1935 ~', damascus: 'Syrie et Liban (mandat) (France) 1920–1946 ~',
+    tahiti1830: 'Royaume de Tahiti 1791–1842', tahiti1850: 'Tahiti et Moorea (France) 1842–', samoa: 'Samoa allemandes (Allemagne) 1900–1914', tonga: 'Tonga (Grande-Bretagne) 1900–1970', france: '', guam: 'Guam (Vereinigte Staaten) 1898–'};
+  for (const k in wantFar) check(far[k] === wantFar[k], `historical region outside Europe, ${k}: ${far[k] || 'none'}`);
   // the eastern tip of Russia lies across the 180th meridian: it must not draw a band around the world
   check(await p.evaluate(() => { const at = (lo, la) => covers.isPointInPath(S.worldPath, mx(lo) * 1000, my(la) * 1000, 'evenodd'); return !at(0, 67) && !at(-30, 71.2 - 5) && at(-175, 67) && at(170, 67); }), 'land drawn in the sea north of Europe');
   await p.focus('#map'); await p.keyboard.press('PageDown'); await p.keyboard.press('Enter');
@@ -303,7 +324,7 @@ await step('installable, and works offline once visited', async () => {
   const p = await ctx.newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(e.message));
   await p.goto(base + 'index.html?lang=fr');
   await p.evaluate(() => navigator.serviceWorker.ready);
-  await p.waitForFunction(async () => { const c = await caches.open('genealomap-2'); return !!(await c.match('world.json')) && !!(await c.match('hist/1900.json')); }, null, {timeout: 30000});
+  await p.waitForFunction(async () => { const c = await caches.open('genealomap-3'); return !!(await c.match('world.json')) && !!(await c.match('hist/1900.json')); }, null, {timeout: 30000});
   check(await p.evaluate(() => fetch('app/manifest.webmanifest').then(r => r.json()).then(m => m.icons.length >= 2 && m.start_url === '../')), 'manifest not served');
   await ctx.setOffline(true);
   await p.reload(); await p.waitForFunction(() => typeof S !== 'undefined' && S.persons.size === 14 && S.world, null, {timeout: 15000});

@@ -24,12 +24,16 @@ Optional data under its own licence, read by the program but not part of it:
 
   hist/regions/*.json  Today's first-level subdivisions, derived from Natural
               Earth (public domain), built with tools/build-regions.mjs.
-  hist/regions/hist.json, tools/hist-units.geojson  Dated historical regions,
+  hist/regions/hist.json, hist/regions/hist-*.json, tools/hist-units.geojson,
+              tools/hist-polities.geojson  Dated historical regions,
               Creative Commons Attribution 4.0, simplified from HistoGIS
               (Austrian Centre for Digital Humanities, Austrian Academy of
               Sciences, DOI 10.5281/zenodo.2615387), from the Carta
               Administrativa Oficial de Portugal 2025 (Direcao-Geral do
-              Territorio) and from Natural Earth. See hist/README.md.
+              Territorio), from Cliopatria (Seshat Global History Databank,
+              https://github.com/Seshat-Global-History-Databank/cliopatria,
+              DOI 10.5281/zenodo.13363121; cut to the coast, periods joined,
+              simplified) and from Natural Earth. See hist/README.md.
 
   hist/*.json Historical borders derived from historical-basemaps by
               Andre Ourednik (https://github.com/aourednik/historical-basemaps),
