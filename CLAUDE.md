@@ -35,7 +35,7 @@ Share studio (`#studio`, a `<dialog>` opened by `#sharebtn`; December 2026): `on
 
 Storage keys (browser only): `cg.ged`, `cg.name`, `cg.lang`, `cg.tiles`, `cg.hist`, `cg.theme`, `cg.route`, `cg.tint`, `cg.tree`, `cg.tpl`, `cg.manual`, `cg.ref.*`, `cg.custom.*`.
 
-Offline: `offline()` registers `sw.js`; `HIST` in `sw.js` must equal `HIST` in the page (checked). Change the cache name `genealomap-N` in `sw.js` when its caching rules change.
+Offline: `offline()` registers `sw.js`; `HIST` in `sw.js` must equal `HIST` in the page (checked). Change the cache name `genealomap-N` in `sw.js` when its caching rules change. Never keep a redirected answer (`plain`): Cloudflare Pages, host of the second copy, redirects `index.html` to `./`, and a browser refuses to open a page from such an answer; the browser test plays that host under `/pages/`.
 
 Page icon: drawn in `tools/icon.svg` and embedded in `index.html` as data addresses (an SVG `rel="icon"` and a 180 px PNG `apple-touch-icon`), so no extra file is needed at run time. In the SVG address `http://` must stay percent-encoded, or `tools/check.mjs` reports an unexpected address.
 
