@@ -4,7 +4,8 @@
 //   2. kinship titles match tools/kinship-expected.txt in all languages (rule: kinship must be true).
 //      After a deliberate change of vocabulary, review the difference and run `node tools/test.mjs --update`;
 //   3. blood relationships are consistent both ways on a fictional family, marriage never replaces blood;
-//   4. dates, tables and the published-tree mode (living people hidden) behave as documented.
+//   4. dates, tables and the published-tree mode (living people hidden) behave as documented;
+//   5. the faults found by the review of December 2026 do not come back.
 import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 import vm from 'node:vm';
 
@@ -31,7 +32,7 @@ function sandbox(search) {
   ctx.globalThis = ctx;
   el('#anon').checked = false; el('#tint').value = ''; el('#route').value = 'person'; el('#tpl').value = ''; el('#speed').value = '6'; el('#speed').options = [];
   el('#follow').checked = false; el('#lines').checked = false; el('#shLiving').checked = true;
-  vm.runInNewContext(script + '\n;globalThis.T={S,proofsOf,linkify,countryCode,loose,gazAdd,resolvePlaces,gwToGed,degOf,treeEra,wholeTree,treeHtml,fanSvg,tree,L,LANGS,KIN,term,kin,titleOf,blood,loadGed,SAMPLE,parseDate,csvDate,csvToGed,rowsToGed,yearData,routeOf,tint,histYear,pub,P,forgetCountries:()=>{ccNames=null},setLang:l=>{LANG=l;S.kinCache.clear()}};', ctx);
+  vm.runInNewContext(script + '\n;globalThis.T={S,proofsOf,linkify,countryCode,loose,gazAdd,resolvePlaces,gwToGed,degOf,treeEra,wholeTree,treeHtml,fanSvg,tree,L,LANGS,KIN,term,kin,titleOf,blood,loadGed,SAMPLE,parseDate,csvDate,csvToGed,decodeText,coord,town,lifeTxt,dispName,refSosa,locAt,share,rowsToGed,yearData,routeOf,tint,histYear,pub,P,forgetCountries:()=>{ccNames=null},setLang:l=>{LANG=l;S.kinCache.clear()}};', ctx);
   return ctx.T;
 }
 
@@ -335,10 +336,10 @@ T.resolvePlaces();
 const Qm = T.S.places.get('Mallroy, Moselle, France'), Qd = T.S.places.get('Diedenhofen, Moselle, France');
 ok(Qm && Qm.q === 'approx' && Math.abs(Qm.lat - 49.17) < .01, 'an old spelling is placed, flagged approximate, in its own country');
 ok(Qd && Qd.q === 'exact' && Math.abs(Qd.lat - 49.36) < .01, 'an old name listed in the gazetteer is placed exactly');
-// the four countries whose names are also kept in their own writing
+// the four countries whose names are also kept in their own writing (a hamlet named with its country alone is flagged: nothing in the file confirms it)
 T.S.gaz = [['Mtsensk', 'RU', 53.279, 36.58, 47, 'Мценск'], ['Qingdao', 'CN', 36.065, 120.38, 66, '青岛'], ['Akanuma', 'JP', 39.727, 140.141, 0, '赤沼'], ['Lviv', 'UA', 49.838, 24.023, 59, 'Lemberg|Львів'], ['Bake', 'CN', 29.9, 107.02, 1, '八颗'], ['Bake', 'CN', 25, 110, 1, '八颗']];
 T.S.gazIndex = new Map(); T.S.gazGrid = new Map(); T.S.gazLoose = new Map(); T.gazAdd(0);
-const own = {'Мценск, Россия': [53.279, 'exact'], 'Мценскъ, Россія': [53.279, 'approx'], '赤沼, 日本': [39.727, 'exact'], 'Львів, Україна': [49.838, 'exact'], '大山村, 青岛, 中国': [36.065, 'approx'], '八颗, 中国': [29.9, 'approx']};
+const own = {'Мценск, Россия': [53.279, 'exact'], 'Мценскъ, Россія': [53.279, 'approx'], '赤沼, 日本': [39.727, 'approx'], 'Львів, Україна': [49.838, 'exact'], '大山村, 青岛, 中国': [36.065, 'approx'], '八颗, 中国': [29.9, 'approx']};
 T.S.world = [{c: 'RU'}, {c: 'CN'}, {c: 'JP'}, {c: 'UA'}]; T.forgetCountries();
 T.loadGed('0 HEAD\n' + Object.keys(own).map((n, i) => `0 @O${i}@ INDI\n1 NAME A${i} /Test/\n1 BIRT\n2 DATE 1850\n2 PLAC ${n}\n`).join('') + '0 TRLR', 'own', false);
 T.resolvePlaces();
@@ -423,6 +424,82 @@ ok(pids(T.fanSvg(T.P('@I1@'), 5, {c: 0}, false)).split(' ').length === 9, 'fan c
 ok(sandbox('?file=../secret.ged').pub.name === '' && sandbox('?file=https://x.org/a.ged').pub.name === '' && sandbox('?file=tree.ged').pub.name === 'tree.ged', 'published file must be a bare name in the same folder');
 const P3 = sandbox('?file=tree.ged&living=1'); P3.pub.on = true; P3.loadGed(P3.SAMPLE, 'tree.ged', false);
 ok(!P3.P('@I1@').hid, 'published tree with living=1 shows everyone');
+
+// 5. faults found by the review of December 2026 (fictional Testard family)
+const T5 = sandbox(''); T5.setLang('fr');
+const file5 = (...l) => '0 HEAD\n1 CHAR UTF-8\n' + l.join('\n') + '\n0 TRLR';
+const indi = (id, name, sex, ...l) => [`0 @${id}@ INDI`, '1 NAME ' + name, '1 SEX ' + sex, ...l].join('\n');
+const ymd = s => { const r = T5.parseDate(s); return r ? [r.y, r.m || 0, r.d || 0].join('-') + r.q : null; };
+for (const [s, want] of Object.entries({'@#DFRENCH R@ 18 BRUM 8': '1799-11-9', '@#DFRENCH R@ 1 VEND 1': '1792-9-22', '@#DFRENCH R@ 9 THER 2': '1794-7-27', 'FRENCH_R 12 VEND 5': '1796-10-3', 'BEF @#DFRENCH R@ 1 NIVO 14': '1805-12-22<',
+  '@#DHEBREW@ 13 CSH 5700': '1939-0-0~', '@#DHEBREW@ 1 NSN 5700': '1940-0-0~', '100 B.C.': null, 'ABOUT 1850': '1850-0-0~', '(vers 1850)': '1850-0-0~', 'CA 1850': '1850-0-0~', 'VOR 1850': '1850-0-0<', 'NACH 1850': '1850-0-0>', 'INT 1850 (Paques)': '1850-0-0~', '12 JAN 1850': '1850-1-12', '5700': null}))
+  eq(ymd(s), want, 'date ' + s);
+for (const [s, want] of Object.entries({'73.588W': -73.588, '33.9S': -33.9, 'N48.85': 48.85, '48,85': 48.85, '-3.5': -3.5, "45°30'0\" N": 45.5, "N45°30'0\"": 45.5})) ok(Math.abs(T5.coord(s) - want) < 1e-6, 'coordinate ' + s + ': ' + T5.coord(s)); ok(isNaN(T5.coord('')) && isNaN(T5.coord(undefined)), 'no coordinate');
+// file encodings
+const bytes = (s, map = {}) => Uint8Array.from([...s].flatMap(c => map[c] || [c.charCodeAt(0)]));
+const utf16 = s => Uint8Array.from([0xff, 0xfe, ...[...s].flatMap(c => [c.charCodeAt(0) & 255, c.charCodeAt(0) >> 8])]);
+eq(T5.decodeText(utf16('0 HEAD Hélène')), '0 HEAD Hélène', 'UTF-16 file'); eq(T5.decodeText(new TextEncoder().encode('0 HEAD\n1 CHAR ANSI\nHélène')), '0 HEAD\n1 CHAR ANSI\nHélène', 'UTF-8 file that says ANSI');
+eq(T5.decodeText(bytes('0 HEAD\nHélène')), '0 HEAD\nHélène', 'Windows file with two accents'); eq(T5.decodeText(bytes('0 HEAD\n1 CHAR ANSEL\nHélène François', {'é': [0xe2, 101], 'è': [0xe1, 101], 'ç': [0xf0, 99]})), '0 HEAD\n1 CHAR ANSEL\nHélène François', 'ANSEL file');
+// deaths without a date, records that are not life events, text kept
+T5.loadGed(file5(indi('A', 'Anne /Testard/', 'F', '1 BIRT', '2 DATE 1935', '1 DEAT Y'), indi('B', 'Luc /Testard/', 'M', '1 BIRT', '2 DATE 1990', '1 DEAT', '2 PLAC Mende, Lozère, France'), indi('C', 'Marc /Testard/', 'M', '1 BIRT', '2 DATE 1995'),
+  indi('D', 'Paul /Testard/', 'M', '1 CREA', '2 DATE 3 MAR 2024'), indi('E', 'Jean Testard', 'M', '2 GIVN Jean', '2 SURN Testard').replace('1 SEX M\n2 GIVN Jean\n2 SURN Testard', '2 GIVN Jean\n2 SURN Testard\n1 SEX M')), 'deaths', false);
+ok(!T5.P('@A@').alive && T5.P('@A@').dead, 'DEAT Y is a death'); ok(!T5.P('@B@').alive && T5.P('@B@').e < new Date().getFullYear(), 'a death with only a place is not in the future'); ok(T5.P('@C@').alive, 'born in 1995, no death: presumed living');
+ok(T5.P('@D@').b == null && T5.P('@D@').alive, 'the date a record was created is not a life event; nobody knows if this person is dead: presumed living'); eq(T5.P('@E@').name, 'Jean TESTARD', 'name without slashes, with its parts');
+// undated ancestors of a dead person are not presumed living
+T5.loadGed(file5(indi('A', 'Anne /Testard/', 'F', '1 FAMC @F@', '1 DEAT Y'), indi('B', 'Luc /Testard/', 'M'), '0 @F@ FAM', '1 HUSB @B@', '1 CHIL @A@'), 'undated', false); ok(!T5.P('@B@').alive, 'the undated father of a dead woman is not presumed living');
+// Sosa numbers belong to the file that is open
+T5.loadGed(T5.SAMPLE, 'sample', true); T5.refSosa();
+const three = (a, b) => file5(indi('I1', 'Zoé /Testard/', 'F', '1 BIRT', '2 DATE 1950', '1 FAMC @F1@'), indi('I2', 'Rose /Agulhon/', 'F', '1 BIRT', '2 DATE 1920'), indi('I3', 'Yves /Testard/', 'M', '1 BIRT', '2 DATE 1918'), '0 @F1@ FAM', '1 HUSB @I3@', '1 WIFE @I2@', '1 CHIL @I1@');
+T5.loadGed(three(), 'three', false); T5.S.ref = '@I1@'; eq(T5.refSosa().get('@I2@'), 3, 'the mother is Sosa 3 after another file was open'); eq(T5.refSosa().get('@I3@'), 2, 'the father is Sosa 2');
+// step, foster and adoptive families; the same family written twice; two mothers
+const step = ped => file5(indi('X', 'Léa /Testard/', 'F', '1 BIRT', '2 DATE 1950', '1 FAMC @F1@', '1 FAMC @F1@', '1 FAMC @F2@', '2 PEDI ' + ped), indi('Y', 'Hugo /Pages/', 'M', '1 BIRT', '2 DATE 1960', '1 FAMC @F2@'), indi('P', 'Yves /Testard/', 'M', '1 BIRT', '2 DATE 1918'), indi('M', 'Rose /Agulhon/', 'F', '1 BIRT', '2 DATE 1920'), indi('S', 'Noël /Pages/', 'M', '1 BIRT', '2 DATE 1921'),
+  '0 @F1@ FAM', '1 HUSB @P@', '1 WIFE @M@', '1 CHIL @X@', '0 @F2@ FAM', '1 HUSB @S@', '1 WIFE @M@', '1 CHIL @X@', '1 CHIL @Y@');
+T5.loadGed(step('step'), 'step', false); T5.S.ref = '@X@'; ok(/^beau-père/.test(T5.kin('@X@', '@S@').label), 'a stepfather is not a father: ' + T5.kin('@X@', '@S@').label); ok(/^demi-frère/.test(T5.kin('@X@', '@Y@').label), 'a half-brother is not a brother: ' + T5.kin('@X@', '@Y@').label); eq(T5.kin('@X@', '@P@').label, 'père', 'the father stays the father');
+T5.loadGed(step('adopted'), 'adopted', false); T5.S.ref = '@X@'; ok(!T5.refSosa().get('@S@') && T5.refSosa().get('@P@') === 2, 'an adoptive father beside the birth father has no Sosa number');
+T5.loadGed(file5(indi('X', 'Léa /Testard/', 'F', '1 BIRT', '2 DATE 1990', '1 FAMC @F1@'), indi('M', 'Rose /Agulhon/', 'F', '1 BIRT', '2 DATE 1960'), indi('N', 'Lise /Pages/', 'F', '1 BIRT', '2 DATE 1961'), '0 @F1@ FAM', '1 WIFE @M@', '1 WIFE @N@', '1 CHIL @X@'), 'two', false); eq(T5.kin('@X@', '@N@').label, 'mère', 'the second mother of a couple of women'); ok(T5.kin('@M@', '@N@').cat === 'ally', 'the two women are a couple');
+// a hidden living person is not named in the title of somebody else
+T5.loadGed(file5(indi('R', 'Émile /Testard/', 'M', '1 BIRT', '2 DATE 1880', '1 DEAT', '2 DATE 1950'), indi('K', 'Jean /Testard/', 'M', '1 BIRT', '2 DATE 1910', '1 DEAT', '2 DATE 1980'), indi('Z', 'Zoé /Testard/', 'F', '1 BIRT', '2 DATE 1950'), indi('H', 'Marc /Pages/', 'M', '1 BIRT', '2 DATE 1948', '1 DEAT', '2 DATE 2010'),
+  '0 @F1@ FAM', '1 HUSB @R@', '1 CHIL @K@', '0 @F2@ FAM', '1 HUSB @K@', '1 CHIL @Z@', '0 @F3@ FAM', '1 HUSB @H@', '1 WIFE @Z@'), 'hide', false); T5.S.ref = '@R@';
+ok(/Zoé/.test(T5.titleOf('@H@').text), 'on the page the title names the linking person'); T5.share.on = true; T5.share.hide = true; ok(!/Zoé/.test(T5.titleOf('@H@').text), 'in a picture without living people the title does not name her: ' + T5.titleOf('@H@').text); T5.share.on = false; ok(/Zoé/.test(T5.titleOf('@H@').text), 'and the page still does afterwards');
+// two events in the same year, in the order of the calendar and not of the file; death last
+T5.loadGed(file5(indi('A', 'Anne /Testard/', 'F', '1 BIRT', '2 DATE 1900', '1 RESI', '2 DATE DEC 1950', '2 PLAC Mende', '3 MAP', '4 LATI N44.5', '4 LONG E3.5', '1 RESI', '2 DATE JAN 1950', '2 PLAC Florac', '3 MAP', '4 LATI N44.3', '4 LONG E3.6')), 'order', false); eq(T5.locAt(T5.P('@A@'), 1950).k, 'Mende', 'December comes after January');
+// an estimated birth never contradicts the file
+T5.loadGed(file5(indi('A', 'Jean /Testard/', 'M', '1 OCCU mineur', '2 DATE 1840'), indi('B', 'Luc /Testard/', 'M', '1 BIRT', '2 DATE 1885'), '0 @F@ FAM', '1 HUSB @A@', '1 CHIL @B@', '1 MARR', '2 DATE 1845'), 'estimate', false); ok(T5.P('@A@').b <= 1827, 'at work in 1840 and married in 1845, so not born in ' + T5.P('@A@').b);
+// countries of the United Kingdom, regions named alone, homonyms, empty parts
+T5.S.gaz = [['Boston', 'US', 42.36, -71.06, 58, ''], ['Boston', 'GB', 52.98, -.03, 45, ''], ['Lozere', 'FR', 48.7, 2.2, 0, 'Lozère'], ['Florac', 'FR', 44.32, 3.59, 33, ''], ['Paris', 'FR', 48.85, 2.35, 63, ''], ['Paris', 'US', 33.66, -95.55, 44, ''], ['France', 'FR', 45.8, -.9, 0, '']];
+T5.S.gazIndex = new Map(); T5.S.gazGrid = new Map(); T5.S.gazLoose = new Map(); T5.gazAdd(0); T5.S.world = [{c: 'FR', k: [2.5, 46.6]}, {c: 'GB', k: [-2, 53]}, {c: 'US', k: [-98, 39]}]; T5.forgetCountries();
+const spots = {'Boston, Lincolnshire, England': [52.98, 'exact'], 'Lozère, France': [44.32, 'approx'], 'Florac, Lozère, France': [44.32, 'exact'], 'France': [46.6, 'approx'], 'Paris, Texas': [48.85, 'approx'], ',Florac,,Lozère,France,': [44.32, 'exact']};
+for (const c of ['England', 'Scotland', 'Wales', 'Pays de Galles', 'Schottland', 'Inghilterra', 'Escocia', 'Schotland']) eq(T5.countryCode(c), 'GB', 'country ' + c);
+T5.loadGed(file5(...Object.keys(spots).map((n, i) => indi('O' + i, 'A' + i + ' /Testard/', 'F', '1 BIRT', '2 DATE 1850', '2 PLAC ' + n))), 'spots', false); T5.resolvePlaces();
+for (const [n, [lat, q]] of Object.entries(spots)) { const Q = T5.S.places.get(n); ok(Q && Q.q === q && Math.abs(Q.lat - lat) < .06, `${n}: got ${Q && Q.q} ${Q && Q.lat}, expected ${q} ${lat}`); }
+eq(T5.town(',Florac,Lozère,France'), 'Florac', 'a place whose first part is empty'); T5.S.gaz = null; T5.S.world = null;
+// a single impossible date does not stop the page
+T5.loadGed(file5(indi('A', 'Anne /Testard/', 'F', '1 BIRT', '2 DATE 5700')), 'future', false); ok(T5.P('@A@').b == null, 'a year that has not come yet is not a birth');
+// GeneWeb: death unknown, manner of death, wedding types, relations between blocks
+const gw5 = T5.gwToGed(`encoding: utf-8
+gwplus
+
+fam TESTARD Jean 1890 ? +1912 #mp Mende PAGES Rose 1892 k22/8/1914 #dp Verdun
+beg
+- m Luc 1913 1980
+- f Marie 18/2/8F 1850
+end
+
+rel TESTARD Luc
+beg
+- godp : AGULHON Yves
+end
+
+fam TESTARD Yves 1870 1930 +1890 #noment mf ODSART Lise 1872 nd
+beg
+- f Zoé 1891 mj
+end
+`);
+T5.loadGed(gw5, 'gw', false); const names = [...T5.S.persons.values()].map(p => p.name).sort().join(', ');
+eq(names, 'Jean TESTARD, Lise ODSART, Luc TESTARD, Marie TESTARD, Rose PAGES, Yves TESTARD, Zoé TESTARD', 'GeneWeb: nobody is invented'); eq(T5.S.fams.size, 2, 'GeneWeb: a relations block does not swallow the next family');
+{ const by = n => [...T5.S.persons.values()].find(p => p.name === n); eq(by('Rose PAGES').e, 1914, 'GeneWeb: killed in 1914'); eq(by('Luc TESTARD').sex, 'M', 'GeneWeb: a son written m'); eq([by('Marie TESTARD').b, by('Marie TESTARD').bDate.m, by('Marie TESTARD').bDate.d].join('-'), '1799-11-9', 'GeneWeb: a republican date'); ok(by('Zoé TESTARD').dead && !by('Jean TESTARD').dead, 'GeneWeb: died young, and death unknown'); }
+// tables: Italian and Portuguese headers, women in Spanish, Portuguese and Dutch, a space in an identifier
+const tb = T5.csvToGed('id;nome;cognome;sex;birth_date;spouse_ids\nA 1;Rosa;Testard;Mujer;1850;B 2\nB 2;Luigi;Pages;Varón;1848;\nC;Ana;Agulhon;Mulher;1860;\nD;Griet;Odsart;Vrouw;1861;\n');
+ok(/1 NAME Rosa \/Testard\/\n1 SEX F/.test(tb) && /1 NAME Luigi \/Pages\/\n1 SEX M/.test(tb) && (tb.match(/1 SEX F/g) || []).length === 3, 'table: given names under "nome", women read as women'); ok(/1 HUSB \S+\n1 WIFE \S+/.test(tb), 'table: a couple whose identifiers hold a space');
 
 if (errors.length) { console.error(errors.map(e => '✗ ' + e).join('\n')); console.error(`\n${errors.length} failure(s)`); process.exit(1); }
 console.log(`tests OK (${langs.length} languages, ${lines.length} kinship titles)`);

@@ -225,6 +225,106 @@ await step('tree view on a phone and a tablet: the tree has room and opens on th
   }
 });
 
+// what a visitor does without thinking: keys, Back button, step buttons, settings kept, a header that never pushes the map away
+await step('ease of use: keyboard, settings panel, search, Back button, year buttons, options kept', async () => {
+  const p = await page('?lang=fr'), ev = f => p.evaluate(f);
+  await p.focus('#setbtn'); await p.keyboard.press('Space');
+  check(await ev(() => !$('#settings').hidden && !S.playing && document.activeElement.id === 'setX'), 'Space on the Settings button does not simply open the settings');
+  await p.keyboard.press('Escape'); check(await ev(() => $('#settings').hidden && document.activeElement.id === 'setbtn'), 'Escape does not close the settings');
+  await p.fill('#q', 'vernhet'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); const name = await ev(() => document.activeElement.textContent); await p.keyboard.press('Enter');
+  check(name && name.startsWith(await ev(() => S.sel.type === 'person' ? P(S.sel.id).name : '?')), 'arrows and Enter do not open a person found: ' + name);
+  await p.goBack(); check(await ev(() => S.sel.type === 'year'), 'the Back button does not return to the year');
+  await p.goForward(); await p.click('#viewbtn'); await p.goBack(); check(await ev(() => !tree.on && S.sel.type === 'person'), 'the Back button does not leave the tree');
+  await p.click('#panel [data-back]');
+  const y = await ev(() => S.year); await p.click('#ynext'); check(await ev(() => S.year) === y + 1, 'the next year button does not move by one year');
+  await p.click('#yprev'); await p.click('#yprev'); check(await ev(() => S.year) === y - 1, 'the previous year button does not move by one year');
+  const h = await (await p.$('#histo')).boundingBox(); await p.mouse.click(h.x + 8, h.y + 10); check(await ev(() => S.year === S.minY), 'a click on the curve does not go to that year');
+  await ev(() => { S.sel = {type: 'places'}; renderPanel(); setView(true); document.querySelector('#panel [data-place]').click(); });
+  check(await ev(() => !tree.on && !$('#placing').hidden), 'placing a town by hand does not show the map and what to do');
+  await p.keyboard.press('Escape'); check(await ev(() => !placing && $('#placing').hidden), 'Escape does not give up placing a town');
+  await ev(() => { $('#anon').click(); $('#lines').click(); $('#follow').click(); }); await p.reload(); await p.waitForFunction(() => S.persons.size > 0 && S.world);
+  check(await ev(() => $('#anon').checked && !$('#lines').checked && !$('#follow').checked), 'the options chosen are lost on the next visit');
+  await done(p, 'ease of use');
+});
+
+await step('header and map in every language, from a small phone to a computer', async () => {
+  // twice: with the fonts of this machine, then with wide letters, since a phone may not have the page's first choice
+  for (const wide of [false, true]) { const p = await page('');
+  if (wide) await p.evaluate(() => { for (const v of ['--f-body', '--f-display']) document.documentElement.style.setProperty(v, 'DejaVu Sans, Verdana, sans-serif'); for (const e of document.querySelectorAll('body, button, select, input, label')) e.style.fontFamily = 'DejaVu Sans, Verdana, sans-serif'; });
+  for (const [w, h, max] of [[320, 568, 100], [390, 844, 100], [768, 1024, 100], [844, 390, 52], [1280, 720, 56]]) {
+    await p.setViewportSize({width: w, height: h});
+    const bad = await p.evaluate(async max => { const out = [];
+      for (const l of Object.keys(LANGS)) { setLang(l); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const b = document.querySelector('.bar'), r = cv.getBoundingClientRect(), side = document.documentElement.scrollWidth > innerWidth;
+        if (b.offsetHeight > max || side || Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) out.push(l + ' ' + b.offsetHeight + ' px' + (side ? ', wider than the screen' : '') + (Math.abs(r.height - H) > 1 ? ', map distorted' : '')); }
+      return out; }, max);
+    check(!bad.length, w + ' x ' + h + (wide ? ', wide letters' : '') + ': ' + bad.join('; '));
+  }
+  await done(p, 'header'); }
+  const t = await page('?lang=fr', {viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, deviceScaleFactor: 1}), size = () => t.evaluate(() => { const r = cv.getBoundingClientRect(); return Math.abs(r.height - H) < 1 ? Math.round(H) : -1; });
+  const a = await size(); await t.tap('#grip'); await t.waitForTimeout(150); const b = await size(); await t.tap('#grip'); await t.waitForTimeout(150);
+  check(a > 0 && b > a + 200 && await size() === a, 'on a phone the handle does not give the screen to the map and back: ' + a + ', ' + b);
+  await done(t, 'handle on a phone');
+});
+
+await step('the person chosen is never hidden by the year card, and no name is written over another', async () => {
+  for (const [w, h] of [[1366, 768], [768, 1024], [844, 390], [390, 664], [320, 568]]) {
+    const p = await page('?lang=fr', {viewport: {width: w, height: h}, isMobile: w < 900, hasTouch: w < 900, deviceScaleFactor: 1});
+    const r = await p.evaluate(() => { const hid = [], T = $('#time'); let n = 0;
+      for (const y of [1840, 1880, 1905, 1936, 1960, 1990, 2020]) { setYear(y, 2); fitAll(true);
+        for (const q of yearData(y).living) { selectPerson(q.id, false); if (S.target) { Object.assign(S.cam, S.target); S.target = null; } const l = locAt(q, y); if (!l) continue;
+          const Q = S.places.get(l.k), X = sx(mx(Q.lon)), Y = sy(my(Q.lat)); n++; if (X < 20 || X > W - 20 || Y < 15 || Y > H - 15 || X < T.offsetLeft + T.offsetWidth && Y < T.offsetTop + T.offsetHeight) hid.push(y + ' ' + q.id); } }
+      return {n, hid}; });
+    check(r.n > 20 && !r.hid.length, w + ' x ' + h + ': person hidden after a choice: ' + r.hid.slice(0, 4).join(', '));
+    if (w === 1366) {
+      const names = await p.evaluate(() => { S.sel = {type: 'year'}; setYear(1905, 2); fitAll(true); const seen = [], old = ctx.fillText; ctx.fillText = function (s, x, y) { seen.push(s); return old.apply(this, arguments); }; frame(); ctx.fillText = old; return seen; });
+      check(names.length > 10 && names.filter(s => s === 'Alès').length === 1, 'Alès is written ' + names.filter(s => s === 'Alès').length + ' times on the map');
+      check(await p.evaluate(() => S.cam.z) < 10.6, 'the first view is too close to show where the family lives');
+    }
+    await done(p, 'choice at ' + w + ' px');
+  }
+});
+
+// faults found by the review of December 2026
+await step('no way to get stuck: damaged storage, impossible files, frames without storage', async () => {
+  const p = await page('?lang=fr'), ev = (f, a) => p.evaluate(f, a), up = async (name, text) => { await p.setInputFiles('#file', {name, mimeType: 'text/plain', buffer: Buffer.from(text)}); };
+  const one = (n, date) => '0 HEAD\n1 CHAR UTF-8\n0 @I1@ INDI\n1 NAME ' + n + ' /Testard/\n1 BIRT\n2 DATE ' + date + '\n0 TRLR';
+  await up('future.ged', one('Anne', 2190)); await p.waitForFunction(() => S.fileName === 'future.ged'); await p.reload(); await p.waitForFunction(() => S.persons.size > 0 && S.world);
+  check(await ev(() => S.fileName === 'future.ged' && W > 0), 'a tree with an impossible year does not open again');
+  await ev(() => { localStorage.setItem('cg.manual', 'null'); localStorage.setItem('cg.custom.future.ged', 'null'); }); await p.reload(); await p.waitForFunction(() => S.persons.size > 0 && S.world, null, {timeout: 8000});
+  // a refused file says so, even while playing or with the text version open, and the way back works
+  await ev(() => { S.sel = {type: 'chrono'}; renderPanel(); setPlaying(true); }); await up('x.txt', 'nothing useful'); await p.waitForFunction(() => /Fichier non/.test($('#panel').textContent)); await p.waitForTimeout(400);
+  check(await ev(() => /Fichier non/.test($('#panel').textContent) && !S.playing), 'the message about a refused file does not stay'); await p.click('#panel [data-back]'); check(await ev(() => !/Fichier non/.test($('#panel').textContent)), 'the message about a refused file does not go away');
+  // "Forget my file" asks first, then leaves nothing
+  await ev(() => { const i = $('#tpl'); i.value = 'https://example.org/{id}'; i.onchange({target: i}); }); let asked = 0; p.on('dialog', d => { asked++; asked === 1 ? d.dismiss() : d.accept(); });
+  await p.click('#setbtn'); await p.click('#forget'); check(await ev(() => S.fileName === 'future.ged'), 'the file is forgotten although the visitor said no');
+  await p.click('#forget'); check(asked === 2 && await ev(() => S.isSample && !$('#tpl').value && !Object.keys(localStorage).some(k => /^cg\.(ged|name|tpl|manual)/.test(k))), 'the file is not completely forgotten');
+  await done(p, 'damaged storage');
+  const f = await browser.newPage({viewport: {width: 1000, height: 700}}), errs = []; f.on('pageerror', e => errs.push(e.message)); await f.goto(base + 'world.json');
+  await f.setContent('<iframe sandbox="allow-scripts" width="900" height="600" src="' + base + 'index.html?lang=fr"></iframe>'); const fr = f.frames()[1] || await f.waitForEvent('frameattached');
+  await fr.waitForFunction(() => typeof S !== 'undefined' && S.persons.size === 14, null, {timeout: 10000}).catch(() => check(false, 'the page does not start in a sandboxed frame: ' + errs.join(' | '))); await f.close();
+});
+
+await step('small faults: search, custom title, follow option, regions, detailed map, undated person, printing', async () => {
+  const p = await page('?lang=fr'), ev = (f, a) => p.evaluate(f, a); let tiles = 0; await p.route('https://tile.openstreetmap.org/**', async r => { tiles++; await new Promise(d => setTimeout(d, 300)); await r.fulfill({status: 200, contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64')}).catch(() => {}); });
+  await ev(() => { $('#tilesOpt').click(); $('#tilesOpt').click(); }); await p.waitForTimeout(700); check(tiles <= 1, 'OpenStreetMap is still asked for ' + tiles + ' images after the option was switched off');
+  // a custom title: Escape gives up, nothing is saved
+  await ev(() => selectPerson('@I7@', true)); const title = await ev(() => $('#ttl').textContent); await p.click('#panel [data-edit]'); await p.keyboard.type('zzz'); await p.keyboard.press('Escape');
+  check(await ev(() => $('#ttl').textContent) === title, 'Escape keeps the title that was being typed');
+  // the map stays where it is when it must not follow the family
+  await ev(() => { $('#follow').click(); S.target = null; S.cam.x += .01; }); const x = await ev(() => S.cam.x); await ev(() => setPlaying(true)); await p.waitForTimeout(600); await ev(() => setPlaying(false)); check(await ev(() => S.cam.x) === x, 'the map moves during playback although it must not follow the family');
+  // only the outlines on screen are drawn, and today's regions stay when the borders of the time are off
+  await ev(() => { setYear(1905, 2); fitAll(true); S.cam.z = 11; dirty(); }); await p.waitForTimeout(300);
+  check(await ev(() => { const g = reg.vis.flatMap(r => r.g); return g.length > 20 && g.filter(f => f.w).length < g.length / 2; }), 'the outline of whole countries is drawn for a few kilometres on screen');
+  await ev(() => { setYear(1890, 2); S.cam = {x: mx(10.5), y: my(51), z: 6}; $('#histOpt').click(); }); await p.waitForTimeout(500);
+  check(await ev(() => !histRegs(1890).length && reg.act.length === 0), 'historical regions still hide those of today when the borders of the time are off');
+  await p.emulateMedia({media: 'print'}); check(await ev(() => getComputedStyle($('#mapwrap')).display !== 'none' && getComputedStyle($('#map')).display !== 'none' && getComputedStyle($('#time')).display !== 'none'), 'the map view prints a blank page'); await p.emulateMedia({media: 'screen'});
+  await p.setInputFiles('#file', {name: 'u.ged', mimeType: 'text/plain', buffer: Buffer.from('0 HEAD\n1 CHAR UTF-8\n0 @I1@ INDI\n1 NAME Anne /Saint-Clair/\n1 BIRT\n2 DATE 1850\n0 @I2@ INDI\n1 NAME Augustin /Testard/\n1 DEAT Y\n0 TRLR')}); await p.waitForFunction(() => S.fileName === 'u.ged');
+  for (const [q, n] of [['sain', 1], ['saint', 1], ['st clair', 1], ['aug', 1]]) { await p.fill('#q', q); check(await p.locator('#qres button').count() === n && (q === 'aug' || /SAINT-CLAIR/.test(await p.innerText('#qres'))), 'search "' + q + '": ' + await p.innerText('#qres')); }
+  await p.fill('#q', ''); await ev(() => selectPerson('@I2@', true)); check(!/\b0\b|null|undefined|NaN/.test(await p.innerText('#panel')), 'a person without any date: ' + (await p.innerText('#panel')).slice(0, 160));
+  await done(p, 'small faults');
+});
+
 await step('files: CSV, Excel, OpenDocument, GEDCOM 7 package, Gramps, GeneWeb', async () => {
   const p = await page('?lang=fr');
   for (const [name, buf, n] of [['t.csv', CSV, 6], ['t.xlsx', XLSX, 2], ['t.ods', ODS, 2], ['t.gdz', GDZ, 14], ['t.gramps', GRAMPS, 3], ['t.gpkg', GPKG, 3], ['t.xml', Buffer.from(GRAMPS_XML), 3], ['t.gw', GW, 3]]) {
@@ -354,6 +454,8 @@ for (const [host, dir] of [['', ''], [' (host that redirects index.html)', 'page
   // "ready" comes once everything is saved; the last file of the list proves it (waitForFunction would not wait for an async answer)
   check(await p.evaluate(async name => { const c = await caches.open(name); return !!(await c.match('world.json')) && !!(await c.match('hist/2010.json')); }, /const CACHE = '([^']+)'/.exec(readFileSync(join(root, 'sw.js'), 'utf8'))[1]), 'offline copy incomplete');
   check(await p.evaluate(() => fetch('app/manifest.webmanifest').then(r => r.json()).then(m => m.icons.length >= 2 && m.start_url === '../')), 'manifest not served');
+  // another file of the folder opened in a tab must not take the place of the page in the offline copy
+  const q = await ctx.newPage(); await q.goto(base + dir + 'world.json'); await q.waitForTimeout(300); await q.close();
   await ctx.setOffline(true);
   await p.reload(); await p.waitForFunction(() => typeof S !== 'undefined' && S.persons.size === 14 && S.world, null, {timeout: 15000});
   await p.evaluate(() => setYear(1836, 2)); await p.waitForFunction(() => /1815/.test($('#histnote').textContent), null, {timeout: 10000});
