@@ -5,7 +5,8 @@
 //      After a deliberate change of vocabulary, review the difference and run `node tools/test.mjs --update`;
 //   3. blood relationships are consistent both ways on a fictional family, marriage never replaces blood;
 //   4. dates, tables and the published-tree mode (living people hidden) behave as documented;
-//   5. the faults found by the review of December 2026 do not come back.
+//   5. the faults found by the review of December 2026 do not come back;
+//   6. adoptive parents are named as such, in every format, and never take the place of blood.
 import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 import vm from 'node:vm';
 
@@ -32,7 +33,7 @@ function sandbox(search) {
   ctx.globalThis = ctx;
   el('#anon').checked = false; el('#tint').value = ''; el('#route').value = 'person'; el('#tpl').value = ''; el('#speed').value = '6'; el('#speed').options = [];
   el('#follow').checked = false; el('#lines').checked = false; el('#shLiving').checked = true;
-  vm.runInNewContext(script + '\n;globalThis.T={S,proofsOf,linkify,countryCode,loose,gazAdd,resolvePlaces,gwToGed,degOf,treeEra,wholeTree,treeHtml,fanSvg,tree,L,LANGS,KIN,term,kin,titleOf,blood,loadGed,SAMPLE,parseDate,csvDate,csvToGed,decodeText,coord,town,lifeTxt,dispName,refSosa,locAt,share,rowsToGed,yearData,routeOf,tint,histYear,pub,P,forgetCountries:()=>{ccNames=null},setLang:l=>{LANG=l;S.kinCache.clear()}};', ctx);
+  vm.runInNewContext(script + '\n;globalThis.T={S,proofsOf,linkify,countryCode,loose,gazAdd,resolvePlaces,gwToGed,degOf,treeEra,wholeTree,treeHtml,fanSvg,tree,L,LANGS,KIN,term,kin,titleOf,blood,loadGed,SAMPLE,parseDate,csvDate,csvToGed,decodeText,coord,town,lifeTxt,dispName,refSosa,locAt,share,byAd,parentsOf,pairOf,rowsToGed,yearData,routeOf,tint,histYear,pub,P,forgetCountries:()=>{ccNames=null},setLang:l=>{LANG=l;S.kinCache.clear()}};', ctx);
   return ctx.T;
 }
 
@@ -50,7 +51,7 @@ for (const l of langs) {
   for (const k of Object.keys(T.L[l])) ok(T.L.en[k] != null, `L.${l}.${k} exists but not in English`);
   ok(T.L[l].cats.length === 10, `L.${l}.cats must have 10 entries`);
   for (const k of Object.keys(T.L.en.ev)) ok(T.L[l].ev[k], `L.${l}.ev.${k} is missing`);
-  for (const k of ['anc', 'desc', 'sib', 'uncle', 'nephew', 'cousin', 'older', 'younger', 'title', 'spouse', 'stepParent', 'childIn', 'sibIn', 'parentIn', 'byMarriage', 'spouseOf', 'spouseSide', 'also', 'self', 'none', 'sosa'])
+  for (const k of ['anc', 'desc', 'sib', 'uncle', 'nephew', 'cousin', 'older', 'younger', 'title', 'spouse', 'stepParent', 'childIn', 'sibIn', 'parentIn', 'byMarriage', 'spouseOf', 'spouseSide', 'also', 'adop', 'byAdop', 'self', 'none', 'sosa'])
     ok(T.KIN[l][k] != null, `KIN.${l}.${k} is missing`);
   for (const k of Object.keys(T.L.en)) if (typeof T.L.en[k] === 'string') {
     const want = (T.L.en[k].match(/\{\d\}/g) || []).sort().join(), got = (T.L[l][k].match(/\{\d\}/g) || []).sort().join();
@@ -70,6 +71,8 @@ for (const l of langs) {
   for (const [du, dx, sex, c] of cases) lines.push(`${l} ${du}/${dx} ${sex}${c && c.half ? ' half' : ''}${c ? ' ' + c.aSex + c.cSex : ''} = ${T.term(du, dx, sex, c)}`);
   for (const s of ['M', 'F']) lines.push(`${l} spouse ${s} = ${K.spouse(s)}`, `${l} step-parent ${s} = ${K.stepParent(s)}`, `${l} child-in-law ${s} = ${K.childIn(s)}`, `${l} sibling-in-law ${s} = ${K.sibIn(s)}`, `${l} parent-in-law ${s} = ${K.parentIn(s)}`,
     `${l} uncle by marriage ${s} = ${K.byMarriage(T.term(2, 1, s), s, T.term(2, 1, s === 'M' ? 'F' : 'M'), s === 'M' ? 'F' : 'M')}`);
+  for (const s of ['M', 'F', 'U']) lines.push(`${l} adoptive parent ${s} = ${K.title(K.adop(T.term(1, 0, s), s, false), 'Camille')}`, `${l} adopted child ${s} = ${K.title(K.adop(T.term(0, 1, s), s, true), 'Camille')}`, `${l} adoptive sibling ${s} = ${K.title(K.adop(T.term(1, 1, s), s, false), 'Camille')}`);
+  lines.push(`${l} by adoption = ${T.byAd({ad: true, s: 2, du: 2, dx: 0}, K.title(T.term(2, 0, 'M'), 'Camille'))}`);
   lines.push(`${l} title = ${K.title(T.term(2, 0, 'F'), 'Camille')}`, `${l} spouse of = ${K.spouseOf('F', 'Julien VERNHET', T.term(2, 1, 'M'))}`, `${l} spouse side = ${K.spouseSide(T.term(2, 2, 'F'), 'Rose MALAVAL')}`,
     `${l} also = ${K.also(K.spouse('F'), T.term(2, 2, 'F'))}`, `${l} self = ${K.self}`, `${l} none = ${K.none}`, `${l} sosa = ${K.sosa(12)}`);
 }
@@ -500,6 +503,56 @@ eq(names, 'Jean TESTARD, Lise ODSART, Luc TESTARD, Marie TESTARD, Rose PAGES, Yv
 // tables: Italian and Portuguese headers, women in Spanish, Portuguese and Dutch, a space in an identifier
 const tb = T5.csvToGed('id;nome;cognome;sex;birth_date;spouse_ids\nA 1;Rosa;Testard;Mujer;1850;B 2\nB 2;Luigi;Pages;Varón;1848;\nC;Ana;Agulhon;Mulher;1860;\nD;Griet;Odsart;Vrouw;1861;\n');
 ok(/1 NAME Rosa \/Testard\/\n1 SEX F/.test(tb) && /1 NAME Luigi \/Pages\/\n1 SEX M/.test(tb) && (tb.match(/1 SEX F/g) || []).length === 3, 'table: given names under "nome", women read as women'); ok(/1 HUSB \S+\n1 WIFE \S+/.test(tb), 'table: a couple whose identifiers hold a space');
+
+// 6. adoption. X (Léa) and the family that adopted her: Alain and Berthe, their son Cyril, Alain's father Gaston, Alain's brother Urbain and his daughter Viviane
+const T6 = sandbox('?lang=fr'); T6.setLang('fr');
+const who6 = [['X', 'Léa', 'F', 1950], ['A', 'Alain', 'M', 1920], ['B', 'Berthe', 'F', 1922], ['C', 'Cyril', 'M', 1945], ['G', 'Gaston', 'M', 1890], ['U', 'Urbain', 'M', 1925], ['V', 'Viviane', 'F', 1952], ['P', 'Pierre', 'M', 1921], ['M', 'Marie', 'F', 1924], ['Y', 'Yvon', 'M', 1955], ['E', 'Élie', 'M', 1975], ['Q', 'Odile', 'F', 1926]];
+const tree6 = (add, ...recs) => file5(...who6.map(([id, n, s, y]) => indi(id, n + ' /Testard/', s, '1 BIRT', '2 DATE ' + y, ...(add[id] || []))), ...recs);
+const fam6 = (id, h, w, ...ch) => ['0 @' + id + '@ FAM', ...(h ? ['1 HUSB @' + h + '@'] : []), ...(w ? ['1 WIFE @' + w + '@'] : []), ...ch.flatMap(c => Array.isArray(c) ? ['1 CHIL @' + c[0] + '@', ...c.slice(1)] : ['1 CHIL @' + c + '@'])].join('\n');
+const old6 = [fam6('FG', 'G', '', 'A', 'U'), fam6('FU', 'U', '', 'V'), fam6('FX', '', 'X', 'E')];
+const see = (name, text, ref, want) => { T6.loadGed(text, 'adoption', false); T6.S.ref = '@' + ref + '@'; for (const [id, w] of Object.entries(want)) eq(T6.titleOf('@' + id + '@').text, w, 'adoption, ' + name + ', ' + id); };
+const by6 = {A: 'père adoptif de Léa', B: 'mère adoptive de Léa', C: 'frère adoptif de Léa', G: 'grand-père de Léa (par adoption)', U: 'oncle de Léa (par adoption)', V: 'cousine germaine de Léa (par adoption)', E: 'fils de Léa'};
+const sosa6 = {A: ' · Sosa 2', B: ' · Sosa 3', G: ' · Sosa 4'}, with6 = Object.fromEntries(Object.entries(by6).map(([k, v]) => [k, v + (sosa6[k] || '')]));
+// the ways of writing it: PEDI, ADOP event with or without FAMC, GEDCOM 7 capitals, _FREL / _MREL, child status of Heredis
+const ways = {
+  'PEDI': tree6({X: ['1 FAMC @FA@', '2 PEDI adopted']}, ...old6, fam6('FA', 'A', 'B', 'C', 'X')),
+  'PEDI of GEDCOM 7': tree6({X: ['1 FAMC @FA@', '2 PEDI ADOPTED']}, ...old6, fam6('FA', 'A', 'B', 'C', 'X')),
+  'ADOP event': tree6({X: ['1 ADOP Y', '2 FAMC @FA@', '3 ADOP BOTH', '1 FAMC @FA@']}, ...old6, fam6('FA', 'A', 'B', 'C', 'X')),
+  'ADOP event alone': tree6({X: ['1 ADOP', '2 DATE 1953', '2 FAMC @FA@']}, ...old6, fam6('FA', 'A', 'B', 'C')),
+  '_FREL and _MREL': tree6({}, ...old6, fam6('FA', 'A', 'B', 'C', ['X', '2 _FREL Adopted', '2 _MREL Adopted'])),
+  '_FIL': tree6({X: ['1 _FIL ADOPTED_CHILD', '1 FAMC @FA@']}, ...old6, fam6('FA', 'A', 'B', 'C', 'X')),
+};
+for (const [name, text] of Object.entries(ways)) { see(name, text, 'X', with6); see(name + ' seen by the father', text, 'A', {X: 'fille adoptive de Alain'.replace('de A', 'd’A'), C: 'fils d’Alain', E: 'petit-fils d’Alain (par adoption)'}); see(name + ' seen by the grandfather', text, 'G', {X: 'petite-fille de Gaston (par adoption)', C: 'petit-fils de Gaston'}); }
+ok(T6.S.adopt, 'the file is known to hold an adoption');
+// birth parents known as well: both couples are named, the numbers stay with the birth parents
+const both6 = tree6({X: ['1 FAMC @FA@', '2 PEDI adopted', '1 FAMC @FP@', '2 PEDI birth']}, ...old6, fam6('FA', 'A', 'B', 'C', 'X'), fam6('FP', 'P', 'M', 'X', 'Y'));
+see('both couples', both6, 'X', {...by6, P: 'père de Léa · Sosa 2', M: 'mère de Léa · Sosa 3', Y: 'frère de Léa'}); eq(T6.parentsOf('@X@').join(), '@P@,@M@,@A@,@B@', 'birth parents come first'); eq(T6.pairOf('@X@').join(), '@P@,@M@', 'the line of the fathers and of the mothers is the line of birth');
+see('birth brother and adoptive father', both6, 'Y', {X: 'sœur d’Yvon', A: 'sans lien de parenté connu'});
+// the husband of the mother adopts her child, in one family or beside the birth family
+const step6 = {'_FREL only': tree6({}, fam6('FA', 'A', 'M', ['X', '2 _FREL Adopted', '2 _MREL Natural'], 'Y')), 'ADOP HUSB': tree6({X: ['1 ADOP', '2 FAMC @FA@', '3 ADOP HUSB', '1 FAMC @FA@']}, fam6('FA', 'A', 'M', 'X', 'Y')), 'ADOP HUSB and PEDI': tree6({X: ['1 ADOP', '2 FAMC @FA@', '3 ADOP HUSB', '1 FAMC @FA@', '2 PEDI adopted']}, fam6('FA', 'A', 'M', 'X', 'Y'))};
+for (const [name, text] of Object.entries(step6)) see(name, text, 'X', {A: 'père adoptif de Léa', M: 'mère de Léa · Sosa 3', Y: 'demi-frère de Léa'});
+see('second husband, father known', tree6({X: ['1 FAMC @FP@', '1 FAMC @FA@', '2 PEDI adopted']}, fam6('FP', 'P', 'M', 'X'), fam6('FA', 'A', 'M', 'X', 'Y')), 'X', {P: 'père de Léa · Sosa 2', M: 'mère de Léa · Sosa 3', A: 'père adoptif de Léa', Y: 'demi-frère de Léa'});
+see('adopted by one of the couple only', tree6({X: ['1 FAMC @FP@', '1 ADOP', '2 FAMC @FA@', '3 ADOP HUSB']}, fam6('FP', 'P', 'M', 'X'), fam6('FA', 'A', 'B', 'C')), 'X', {A: 'père adoptif de Léa', B: 'belle-mère (conjoint d’un parent) de Léa', C: 'frère adoptif de Léa'});
+// a relative adopts: both links are true, both are said
+see('adopted by an uncle', tree6({X: ['1 FAMC @FP@', '1 FAMC @FU@', '2 PEDI adopted']}, fam6('FG', 'G', '', 'P', 'U'), fam6('FP', 'P', 'M', 'X'), fam6('FU', 'U', '', 'V', 'X')), 'X', {U: 'père adoptif de Léa (et oncle)', V: 'sœur adoptive de Léa (et cousine germaine)', G: 'grand-père de Léa · Sosa 4', P: 'père de Léa · Sosa 2'});
+see('adopted by the grandfather', tree6({X: ['1 FAMC @FP@', '1 FAMC @FG@', '2 PEDI adopted']}, fam6('FG', 'G', '', 'P', 'U', 'X'), fam6('FP', 'P', 'M', 'X')), 'X', {G: 'père adoptif de Léa (et grand-père) · Sosa 4', U: 'frère adoptif de Léa (et oncle)', P: 'père de Léa · Sosa 2'});
+// marriage beside adoption
+see('in-laws', tree6({X: ['1 FAMC @FA@', '2 PEDI adopted']}, ...old6, fam6('FA', 'A', 'B', 'C', 'X'), fam6('FQ', 'U', 'Q')), 'X', {Q: 'épouse d’Urbain TESTARD (oncle, par adoption)'});
+// the birth of an adopted child says nothing about where the adoptive parents were
+T6.loadGed(file5(indi('A', 'Alain /Testard/', 'M', '1 BIRT', '2 DATE 1920', '2 PLAC Mende', '3 MAP', '4 LATI N44.5', '4 LONG E3.5'), indi('X', 'Léa /Testard/', 'F', '1 BIRT', '2 DATE 1950', '2 PLAC Florac', '3 MAP', '4 LATI N44.3', '4 LONG E3.6', '1 FAMC @F@', '2 PEDI adopted'), fam6('F', 'A', '', 'X')), 'where', false); eq(T6.locAt(T6.P('@A@'), 1951).k, 'Mende', 'the adoptive father is not placed at the birth of the child');
+// GeneWeb: the couple known as such, or a man and a woman nobody says are married
+const gw6 = rel => T6.gwToGed(`encoding: utf-8\nfam Testard Alain 1920 + Pages Berthe 1922\nbeg\n- h Cyril 1945\nend\n\nfam Dupin Pierre 1921 + Roux Marie 1924\nbeg\n- f Léa 1950\nend\n\nrel Dupin Léa\nbeg\n${rel}\n- godp fath : Testard Gaston\nend\n\nnotes Dupin Léa\nbeg\nUne note\nend notes\n`);
+const name6 = n => '@' + [...T6.S.persons.values()].find(p => p.given === n).id.replace(/@/g, '') + '@';
+for (const [rel, want] of [['- adop: Testard Alain + Pages Berthe', {Alain: 'père adoptif de Léa', Berthe: 'mère adoptive de Léa', Cyril: 'frère adoptif de Léa', Pierre: 'père de Léa · Sosa 2'}], ['- adop fath : Testard Alain', {Alain: 'père adoptif de Léa', Berthe: 'belle-mère (conjoint d’un parent) de Léa'}], ['- adop moth : Roche Jeanne 1915', {Jeanne: 'mère adoptive de Léa', Marie: 'mère de Léa · Sosa 3'}], ['- adop: Roche Jean 1910 1980 + Blanc Jeanne 1915', {Jean: 'père adoptif de Léa', Jeanne: 'mère adoptive de Léa'}]]) {
+  T6.loadGed(gw6(rel), 'gw', false); T6.S.ref = name6('Léa'); for (const [n, w] of Object.entries(want)) eq(T6.titleOf(name6(n)).text, w, 'GeneWeb "' + rel + '", ' + n); eq(T6.P(name6('Léa')).notes.length, 1, 'the note after the relations is still read');
+  if (/Jean /.test(rel)) { eq(T6.P(name6('Jean')).b, 1910, 'dates of an adoptive father written in the relation'); T6.S.ref = name6('Jean'); eq(T6.kin(name6('Jean'), name6('Jeanne')).cat, 'none', 'two people who adopt the same child are not said to be married'); }
+}
+// table: optional columns
+T6.loadGed(T6.csvToGed('id;prenom;nom;sexe;date_naissance;pere_id;mere_id;pere_adoptif_id;mere_adoptive_id;conjoint_ids\n1;Léa;Testard;F;1950;;2;3;;\n2;Marie;Roux;F;1924;;;;;3\n3;Alain;Testard;M;1920;;;;;2\n4;Yvon;Testard;M;1955;3;2;;;\n5;Noé;Testard;M;1960;;;3;2;'), 'csv', false); T6.S.ref = '@1@';
+for (const [id, w] of [['@3@', 'père adoptif de Léa'], ['@2@', 'mère de Léa · Sosa 3'], ['@4@', 'demi-frère de Léa']]) eq(T6.titleOf(id).text, w, 'table, ' + id); T6.S.ref = '@5@'; for (const [id, w] of [['@3@', 'père adoptif de Noé · Sosa 2'], ['@2@', 'mère adoptive de Noé · Sosa 3']]) eq(T6.titleOf(id).text, w, 'table, ' + id);
+// the tree says it too, in the box and with a dashed link; nothing of all this in a file without adoption
+T6.loadGed(both6, 'tree', false); T6.S.year = 1960; T6.S.ref = '@X@'; const boxes = T6.treeHtml('@X@', 3, false, {c: 0}, true, false); eq((boxes.match(/<li class="ad">/g) || []).length, 2, 'two dashed links above an adopted child'); ok(/Alain/.test(boxes) && /Pierre/.test(boxes), 'the tree of ancestors shows the birth parents and the adoptive parents');
+T6.loadGed(T6.SAMPLE, 'sample', true); ok(!T6.S.adopt && ![...T6.S.persons.values()].some(p => p.par), 'the fictional family holds no adoption');
 
 if (errors.length) { console.error(errors.map(e => '✗ ' + e).join('\n')); console.error(`\n${errors.length} failure(s)`); process.exit(1); }
 console.log(`tests OK (${langs.length} languages, ${lines.length} kinship titles)`);
