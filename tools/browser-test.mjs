@@ -161,6 +161,15 @@ await step('playback, map click, search and person sheet', async () => {
   await done(p, 'playback');
 });
 
+await step('no place hidden under the year card when the map frames the family', async () => {
+  for (const viewport of [{width: 1300, height: 850}, {width: 1000, height: 620}, {width: 390, height: 844}, {width: 844, height: 390}]) {
+    const p = await page('?lang=fr', {viewport});
+    const r = await p.evaluate(() => { const T = $('#time'), bad = []; let n = 0; for (let y = S.minY; y <= S.maxY; y++) { setYear(y, 2); fitAll(true); const s = scale(); for (const G of yearData(y).groups) { n++; const X = (mx(G.Q.lon) - S.cam.x) * s + W / 2, Y = (my(G.Q.lat) - S.cam.y) * s + H / 2; if (X < 0 || Y < 0 || X > W || Y > H || X < T.offsetLeft + T.offsetWidth && Y < T.offsetTop + T.offsetHeight) bad.push(y + ' ' + G.k); } } return {n, bad}; });
+    check(r.n > 200 && !r.bad.length, viewport.width + ' x ' + viewport.height + ': ' + r.bad.length + ' hidden places out of ' + r.n + ': ' + r.bad.slice(0, 3).join(', '));
+    await done(p, 'framing');
+  }
+});
+
 await step('reference person removed and restored', async () => {
   const p = await page('?lang=fr');
   await p.click('#refchip'); check(await p.evaluate(() => S.ref === null && /Aucune/.test($('#refchip').textContent)), 'reference not removed');
