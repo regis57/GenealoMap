@@ -336,6 +336,25 @@ await step('files: CSV, Excel, OpenDocument, GEDCOM 7 package, Gramps, GeneWeb',
   await done(p, 'files');
 });
 
+await step('adoptive parents: names, legend, tree, fan, Gramps', async () => {
+  const p = await page('?lang=fr'), ev = (f, a) => p.evaluate(f, a), I = (id, name, sex, year, end, ...more) => ['0 @' + id + '@ INDI', '1 NAME ' + name, '1 SEX ' + sex, '1 BIRT', '2 DATE ' + year, '2 PLAC Mende, Lozère, France', ...(end ? ['1 DEAT', '2 DATE ' + end] : []), ...more];
+  const ged = ['0 HEAD', '1 CHAR UTF-8', ...I('X', 'Léa /Testard/', 'F', 1910, 1990, '1 FAMC @FB@', '1 FAMC @FA@', '2 PEDI adopted'), ...I('A', 'Alain /Pages/', 'M', 1880, 1960), ...I('B', 'Berthe /Roux/', 'F', 1882, 1961), ...I('C', 'Cyril /Pages/', 'M', 1908, 1980), ...I('G', 'Gaston /Pages/', 'M', 1850, 1930), ...I('P', 'Pierre /Testard/', 'M', 1885, 1915), ...I('M', 'Marie /Dupin/', 'F', 1886, 1916),
+    '0 @FA@ FAM', '1 HUSB @A@', '1 WIFE @B@', '1 CHIL @C@', '1 CHIL @X@', '0 @FB@ FAM', '1 HUSB @P@', '1 WIFE @M@', '1 CHIL @X@', '0 @FG@ FAM', '1 HUSB @G@', '1 CHIL @A@', '0 TRLR'].join('\n');
+  const up = async (name, text) => { await p.setInputFiles('#file', {name, mimeType: 'text/plain', buffer: Buffer.from(text)}); await p.waitForFunction(f => S.fileName === f, name); };
+  check(!/adoption/.test(await p.textContent('#legend')), 'the legend speaks of adoption for a family without any');
+  await up('adoption.ged', ged); check(/sang ou l’adoption/.test(await p.textContent('#legend')), 'the legend does not say that the colour covers adoption');
+  await ev(() => { setYear(1912, 2); selectPerson('@A@', true); }); check(await p.textContent('#ttl') === 'père adoptif de Léa', 'title of the adoptive father: ' + await p.textContent('#ttl')); check(/fille adoptive/.test(await p.textContent('#panel')), 'the sheet of the adoptive father does not name his adopted daughter');
+  await ev(() => selectPerson('@C@', true)); check(await p.textContent('#ttl') === 'frère adoptif de Léa' && !/Ancêtre commun/.test(await p.textContent('#panel')), 'adoptive brother: ' + (await p.textContent('#panel')).slice(0, 200));
+  // every chart says which link is an adoption: words in the box, dashed line
+  await ev(() => selectPerson('@X@', true)); await p.click('#viewbtn');
+  for (const [m, n] of [['w', 1], ['a', 2], ['h', 2]]) { await ev(k => { tree.pref = k; tree.html = ''; renderTree(); }, m); const r = await ev(() => [...document.querySelectorAll('#treebody li.ad')].map(li => getComputedStyle(li, '::after').borderLeftStyle + getComputedStyle(li, '::after').borderTopStyle + (/adopti/.test(li.querySelector('.nd').textContent) ? ' said' : ''))); check(r.length === n && r.every(x => /dashed/.test(x) && / said/.test(x)), 'chart ' + m + ': adoption not shown: ' + r.join(' | ')); }
+  await up('adopted-only.ged', ged.replace('1 FAMC @FB@\n', '').replace('1 WIFE @M@\n1 CHIL @X@', '1 WIFE @M@')); await ev(() => { tree.pref = 'f'; tree.html = ''; renderTree(); });
+  check(await p.locator('#treebody g.fs.adp').count() === 2 && /par adoption/.test(await p.getAttribute('#treebody g.fs.adp', 'aria-label')), 'the fan does not show the adoptive parents as such');
+  await up('adoption.gramps', GRAMPS_XML.replace('<childref hlink="_i3"/>', '<childref hlink="_i3" mrel="Birth" frel="Adopted"/>')); await ev(() => { S.ref = '@I3@'; S.kinCache.clear(); });
+  check(await ev(() => titleOf('@I1@').text) === 'père adoptif d’Augustin' && await ev(() => titleOf('@I2@').text) === 'mère d’Augustin · Sosa 3', 'Gramps: ' + await ev(() => titleOf('@I1@').text + ' / ' + titleOf('@I2@').text));
+  await done(p, 'adoption');
+});
+
 await step('published tree hides people presumed living', async () => {
   const p = await page('?lang=fr&file=test-tree.ged&year=2000');
   await p.waitForFunction(() => pub.on);
