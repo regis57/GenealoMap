@@ -248,7 +248,9 @@ await step('ease of use: keyboard, settings panel, search, Back button, year but
 });
 
 await step('header and map in every language, from a small phone to a computer', async () => {
-  const p = await page('');
+  // twice: with the fonts of this machine, then with wide letters, since a phone may not have the page's first choice
+  for (const wide of [false, true]) { const p = await page('');
+  if (wide) await p.evaluate(() => { for (const v of ['--f-body', '--f-display']) document.documentElement.style.setProperty(v, 'DejaVu Sans, Verdana, sans-serif'); for (const e of document.querySelectorAll('body, button, select, input, label')) e.style.fontFamily = 'DejaVu Sans, Verdana, sans-serif'; });
   for (const [w, h, max] of [[320, 568, 100], [390, 844, 100], [768, 1024, 100], [844, 390, 52], [1280, 720, 56]]) {
     await p.setViewportSize({width: w, height: h});
     const bad = await p.evaluate(async max => { const out = [];
@@ -256,9 +258,9 @@ await step('header and map in every language, from a small phone to a computer',
         const b = document.querySelector('.bar'), r = cv.getBoundingClientRect(), side = document.documentElement.scrollWidth > innerWidth;
         if (b.offsetHeight > max || side || Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) out.push(l + ' ' + b.offsetHeight + ' px' + (side ? ', wider than the screen' : '') + (Math.abs(r.height - H) > 1 ? ', map distorted' : '')); }
       return out; }, max);
-    check(!bad.length, w + ' x ' + h + ': ' + bad.join('; '));
+    check(!bad.length, w + ' x ' + h + (wide ? ', wide letters' : '') + ': ' + bad.join('; '));
   }
-  await done(p, 'header');
+  await done(p, 'header'); }
   const t = await page('?lang=fr', {viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, deviceScaleFactor: 1}), size = () => t.evaluate(() => { const r = cv.getBoundingClientRect(); return Math.abs(r.height - H) < 1 ? Math.round(H) : -1; });
   const a = await size(); await t.tap('#grip'); await t.waitForTimeout(150); const b = await size(); await t.tap('#grip'); await t.waitForTimeout(150);
   check(a > 0 && b > a + 200 && await size() === a, 'on a phone the handle does not give the screen to the map and back: ' + a + ', ' + b);
