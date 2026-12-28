@@ -6,7 +6,8 @@
 //   3. blood relationships are consistent both ways on a fictional family, marriage never replaces blood;
 //   4. dates, tables and the published-tree mode (living people hidden) behave as documented;
 //   5. the faults found by the review of December 2026 do not come back;
-//   6. adoptive parents are named as such, in every format, and never take the place of blood.
+//   6. adoptive parents are named as such, in every format, and never take the place of blood;
+//   7. a file written to freeze the page does not.
 import {readFileSync, writeFileSync, existsSync} from 'node:fs';
 import vm from 'node:vm';
 
@@ -553,6 +554,23 @@ for (const [id, w] of [['@3@', 'père adoptif de Léa'], ['@2@', 'mère de Léa 
 // the tree says it too, in the box and with a dashed link; nothing of all this in a file without adoption
 T6.loadGed(both6, 'tree', false); T6.S.year = 1960; T6.S.ref = '@X@'; const boxes = T6.treeHtml('@X@', 3, false, {c: 0}, true, false); eq((boxes.match(/<li class="ad">/g) || []).length, 2, 'two dashed links above an adopted child'); ok(/Alain/.test(boxes) && /Pierre/.test(boxes), 'the tree of ancestors shows the birth parents and the adoptive parents');
 T6.loadGed(T6.SAMPLE, 'sample', true); ok(!T6.S.adopt && ![...T6.S.persons.values()].some(p => p.par), 'the fictional family holds no adoption');
+
+// 7. hostile files. Each of these kept the tab busy for seconds or minutes: a pattern read the same text again from each of its characters
+const T7 = sandbox('?lang=en'), big = 60000;
+const traps = {digits: '1'.repeat(big), 'open brackets': '1[http://a'.repeat(big / 10), spaces: 'a' + ' '.repeat(big) + 'b', parentheses: 'a' + '('.repeat(big), commas: ','.repeat(big), chevrons: '<'.repeat(big)};
+const quick = (what, fn) => { const from = performance.now(); fn(); const ms = Math.round(performance.now() - from); ok(ms < 1500, `hostile file, ${what}: ${ms} ms`); };
+for (const [what, x] of Object.entries(traps)) {
+  quick('note of ' + what, () => { T7.loadGed('0 HEAD\n0 @A@ INDI\n1 NAME Ann /Test/\n1 NOTE ' + x + '\n0 TRLR', 'trap', false); T7.proofsOf('Proof ' + x); T7.linkify(x); });
+  quick('place of ' + what, () => { T7.loadGed('0 HEAD\n0 @A@ INDI\n1 NAME Ann /Test/\n1 BIRT\n2 DATE 1850\n2 PLAC ' + x + '\n0 TRLR', 'trap', false); T7.resolvePlaces(); });
+  quick('table of ' + what, () => T7.csvToGed('id;given;surname;birth_place;birth_date\n1;Ann;Test;' + x + ';' + x + '\n'));
+}
+// the same patterns still read what they are for
+T7.loadGed('0 HEAD\n0 @A@ INDI\n1 NAME Ann /Test/\n1 NOTE See proof 12 and 7b.\n1 NOTE 12 [record https://example.org/a?b=1] 7b[https://example.org/b], 2020 [no link], x3  [https://example.org/c]\n0 TRLR', 'proofs', false);
+eq([...T7.S.proofs].map(x => x.join('=')).join(' '), '12=https://example.org/a?b=1 7b=https://example.org/b 3=https://example.org/c', 'numbered links');
+ok(/2 PLAC Mende\n3 MAP\n4 LATI N44\.5\n4 LONG W3\.5/.test(T7.csvToGed('id;given;surname;birth_place\n1;Ann;Test;Mende  @ 44.5 , -3.5 \n')), 'table: place with its position');
+// names that JavaScript objects already carry are identifiers like any other
+T7.loadGed('0 HEAD\n0 @__proto__@ INDI\n1 NAME Ann /Test/\n1 FAMC @constructor@\n0 @toString@ INDI\n1 NAME Bob /Test/\n0 @constructor@ FAM\n1 HUSB @toString@\n1 CHIL @__proto__@\n0 TRLR', 'names', false);
+eq(T7.S.persons.size, 2, 'identifiers named like object properties'); eq(T7.parentsOf('@__proto__@').join(), '@toString@', 'and their parents'); eq(Object.keys(Object.prototype).length, 0, 'nothing added to every object');
 
 if (errors.length) { console.error(errors.map(e => '✗ ' + e).join('\n')); console.error(`\n${errors.length} failure(s)`); process.exit(1); }
 console.log(`tests OK (${langs.length} languages, ${lines.length} kinship titles)`);
