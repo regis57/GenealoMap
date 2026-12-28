@@ -1,0 +1,49 @@
+name: pr-description
+# The tool that opens a pull request may paste its own signature at the end of the description. The author did not
+# write it: this removes it when the pull request is opened or edited, and from older ones on demand (Actions >
+# pr-description > Run workflow).
+# The script always comes from main, never from the pull request, and the description is data: only the script reads it.
+# The event is pull_request, not pull_request_target: a pull request from a fork gets no right to write, and is skipped.
+on:
+  pull_request:
+    types: [opened, reopened, edited]
+  workflow_dispatch:
+    inputs:
+      number:
+        description: "Number of one pull request; empty for all of them"
+        default: ""
+      apply:
+        description: "Really write. Unticked: only list what would change"
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: pr-description-${{ github.event.pull_request.number || github.run_id }}
+jobs:
+  description:
+    if: >-
+      github.event_name == 'workflow_dispatch' || (github.actor != 'dependabot[bot]'
+      && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      # actions/checkout v4.4.0, pinned by commit
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          persist-credentials: false
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          NUMBER: ${{ github.event.pull_request.number || inputs.number }}
+          APPLY: ${{ github.event_name == 'pull_request' || inputs.apply }}
+        run: |
+          # The pull request that brings this script: main does not have it yet.
+          if [ ! -f tools/pr-footer.mjs ]; then echo "not on main yet: nothing to do"; exit 0; fi
+          args=(--all)
+          if [ -n "$NUMBER" ]; then args=(--pr "$NUMBER"); elif [ "$EVENT" = "pull_request" ]; then exit 1; fi
+          if [ "$APPLY" = "true" ]; then args+=(--apply); fi
+          node tools/pr-footer.mjs "${args[@]}"
